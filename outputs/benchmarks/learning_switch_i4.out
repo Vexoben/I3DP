@@ -1,0 +1,319 @@
+I3DP started with arguments: Namespace(spec='<redacted>', seed=1775095228, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, use_apalache=True, all_tlc=False, apalache_heap_gb=None)
+Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
+Cleaning artifacts from the previous run.
+Deleted 325 items from <redacted>
+Deleted 162 items from <redacted>
+Deleted 34 items from <redacted>
+Deleted: <redacted>
+Deleted: <redacted>
+Cleanup completed. Deleted 523 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<p1,n3,n2>>} /\ dst = SetAsFun({<<p1,n2>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ route_dom = {<<n1,n2>>,<<n2,n1>>,<<n3,n1>>} /\ link = {} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<p1,n3,n2>>} /\ dst' = SetAsFun({<<p1,n2>>,<<p2,n3>>}) /\ src' = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ route_dom' = {<<n1,n2>>,<<n2,n1>>,<<n3,n1>>} /\ link' = {} /\ route_tc' = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<p1,n3,n2>>} /\\ dst = SetAsFun({<<p1,n2>>,<<p2,n3>>}) /\\ src = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\\ route_dom = {<<n1,n2>>,<<n2,n1>>,<<n3,n1>>} /\\ link = {} /\\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 8 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 12 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (<<y, x>> \\in link)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<dst[p], y>> \\in route_dom \\/ x = src[p])
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<x, n>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : <<n, x, x>> \\in route_tc
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => \\E z \\in Node : (<<x, z>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<x, n>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x>> \\in route_dom)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<src[p], x>> \\in route_dom)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (\\E z \\in Node : <<z, y>> \\in link)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ x # y) => (<<x, y>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom) => (\\E z \\in Node : <<x, z>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, x>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, x>> \\in link /\\ <<x, n>> \\in link)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ dst[p] = y) => (<<dst[p], y>> \\in route_dom \\/ x = src[p])
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (\\E z \\in Node : <<z, y>> \\in link)
+  [SyntaxCheck] PASS: \\A x \\in Node : <<x, x>> \\notin link
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : \\E z \\in Node : (<<x, z>> \\in link)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending) => (<<x, y>> \\in link \\/ x = y)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ x # src[p]) => (<<src[p], x>> \\in route_dom)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<x, y>> \\in link \\/ x = y)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (<<n, x>> \\in route_dom)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (\\E z \\in Node : <<x, z>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in link /\\ <<x, n>> \\in link)
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (<<x, y>> \\in link) => (<<y, x>> \\in link)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<x, y>> \\in link)
+Checking 26 candidate invariants in spec file '<redacted>'
+Found 10 / 26 candidate invariants satisfied in 11.74s.
+  Generated invariants (26): ['\\A n, x \\in Node : (<<n, x>> \\in link /\\ <<x, n>> \\in link)', '\\A n, x \\in Node : (<<n, x>> \\in link)', '\\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, x>> \\in link /\\ <<x, n>> \\in link)', '\\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, x>> \\in link)', '\\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<x, n>> \\in link)']...
+  Satisfied invariants (10): ['\\A n, x \\in Node : (<<n, x>> \\in route_dom) => (\\E z \\in Node : <<x, z>> \\in link)', '\\A n, x \\in Node : <<n, x, x>> \\in route_tc', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (<<n, x>> \\in route_dom)', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (\\E z \\in Node : <<z, y>> \\in link)', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => \\E z \\in Node : (<<x, z>> \\in link)', '\\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ x # src[p]) => (<<src[p], x>> \\in route_dom)', '\\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ x # y) => (<<x, y>> \\in link)', '\\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending) => (<<x, y>> \\in link \\/ x = y)', '\\A x \\in Node : <<x, x>> \\notin link', '\\A x, y \\in Node : (<<x, y>> \\in link) => (<<y, x>> \\in link)']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A n, x \in Node : (<<n, x>> \in route_dom) => (\E z \in Node : <<x, z>> \in link)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A n, x \in Node : (<<n, x>> \in route_dom) => (\E z \in Node : <<x, z>> \in link)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A n, x \in Node : (<<n, x>> \in route_dom) => (\E z \in Node : <<x, z>> \in link) inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<p1,n2,n1>>,<<p2,n1,n3>>,<<p2,n3,n2>>} /\ dst = SetAsFun({<<p1,n1>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ route_dom = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n1>>} /\ link = {<<n1,n3>>,<<n2,n2>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n2>>,<<n1,n2,n3>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<p1,n2,n1>>,<<p2,n1,n3>>,<<p2,n3,n2>>} /\ dst' = SetAsFun({<<p1,n1>>,<<p2,n3>>}) /\ src' = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ route_dom' = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n1>>} /\ link' = {<<n1,n3>>,<<n2,n2>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc' = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n2>>,<<n1,n2,n3>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<p1,n2,n1>>,<<p2,n1,n3>>,<<p2,n3,n2>>} /\\ dst = SetAsFun({<<p1,n1>>,<<p2,n3>>}) /\\ src = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\\ route_dom = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n1>>} /\\ link = {<<n1,n3>>,<<n2,n2>>,<<n2,n3>>,<<n3,n2>>} /\\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n2>>,<<n1,n2,n3>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A x \in Node : <<x, x>> \notin link]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A x \in Node : <<x, x>> \notin link
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A x \in Node : <<x, x>> \notin link inserted=True target=F1[3 clauses; clause 2/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<p1,n1,n1>>,<<p1,n1,n2>>,<<p2,n3,n2>>} /\ dst = SetAsFun({<<p1,n2>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n2>>}) /\ route_dom = {<<n1,n2>>,<<n2,n3>>} /\ link = {<<n1,n3>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n3,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n2>>,<<n3,n2,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<p1,n1,n1>>,<<p1,n1,n2>>,<<p2,n3,n2>>} /\ dst' = SetAsFun({<<p1,n2>>,<<p2,n3>>}) /\ src' = SetAsFun({<<p1,n3>>,<<p2,n2>>}) /\ route_dom' = {<<n1,n2>>,<<n2,n3>>} /\ link' = {<<n1,n3>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc' = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n3,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n2>>,<<n3,n2,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<p1,n1,n1>>,<<p1,n1,n2>>,<<p2,n3,n2>>} /\\ dst = SetAsFun({<<p1,n2>>,<<p2,n3>>}) /\\ src = SetAsFun({<<p1,n3>>,<<p2,n2>>}) /\\ route_dom = {<<n1,n2>>,<<n2,n3>>} /\\ link = {<<n1,n3>>,<<n2,n3>>,<<n3,n2>>} /\\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n3,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n2>>,<<n3,n2,n2>>,<<n3,n3,n3>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_2
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_2=\A x, y \in Node : (<<x, y>> \in link) => (<<y, x>> \in link)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_2 clause=\A x, y \in Node : (<<x, y>> \in link) => (<<y, x>> \in link)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_2 clause=\A x, y \in Node : (<<x, y>> \in link) => (<<y, x>> \in link) inserted=True target=F1[4 clauses; clause 3/4]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<p1,n1,n1>>,<<p2,n1,n1>>,<<p2,n1,n2>>,<<p2,n3,n2>>} /\ dst = SetAsFun({<<p1,n1>>,<<p2,n1>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ route_dom = {<<n1,n1>>,<<n2,n1>>,<<n2,n2>>,<<n2,n3>>} /\ link = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n2>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<p1,n1,n1>>,<<p2,n1,n1>>,<<p2,n1,n2>>,<<p2,n3,n2>>} /\ dst' = SetAsFun({<<p1,n1>>,<<p2,n1>>}) /\ src' = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ route_dom' = {<<n1,n1>>,<<n2,n1>>,<<n2,n2>>,<<n2,n3>>} /\ link' = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc' = {<<n1,n1,n1>>,<<n1,n1,n2>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<p1,n1,n1>>,<<p2,n1,n1>>,<<p2,n1,n2>>,<<p2,n3,n2>>} /\\ dst = SetAsFun({<<p1,n1>>,<<p2,n1>>}) /\\ src = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\\ route_dom = {<<n1,n1>>,<<n2,n1>>,<<n2,n2>>,<<n2,n3>>} /\\ link = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n2>>} /\\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n2>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_3
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_3
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_3
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_3=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # src[p]) => (<<src[p], x>> \in route_dom)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_3 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # src[p]) => (<<src[p], x>> \in route_dom)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_3 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # src[p]) => (<<src[p], x>> \in route_dom) inserted=True target=F1[5 clauses; clause 5/5]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<p1,n1,n3>>,<<p1,n2,n1>>,<<p2,n1,n1>>,<<p2,n1,n3>>,<<p2,n2,n1>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n1>>,<<p2,n2>>}) /\ route_dom = {<<n1,n2>>,<<n2,n1>>} /\ link = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n2>>,<<n1,n2,n2>>,<<n1,n3,n1>>,<<n1,n3,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n2>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n3,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<p1,n1,n3>>,<<p1,n2,n1>>,<<p2,n1,n1>>,<<p2,n1,n3>>,<<p2,n2,n1>>} /\ dst' = SetAsFun({<<p1,n3>>,<<p2,n3>>}) /\ src' = SetAsFun({<<p1,n1>>,<<p2,n2>>}) /\ route_dom' = {<<n1,n2>>,<<n2,n1>>} /\ link' = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc' = {<<n1,n1,n1>>,<<n1,n1,n2>>,<<n1,n2,n2>>,<<n1,n3,n1>>,<<n1,n3,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n2>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n3,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<p1,n1,n3>>,<<p1,n2,n1>>,<<p2,n1,n1>>,<<p2,n1,n3>>,<<p2,n2,n1>>} /\\ dst = SetAsFun({<<p1,n3>>,<<p2,n3>>}) /\\ src = SetAsFun({<<p1,n1>>,<<p2,n2>>}) /\\ route_dom = {<<n1,n2>>,<<n2,n1>>} /\\ link = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n2>>} /\\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n2>>,<<n1,n2,n2>>,<<n1,n3,n1>>,<<n1,n3,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n2>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n3,n2>>,<<n3,n3,n3>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_4
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_4
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_4
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_4=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<n, x>> \in route_dom)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_4 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<n, x>> \in route_dom)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_4 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<n, x>> \in route_dom) inserted=True target=F1[6 clauses; clause 5/6]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<p2,n2,n3>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ route_dom = {<<n1,n1>>,<<n1,n2>>,<<n2,n2>>,<<n3,n2>>,<<n3,n3>>} /\ link = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n1>>,<<n1,n2,n2>>,<<n1,n2,n3>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n1>>,<<n3,n3,n3>>} post=/\ pending' = {<<p2,n2,n3>>} /\ dst' = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ src' = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ route_dom' = {<<n1,n1>>,<<n1,n2>>,<<n2,n2>>,<<n3,n2>>,<<n3,n3>>} /\ link' = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n2>>} /\ route_tc' = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n1>>,<<n1,n2,n2>>,<<n1,n2,n3>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n1>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<p2,n2,n3>>} /\\ dst = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\\ src = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\\ route_dom = {<<n1,n1>>,<<n1,n2>>,<<n2,n2>>,<<n3,n2>>,<<n3,n3>>} /\\ link = {<<n1,n2>>,<<n2,n1>>,<<n2,n3>>,<<n3,n2>>} /\\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n1>>,<<n1,n2,n2>>,<<n1,n2,n3>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n1>>,<<n3,n3,n3>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 13 complete invariant clauses
+Generated 13 candidate invariant clauses from LLM
+[Generalize] Adding 13 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ x # src[p]) => (<<src[p], x, y>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc) => (<<n, x, x>> \\in route_tc /\\ <<n, y, y>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom /\\ n # x) => (<<n, n, x>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, x>> \\in link \\/ <<x, n>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x, y, z \\in Node : (<<n, x, y>> \\in route_tc /\\ <<n, x, z>> \\in route_tc) => (<<n, y, z>> \\in route_tc \\/ <<n, z, y>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x, n>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, x>> \\in route_tc /\\ <<n, y, y>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x, y, z \\in Node : (<<n, x, y>> \\in route_tc /\\ <<n, y, z>> \\in route_tc) => (<<n, x, z>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, n, x>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x, y, z \\in Node : (<<n, y, z>> \\in route_tc \\/ <<n, z, y>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (\\E z \\in Node : <<x, z>> \\in link /\\ <<n, z, y>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<x, y>> \\in link \\/ \\E z \\in Node : (<<n, x, z>> \\in route_tc /\\ z # x /\\ z # y /\\ <<n, z, y>> \\in route_tc))
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<dst[p], x>> \\notin route_dom)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (x = y)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ <<n, y, x>> \\in route_tc) => (x = y)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ dst[p] # x) => (<<dst[p], x>> \\notin route_dom)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in link \\/ <<x, n>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x, y, z \\in Node : (<<n, x, z>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<src[p], x, y>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (<<x, y>> \\in link \\/ \\E z \\in Node : (<<n, x, z>> \\in route_tc /\\ z # x /\\ z # y /\\ <<n, z, y>> \\in route_tc))
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y /\\ <<n, x>> \\in route_dom) => (\\E z \\in Node : <<x, z>> \\in link /\\ <<n, z, y>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (\\E z \\in Node : <<x, z>> \\in link /\\ <<n, z, y>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, x, n>> \\in route_tc)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, n, x>> \\in route_tc)
+Checking 24 candidate invariants in spec file '<redacted>'
+Found 9 / 24 candidate invariants satisfied in 11.25s.
+  Generated invariants (24): ['\\A n, x \\in Node : (<<n, n, x>> \\in route_tc)', '\\A n, x \\in Node : (<<n, x, n>> \\in route_tc)', '\\A n, x \\in Node : (<<n, x>> \\in link \\/ <<x, n>> \\in link)', '\\A n, x \\in Node : (<<n, x>> \\in route_dom /\\ n # x) => (<<n, n, x>> \\in route_tc)', '\\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, n, x>> \\in route_tc)']...
+  Satisfied invariants (9): ['\\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, x, n>> \\in route_tc)', '\\A n, x, y \\in Node : (<<n, x, x>> \\in route_tc /\\ <<n, y, y>> \\in route_tc)', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ <<n, y, x>> \\in route_tc) => (x = y)', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y /\\ <<n, x>> \\in route_dom) => (\\E z \\in Node : <<x, z>> \\in link /\\ <<n, z, y>> \\in route_tc)', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (<<x, y>> \\in link \\/ \\E z \\in Node : (<<n, x, z>> \\in route_tc /\\ z # x /\\ z # y /\\ <<n, z, y>> \\in route_tc))', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (\\E z \\in Node : <<x, z>> \\in link /\\ <<n, z, y>> \\in route_tc)', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc) => (<<n, x, x>> \\in route_tc /\\ <<n, y, y>> \\in route_tc)', '\\A n, x, y, z \\in Node : (<<n, x, y>> \\in route_tc /\\ <<n, x, z>> \\in route_tc) => (<<n, y, z>> \\in route_tc \\/ <<n, z, y>> \\in route_tc)', '\\A n, x, y, z \\in Node : (<<n, x, y>> \\in route_tc /\\ <<n, y, z>> \\in route_tc) => (<<n, x, z>> \\in route_tc)']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_5
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_5
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_5=\A n, x \in Node : (<<n, x>> \in route_dom) => (<<n, x, n>> \in route_tc)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_5 clause=\A n, x \in Node : (<<n, x>> \in route_dom) => (<<n, x, n>> \in route_tc)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_5 clause=\A n, x \in Node : (<<n, x>> \in route_dom) => (<<n, x, n>> \in route_tc) inserted=True target=F1[7 clauses; clause 4/7]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<p1,n1,n1>>,<<p1,n1,n3>>,<<p1,n3,n2>>,<<p1,n3,n3>>,<<p2,n2,n3>>} /\ dst = SetAsFun({<<p1,n2>>,<<p2,n2>>}) /\ src = SetAsFun({<<p1,n1>>,<<p2,n2>>}) /\ route_dom = {<<n1,n1>>,<<n1,n3>>} /\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n2>>,<<n1,n2,n2>>,<<n1,n3,n1>>,<<n1,n3,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<p1,n1,n1>>,<<p1,n1,n3>>,<<p1,n3,n2>>,<<p1,n3,n3>>,<<p2,n2,n3>>} /\ dst' = SetAsFun({<<p1,n2>>,<<p2,n2>>}) /\ src' = SetAsFun({<<p1,n1>>,<<p2,n2>>}) /\ route_dom' = {<<n1,n1>>,<<n1,n3>>} /\ link' = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc' = {<<n1,n1,n1>>,<<n1,n1,n2>>,<<n1,n2,n2>>,<<n1,n3,n1>>,<<n1,n3,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<p1,n1,n1>>,<<p1,n1,n3>>,<<p1,n3,n2>>,<<p1,n3,n3>>,<<p2,n2,n3>>} /\\ dst = SetAsFun({<<p1,n2>>,<<p2,n2>>}) /\\ src = SetAsFun({<<p1,n1>>,<<p2,n2>>}) /\\ route_dom = {<<n1,n1>>,<<n1,n3>>} /\\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n2>>,<<n1,n2,n2>>,<<n1,n3,n1>>,<<n1,n3,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_6
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_6
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_6
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_6=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) inserted=True target=F1[8 clauses; clause 7/8]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<p2,n1,n1>>,<<p2,n1,n2>>,<<p2,n1,n3>>} /\ dst = SetAsFun({<<p1,n1>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n2>>,<<p2,n1>>}) /\ route_dom = {<<n1,n1>>,<<n2,n2>>} /\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<p2,n1,n1>>,<<p2,n1,n2>>,<<p2,n1,n3>>} /\ dst' = SetAsFun({<<p1,n1>>,<<p2,n3>>}) /\ src' = SetAsFun({<<p1,n2>>,<<p2,n1>>}) /\ route_dom' = {<<n1,n1>>,<<n2,n2>>} /\ link' = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc' = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<p2,n1,n1>>,<<p2,n1,n2>>,<<p2,n1,n3>>} /\\ dst = SetAsFun({<<p1,n1>>,<<p2,n3>>}) /\\ src = SetAsFun({<<p1,n2>>,<<p2,n1>>}) /\\ route_dom = {<<n1,n1>>,<<n2,n2>>} /\\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\\ route_tc = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 12 complete invariant clauses
+Generated 12 candidate invariant clauses from LLM
+[Generalize] Adding 11 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom) => (n # x)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x \\in Node : (x = src[p])
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (<<x, y>> \\in link \\/ <<n, x>> \\in route_dom)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ x = src[p]) => (x = y \\/ <<x, y>> \\in link)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x \\in Node : (<<p, x, x>> \\in pending) => (x = src[p])
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<dst[p], x>> \\notin route_dom)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ x # src[p] /\\ x # y) => (<<dst[p], x>> \\notin route_dom)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (<<x, y>> \\in link \\/ \\E z \\in Node : (<<x, z>> \\in link /\\ z # y /\\ <<n, z, y>> \\in route_tc))
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, x>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<x, y>> \\in link \\/ <<n, x>> \\in route_dom)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<x, y>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in link)
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<x, y>> \\in link \\/ \\E z \\in Node : (<<x, z>> \\in link /\\ z # y /\\ <<n, z, y>> \\in route_tc))
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending) => (<<src[p], x>> \\in route_dom \\/ x = src[p])
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (n # x)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (x = y \\/ (<<x, y>> \\in link /\\ x # src[p]) \\/ (x = src[p] /\\ <<x, y>> \\in link))
+  [SyntaxCheck] PASS: \\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y /\\ \\A z \\in Node : (z # x /\\ z # y) => <<n, x, z>> \\notin route_tc \\/ <<n, z, y>> \\notin route_tc) => (<<x, y>> \\in link)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (x = y \\/ <<x, y>> \\in link)
+  [SyntaxCheck] PASS: \\A n \\in Node : <<n, n>> \\notin route_dom
+  [SyntaxCheck] PASS: \\A n, x \\in Node : (<<n, x>> \\in route_dom /\\ n # x) => (<<n, x>> \\in link)
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending) => (x = y \\/ (<<x, y>> \\in link /\\ x # src[p]) \\/ (x = src[p] /\\ <<x, y>> \\in link))
+  [SyntaxCheck] PASS: \\A p \\in Packet, x, y \\in Node : (<<src[p], x>> \\in route_dom \\/ x = src[p])
+Checking 22 candidate invariants in spec file '<redacted>'
+Found 9 / 22 candidate invariants satisfied in 8.96s.
+  Generated invariants (22): ['\\A n \\in Node : <<n, n>> \\notin route_dom', '\\A n, x \\in Node : (<<n, x>> \\in link)', '\\A n, x \\in Node : (<<n, x>> \\in route_dom /\\ n # x) => (<<n, x>> \\in link)', '\\A n, x \\in Node : (<<n, x>> \\in route_dom) => (<<n, x>> \\in link)', '\\A n, x \\in Node : (<<n, x>> \\in route_dom) => (n # x)']...
+  Satisfied invariants (9): ['\\A n \\in Node : <<n, n>> \\notin route_dom', '\\A n, x \\in Node : (<<n, x>> \\in route_dom) => (n # x)', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y /\\ \\A z \\in Node : (z # x /\\ z # y) => <<n, x, z>> \\notin route_tc \\/ <<n, z, y>> \\notin route_tc) => (<<x, y>> \\in link)', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (<<x, y>> \\in link \\/ <<n, x>> \\in route_dom)', '\\A n, x, y \\in Node : (<<n, x, y>> \\in route_tc /\\ x # y) => (<<x, y>> \\in link \\/ \\E z \\in Node : (<<x, z>> \\in link /\\ z # y /\\ <<n, z, y>> \\in route_tc))', '\\A p \\in Packet, x \\in Node : (<<p, x, x>> \\in pending) => (x = src[p])', '\\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending /\\ x = src[p]) => (x = y \\/ <<x, y>> \\in link)', '\\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending) => (<<src[p], x>> \\in route_dom \\/ x = src[p])', '\\A p \\in Packet, x, y \\in Node : (<<p, x, y>> \\in pending) => (x = y \\/ (<<x, y>> \\in link /\\ x # src[p]) \\/ (x = src[p] /\\ <<x, y>> \\in link))']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_7
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_7
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_7=\A n \in Node : <<n, n>> \notin route_dom]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_7 clause=\A n \in Node : <<n, n>> \notin route_dom
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_7 clause=\A n \in Node : <<n, n>> \notin route_dom inserted=True target=F1[9 clauses; clause 3/9]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_1 clause=\A x \in Node : <<x, x>> \notin link source=F1[9 clauses; clause 2/9] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A x \in Node : <<x, x>> \notin link source=F1[9 clauses; clause 2/9] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_7 clause=\A n \in Node : <<n, n>> \notin route_dom source=F1[9 clauses; clause 3/9] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_7
+Clause push succeeded clause_name=StrConj_7 clause=\A n \in Node : <<n, n>> \notin route_dom source=F1[9 clauses; clause 3/9] target=F2[3 clauses; clause 3/3]
+Attempting clause push clause_name=StrConj_2 clause=\A x, y \in Node : (<<x, y>> \in link) => (<<y, x>> \in link) source=F1[9 clauses; clause 4/9] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=\A x, y \in Node : (<<x, y>> \in link) => (<<y, x>> \in link) source=F1[9 clauses; clause 4/9] target=F2[4 clauses; clause 4/4]
+Attempting clause push clause_name=StrConj_5 clause=\A n, x \in Node : (<<n, x>> \in route_dom) => (<<n, x, n>> \in route_tc) source=F1[9 clauses; clause 5/9] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_5
+Clause push succeeded clause_name=StrConj_5 clause=\A n, x \in Node : (<<n, x>> \in route_dom) => (<<n, x, n>> \in route_tc) source=F1[9 clauses; clause 5/9] target=F2[5 clauses; clause 5/5]
+Attempting clause push clause_name=StrConj_0 clause=\A n, x \in Node : (<<n, x>> \in route_dom) => (\E z \in Node : <<x, z>> \in link) source=F1[9 clauses; clause 6/9] target=F2[5 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A n, x \in Node : (<<n, x>> \in route_dom) => (\E z \in Node : <<x, z>> \in link) source=F1[9 clauses; clause 6/9] target=F2[6 clauses; clause 6/6]
+Attempting clause push clause_name=StrConj_4 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<n, x>> \in route_dom) source=F1[9 clauses; clause 7/9] target=F2[6 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_4
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_4
+Clause push succeeded clause_name=StrConj_4 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<n, x>> \in route_dom) source=F1[9 clauses; clause 7/9] target=F2[7 clauses; clause 7/7]
+Attempting clause push clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[9 clauses; clause 8/9] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] FAIL witness found F[1] clause=StrConj_6
+Clause push failed clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[9 clauses; clause 8/9] target=F2[7 clauses; clause absent] pre=/\ pending = {<<p1,n1,n1>>,<<p1,n2,n2>>,<<p1,n3,n3>>,<<p2,n1,n1>>,<<p2,n2,n2>>,<<p2,n3,n3>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n3>>}) /\ route_dom = {<<n1,n2>>,<<n3,n1>>,<<n3,n2>>} /\ link = {<<n1,n2>>,<<n2,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>} post=/\ pending = {<<p1,n1,n1>>,<<p1,n2,n2>>,<<p1,n2,n3>>,<<p1,n3,n3>>,<<p2,n1,n1>>,<<p2,n2,n2>>,<<p2,n3,n3>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n3>>}) /\ route_dom = {<<n1,n2>>,<<n3,n1>>,<<n3,n2>>} /\ link = {<<n1,n2>>,<<n2,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_8
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_8
+Using existing clause pool for push failure level=1 clause=StrConj_8
+Local push-failure blocking level=1 clause_name=StrConj_8 clause=\A p \in Packet, x \in Node : (<<p, x, x>> \in pending) => (x = src[p]) inserted=True target=F1[10 clauses; clause 5/10] pre=/\ pending = {<<p1,n1,n1>>,<<p1,n2,n2>>,<<p1,n3,n3>>,<<p2,n1,n1>>,<<p2,n2,n2>>,<<p2,n3,n3>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n3>>}) /\ route_dom = {<<n1,n2>>,<<n3,n1>>,<<n3,n2>>} /\ link = {<<n1,n2>>,<<n2,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[10 clauses; clause 9/10] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] FAIL witness found F[1] clause=StrConj_6
+Clause push failed clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[10 clauses; clause 9/10] target=F2[7 clauses; clause absent] pre=/\ pending = {<<p1,n2,n1>>,<<p1,n2,n2>>,<<p2,n1,n1>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ src = SetAsFun({<<p1,n2>>,<<p2,n1>>}) /\ route_dom = {<<n3,n2>>} /\ link = {<<n1,n2>>,<<n2,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>} post=/\ pending = {<<p1,n2,n1>>,<<p1,n2,n2>>,<<p1,n2,n3>>,<<p2,n1,n1>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ src = SetAsFun({<<p1,n2>>,<<p2,n1>>}) /\ route_dom = {<<n3,n2>>} /\ link = {<<n1,n2>>,<<n2,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_9
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_9
+Using existing clause pool for push failure level=1 clause=StrConj_9
+Local push-failure blocking level=1 clause_name=StrConj_9 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (\E z \in Node : <<z, y>> \in link) inserted=True target=F1[11 clauses; clause 10/11] pre=/\ pending = {<<p1,n2,n1>>,<<p1,n2,n2>>,<<p2,n1,n1>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n1>>}) /\ src = SetAsFun({<<p1,n2>>,<<p2,n1>>}) /\ route_dom = {<<n3,n2>>} /\ link = {<<n1,n2>>,<<n2,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[11 clauses; clause 9/11] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] FAIL witness found F[1] clause=StrConj_6
+Clause push failed clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[11 clauses; clause 9/11] target=F2[7 clauses; clause absent] pre=/\ pending = {<<p2,n2,n2>>} /\ dst = SetAsFun({<<p1,n1>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n2>>}) /\ route_dom = {<<n1,n2>>,<<n1,n3>>,<<n3,n1>>,<<n3,n2>>} /\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n1>>,<<n1,n2,n2>>,<<n1,n2,n3>>,<<n1,n3,n1>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>} post=/\ pending = {<<p2,n2,n2>>,<<p2,n2,n3>>} /\ dst = SetAsFun({<<p1,n1>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n2>>}) /\ route_dom = {<<n1,n2>>,<<n1,n3>>,<<n3,n1>>,<<n3,n2>>} /\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n1>>,<<n1,n2,n2>>,<<n1,n2,n3>>,<<n1,n3,n1>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_10
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_10
+Using existing clause pool for push failure level=1 clause=StrConj_10
+Local push-failure blocking level=1 clause_name=StrConj_10 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (\E z \in Node : <<x, z>> \in link /\ <<n, z, y>> \in route_tc) inserted=True target=F1[12 clauses; clause 12/12] pre=/\ pending = {<<p2,n2,n2>>} /\ dst = SetAsFun({<<p1,n1>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n3>>,<<p2,n2>>}) /\ route_dom = {<<n1,n2>>,<<n1,n3>>,<<n3,n1>>,<<n3,n2>>} /\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n1>>,<<n1,n2,n2>>,<<n1,n2,n3>>,<<n1,n3,n1>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[12 clauses; clause 9/12] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] FAIL witness found F[1] clause=StrConj_6
+Clause push failed clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[12 clauses; clause 9/12] target=F2[7 clauses; clause absent] pre=/\ pending = {<<p1,n2,n2>>,<<p1,n3,n1>>,<<p2,n1,n3>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n2>>,<<p2,n3>>}) /\ route_dom = {<<n2,n1>>,<<n2,n3>>,<<n3,n1>>,<<n3,n2>>} /\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n2,n2>>,<<n2,n3,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>} post=/\ pending = {<<p1,n2,n2>>,<<p1,n2,n3>>,<<p1,n3,n1>>,<<p2,n1,n3>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n2>>,<<p2,n3>>}) /\ route_dom = {<<n2,n1>>,<<n2,n3>>,<<n3,n1>>,<<n3,n2>>} /\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n2,n2>>,<<n2,n3,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_11
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_11
+Using existing clause pool for push failure level=1 clause=StrConj_11
+Local push-failure blocking level=1 clause_name=StrConj_11 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<x, y>> \in link \/ \E z \in Node : (<<n, x, z>> \in route_tc /\ z # x /\ z # y /\ <<n, z, y>> \in route_tc)) inserted=True target=F1[13 clauses; clause 13/13] pre=/\ pending = {<<p1,n2,n2>>,<<p1,n3,n1>>,<<p2,n1,n3>>} /\ dst = SetAsFun({<<p1,n3>>,<<p2,n3>>}) /\ src = SetAsFun({<<p1,n2>>,<<p2,n3>>}) /\ route_dom = {<<n2,n1>>,<<n2,n3>>,<<n3,n1>>,<<n3,n2>>} /\ link = {<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>} /\ route_tc = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n2,n2>>,<<n2,n3,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n3>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[13 clauses; clause 9/13] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_6
+Clause push succeeded clause_name=StrConj_6 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link) source=F1[13 clauses; clause 9/13] target=F2[8 clauses; clause 8/8]
+Attempting clause push clause_name=StrConj_8 clause=\A p \in Packet, x \in Node : (<<p, x, x>> \in pending) => (x = src[p]) source=F1[13 clauses; clause 5/13] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_8
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_8
+Clause push succeeded clause_name=StrConj_8 clause=\A p \in Packet, x \in Node : (<<p, x, x>> \in pending) => (x = src[p]) source=F1[13 clauses; clause 5/13] target=F2[9 clauses; clause 5/9]
+Attempting clause push clause_name=StrConj_9 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (\E z \in Node : <<z, y>> \in link) source=F1[13 clauses; clause 10/13] target=F2[9 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_9
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_9
+Clause push succeeded clause_name=StrConj_9 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (\E z \in Node : <<z, y>> \in link) source=F1[13 clauses; clause 10/13] target=F2[10 clauses; clause 10/10]
+Attempting clause push clause_name=StrConj_3 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # src[p]) => (<<src[p], x>> \in route_dom) source=F1[13 clauses; clause 11/13] target=F2[10 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_3
+Clause push succeeded clause_name=StrConj_3 clause=\A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # src[p]) => (<<src[p], x>> \in route_dom) source=F1[13 clauses; clause 11/13] target=F2[11 clauses; clause 11/11]
+Attempting clause push clause_name=StrConj_10 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (\E z \in Node : <<x, z>> \in link /\ <<n, z, y>> \in route_tc) source=F1[13 clauses; clause 12/13] target=F2[11 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_10
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_10
+Clause push succeeded clause_name=StrConj_10 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (\E z \in Node : <<x, z>> \in link /\ <<n, z, y>> \in route_tc) source=F1[13 clauses; clause 12/13] target=F2[12 clauses; clause 12/12]
+Attempting clause push clause_name=StrConj_11 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<x, y>> \in link \/ \E z \in Node : (<<n, x, z>> \in route_tc /\ z # x /\ z # y /\ <<n, z, y>> \in route_tc)) source=F1[13 clauses; clause 13/13] target=F2[12 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_11
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_11
+Clause push succeeded clause_name=StrConj_11 clause=\A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<x, y>> \in link \/ \E z \in Node : (<<n, x, z>> \in route_tc /\ z # x /\ z # y /\ <<n, z, y>> \in route_tc)) source=F1[13 clauses; clause 13/13] target=F2[13 clauses; clause 13/13]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=4 kept=8 removed_clauses=['StrConj_0', 'StrConj_8', 'StrConj_9', 'StrConj_10']
+Total time: 434.3s
+Frame push summary: 12 succeeded, 4 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ \A x \in Node : <<x, x>> \notin link
+  /\ \A n \in Node : <<n, n>> \notin route_dom
+  /\ \A x, y \in Node : (<<x, y>> \in link) => (<<y, x>> \in link)
+  /\ \A n, x \in Node : (<<n, x>> \in route_dom) => (<<n, x, n>> \in route_tc)
+  /\ \A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<n, x>> \in route_dom)
+  /\ \A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link)
+  /\ \A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # src[p]) => (<<src[p], x>> \in route_dom)
+  /\ \A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<x, y>> \in link \/ \E z \in Node : (<<n, x, z>> \in route_tc /\ z # x /\ z # y /\ <<n, z, y>> \in route_tc))
+
+=== RETURN CODE: 0 ===

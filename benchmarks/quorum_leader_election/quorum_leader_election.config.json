@@ -1,0 +1,7 @@
+{
+  "constants": "CONSTANTS\nNode={n1,n2,n3,n4}\nNil=Nil\nn1=n1\nn2=n2\nn3=n3\nn4=n4\n",
+  "constraint": "",
+  "model_consts": "CONSTANT n1,n2,n3,n4",
+  "symmetry": false,
+  "typeok": "TypeOK"
+}

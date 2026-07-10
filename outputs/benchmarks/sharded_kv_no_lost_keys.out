@@ -1,0 +1,146 @@
+=== STDOUT ===
+I3DP started with arguments: Namespace(spec='<redacted>', seed=None, tlc_workers='auto', java_exe=None, debug=True, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, use_apalache=False, all_tlc=True, apalache_heap_gb=None)
+Cleaning artifacts from the previous run.
+Deleted 46 items from <redacted>
+Deleted 29 items from <redacted>
+Deleted 7 items from <redacted>
+Deleted: <redacted>
+Cleanup completed. Deleted 83 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ owner = (n1 :> {} @@ n2 :> {}) /\ table = (n1 :> (k1 :> v1 @@ k2 :> v1) @@ n2 :> (k1 :> v1 @@ k2 :> v1)) /\ transfer_msg = {<<n1, k1, v1>>} post=/\ owner' = (n1 :> {} @@ n2 :> {}) /\ table' = (n1 :> (k1 :> v1 @@ k2 :> v1) @@ n2 :> (k1 :> v1 @@ k2 :> v1)) /\ transfer_msg' = {<<n1, k1, v1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ owner = (n1 :> {} @@ n2 :> {}) /\\ table = (n1 :> (k1 :> v1 @@ k2 :> v1) @@ n2 :> (k1 :> v1 @@ k2 :> v1)) /\\ transfer_msg = {<<n1, k1, v1>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 5 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 10 antecedent-stripped forms before syntax check
+  [SyntaxCheck] FAIL: \\A k \\in Key : Cardinality({n \\in Node : k \\in owner[n]}) + Cardinality({msg \\in transfer_msg : msg[2] = k}) = 1
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A k \\in Key : (\\A msg \\in transfer_msg : msg[2] # k)
+  [SyntaxCheck] FAIL: \\A k \\in Key : m1 = m2
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A k \\in Key : (\\A n \\in Node : k \\notin owner[n]) => (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg)
+  [SyntaxCheck] PASS: \\A k \\in Key : \\A m1, m2 \\in transfer_msg : (m1[2] = k /\\ m2[2] = k) => m1 = m2
+  [SyntaxCheck] PASS: \\A n \\in Node, k \\in Key, v \\in Value : <<n,k,v>> \\in transfer_msg => v # Nil
+  [SyntaxCheck] PASS: \\A n \\in Node : \\A k \\in Key : k \\in owner[n] => table[n][k] # Nil
+  [SyntaxCheck] PASS: \\A k \\in Key : (\\E n \\in Node : k \\in owner[n]) => (\\A msg \\in transfer_msg : msg[2] # k)
+  [SyntaxCheck] PASS: \\A n \\in Node, k \\in Key, v \\in Value : <<n,k,v>> \\in transfer_msg => (\\A m \\in Node : k \\notin owner[m])
+  [SyntaxCheck] PASS: \\A n \\in Node : \\A k \\in Key : k \\in owner[n] => (\\A m \\in Node : m # n => table[m][k] = Nil)
+  [SyntaxCheck] FAIL: \\A n \\in Node : table[n][k] # Nil
+               -> Semantic errors:
+  [SyntaxCheck] FAIL: \\A k \\in Key : Cardinality({n \\in Node : k \\in owner[n]}) + Cardinality({msg \\in transfer_msg : msg[2] = k}) <= 2
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A k \\in Key : \\A i, j \\in Node : (k \\in owner[i] /\\ k \\in owner[j]) => i = j
+  [SyntaxCheck] PASS: \\A n \\in Node : \\A k \\in Key : k \\notin owner[n] => table[n][k] = Nil
+  [SyntaxCheck] FAIL: \\A k \\in Key : Cardinality({n \\in Node : k \\in owner[n]}) + Cardinality({msg \\in transfer_msg : msg[2] = k}) >= 1
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A n \\in Node, k \\in Key, v \\in Value : v # Nil
+  [SyntaxCheck] PASS: \\A k \\in Key : (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg)
+  [SyntaxCheck] PASS: \\A n \\in Node : \\A k \\in Key : table[n][k] # Nil => (k \\in owner[n] \\/ (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg))
+  [SyntaxCheck] FAIL: \\A n \\in Node : (k \\in owner[n] \\/ (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg))
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A n \\in Node, k \\in Key, v \\in Value : (\\A m \\in Node : k \\notin owner[m])
+  [SyntaxCheck] PASS: \\A k \\in Key : (\\E n \\in Node : k \\in owner[n]) \\/ (\\E n \\in Node, v \\in Value : <<n,k,v>> \\in transfer_msg)
+  [SyntaxCheck] FAIL: \\A k \\in Key : i = j
+               -> Semantic errors:
+  [SyntaxCheck] FAIL: \\A n \\in Node : (\\A m \\in Node : m # n => table[m][k] = Nil)
+               -> Semantic errors:
+  [SyntaxCheck] FAIL: \\A n \\in Node : table[n][k] = Nil
+               -> Semantic errors:
+  Failed invariants appended to: <redacted>
+Checking 15 candidate invariants in spec file '<redacted>'
+Found 11 / 15 candidate invariants satisfied in 7.51s.
+  Generated invariants (15): ['\\A k \\in Key : (\\A msg \\in transfer_msg : msg[2] # k)', '\\A k \\in Key : (\\A n \\in Node : k \\notin owner[n]) => (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg)', '\\A k \\in Key : (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg)', '\\A k \\in Key : (\\E n \\in Node : k \\in owner[n]) => (\\A msg \\in transfer_msg : msg[2] # k)', '\\A k \\in Key : (\\E n \\in Node : k \\in owner[n]) \\/ (\\E n \\in Node, v \\in Value : <<n,k,v>> \\in transfer_msg)']...
+  Satisfied invariants (11): ['\\A k \\in Key : (\\A n \\in Node : k \\notin owner[n]) => (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg)', '\\A k \\in Key : (\\E n \\in Node : k \\in owner[n]) => (\\A msg \\in transfer_msg : msg[2] # k)', '\\A k \\in Key : (\\E n \\in Node : k \\in owner[n]) \\/ (\\E n \\in Node, v \\in Value : <<n,k,v>> \\in transfer_msg)', '\\A k \\in Key : \\A i, j \\in Node : (k \\in owner[i] /\\ k \\in owner[j]) => i = j', '\\A k \\in Key : \\A m1, m2 \\in transfer_msg : (m1[2] = k /\\ m2[2] = k) => m1 = m2', '\\A n \\in Node : \\A k \\in Key : k \\in owner[n] => (\\A m \\in Node : m # n => table[m][k] = Nil)', '\\A n \\in Node : \\A k \\in Key : k \\notin owner[n] => table[n][k] = Nil', '\\A n \\in Node : \\A k \\in Key : table[n][k] # Nil => (k \\in owner[n] \\/ (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg))', '\\A n \\in Node, k \\in Key, v \\in Value : <<n,k,v>> \\in transfer_msg => (\\A m \\in Node : k \\notin owner[m])', '\\A n \\in Node, k \\in Key, v \\in Value : <<n,k,v>> \\in transfer_msg => v # Nil']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A n \in Node : \A k \in Key : k \notin owner[n] => table[n][k] = Nil]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A n \in Node : \A k \in Key : k \notin owner[n] => table[n][k] = Nil
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A n \in Node : \A k \in Key : k \notin owner[n] => table[n][k] = Nil inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ owner = (n1 :> {k1} @@ n2 :> {k1}) /\ table = (n1 :> (k1 :> v1 @@ k2 :> Nil) @@ n2 :> (k1 :> v1 @@ k2 :> Nil)) /\ transfer_msg = {<<n1, k1, v1>>} post=/\ owner' = (n1 :> {k1} @@ n2 :> {k1}) /\ table' = (n1 :> (k1 :> v1 @@ k2 :> Nil) @@ n2 :> (k1 :> v1 @@ k2 :> Nil)) /\ transfer_msg' = {<<n1, k1, v1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ owner = (n1 :> {k1} @@ n2 :> {k1}) /\\ table = (n1 :> (k1 :> v1 @@ k2 :> Nil) @@ n2 :> (k1 :> v1 @@ k2 :> Nil)) /\\ transfer_msg = {<<n1, k1, v1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A k \in Key : \A i, j \in Node : (k \in owner[i] /\ k \in owner[j]) => i = j]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A k \in Key : \A i, j \in Node : (k \in owner[i] /\ k \in owner[j]) => i = j
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A k \in Key : \A i, j \in Node : (k \in owner[i] /\ k \in owner[j]) => i = j inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ owner = (n1 :> {k1} @@ n2 :> {}) /\ table = (n1 :> (k1 :> v1 @@ k2 :> Nil) @@ n2 :> (k1 :> Nil @@ k2 :> Nil)) /\ transfer_msg = {<<n2, k1, v2>>} post=/\ owner' = (n1 :> {k1} @@ n2 :> {}) /\ table' = (n1 :> (k1 :> v1 @@ k2 :> Nil) @@ n2 :> (k1 :> Nil @@ k2 :> Nil)) /\ transfer_msg' = {<<n2, k1, v2>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ owner = (n1 :> {k1} @@ n2 :> {}) /\\ table = (n1 :> (k1 :> v1 @@ k2 :> Nil) @@ n2 :> (k1 :> Nil @@ k2 :> Nil)) /\\ transfer_msg = {<<n2, k1, v2>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_2
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_2=\A k \in Key : (\E n \in Node : k \in owner[n]) => (\A msg \in transfer_msg : msg[2] # k)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_2 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) => (\A msg \in transfer_msg : msg[2] # k)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_2 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) => (\A msg \in transfer_msg : msg[2] # k) inserted=True target=F1[4 clauses; clause 4/4]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ owner = (n1 :> {} @@ n2 :> {}) /\ table = (n1 :> (k1 :> Nil @@ k2 :> Nil) @@ n2 :> (k1 :> Nil @@ k2 :> Nil)) /\ transfer_msg = {<<n1, k1, v1>>} post=/\ owner' = (n1 :> {} @@ n2 :> {}) /\ table' = (n1 :> (k1 :> Nil @@ k2 :> Nil) @@ n2 :> (k1 :> Nil @@ k2 :> Nil)) /\ transfer_msg' = {<<n1, k1, v1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ owner = (n1 :> {} @@ n2 :> {}) /\\ table = (n1 :> (k1 :> Nil @@ k2 :> Nil) @@ n2 :> (k1 :> Nil @@ k2 :> Nil)) /\\ transfer_msg = {<<n1, k1, v1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_3
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_3
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_3
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_3=\A k \in Key : (\E n \in Node : k \in owner[n]) \/ (\E n \in Node, v \in Value : <<n,k,v>> \in transfer_msg)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_3 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) \/ (\E n \in Node, v \in Value : <<n,k,v>> \in transfer_msg)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_3 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) \/ (\E n \in Node, v \in Value : <<n,k,v>> \in transfer_msg) inserted=True target=F1[5 clauses; clause 5/5]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=\A n \in Node : \A k \in Key : k \notin owner[n] => table[n][k] = Nil source=F1[5 clauses; clause 2/5] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A n \in Node : \A k \in Key : k \notin owner[n] => table[n][k] = Nil source=F1[5 clauses; clause 2/5] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_1 clause=\A k \in Key : \A i, j \in Node : (k \in owner[i] /\ k \in owner[j]) => i = j source=F1[5 clauses; clause 3/5] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A k \in Key : \A i, j \in Node : (k \in owner[i] /\ k \in owner[j]) => i = j source=F1[5 clauses; clause 3/5] target=F2[3 clauses; clause 3/3]
+Attempting clause push clause_name=StrConj_2 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) => (\A msg \in transfer_msg : msg[2] # k) source=F1[5 clauses; clause 4/5] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] FAIL witness found F[1] clause=StrConj_2
+Clause push failed clause_name=StrConj_2 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) => (\A msg \in transfer_msg : msg[2] # k) source=F1[5 clauses; clause 4/5] target=F2[3 clauses; clause absent] pre=/\ owner = (n1 :> {k1} @@ n2 :> {}) /\ table = (n1 :> (k1 :> v1 @@ k2 :> Nil) @@ n2 :> (k1 :> Nil @@ k2 :> Nil)) /\ transfer_msg = {<<n1, k2, v1>>, <<n2, k2, v1>>} post=/\ owner = (n1 :> {k1, k2} @@ n2 :> {}) /\ table = (n1 :> (k1 :> v1 @@ k2 :> v1) @@ n2 :> (k1 :> Nil @@ k2 :> Nil)) /\ transfer_msg = {<<n2, k2, v1>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_4
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_4
+Using existing clause pool for push failure level=1 clause=StrConj_4
+Local push-failure blocking level=1 clause_name=StrConj_4 clause=\A k \in Key : \A m1, m2 \in transfer_msg : (m1[2] = k /\ m2[2] = k) => m1 = m2 inserted=True target=F1[6 clauses; clause 4/6] pre=/\ owner = (n1 :> {k1} @@ n2 :> {}) /\ table = (n1 :> (k1 :> v1 @@ k2 :> Nil) @@ n2 :> (k1 :> Nil @@ k2 :> Nil)) /\ transfer_msg = {<<n1, k2, v1>>, <<n2, k2, v1>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_2 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) => (\A msg \in transfer_msg : msg[2] # k) source=F1[6 clauses; clause 5/6] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) => (\A msg \in transfer_msg : msg[2] # k) source=F1[6 clauses; clause 5/6] target=F2[4 clauses; clause 4/4]
+Attempting clause push clause_name=StrConj_4 clause=\A k \in Key : \A m1, m2 \in transfer_msg : (m1[2] = k /\ m2[2] = k) => m1 = m2 source=F1[6 clauses; clause 4/6] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_4
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_4
+Clause push succeeded clause_name=StrConj_4 clause=\A k \in Key : \A m1, m2 \in transfer_msg : (m1[2] = k /\ m2[2] = k) => m1 = m2 source=F1[6 clauses; clause 4/6] target=F2[5 clauses; clause 4/5]
+Attempting clause push clause_name=StrConj_3 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) \/ (\E n \in Node, v \in Value : <<n,k,v>> \in transfer_msg) source=F1[6 clauses; clause 6/6] target=F2[5 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_3
+Clause push succeeded clause_name=StrConj_3 clause=\A k \in Key : (\E n \in Node : k \in owner[n]) \/ (\E n \in Node, v \in Value : <<n,k,v>> \in transfer_msg) source=F1[6 clauses; clause 6/6] target=F2[6 clauses; clause 6/6]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Total time: 187.72s
+Frame push summary: 5 succeeded, 1 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ \A n \in Node : \A k \in Key : k \notin owner[n] => table[n][k] = Nil
+  /\ \A k \in Key : \A i, j \in Node : (k \in owner[i] /\ k \in owner[j]) => i = j
+  /\ \A k \in Key : \A m1, m2 \in transfer_msg : (m1[2] = k /\ m2[2] = k) => m1 = m2
+  /\ \A k \in Key : (\E n \in Node : k \in owner[n]) => (\A msg \in transfer_msg : msg[2] # k)
+  /\ \A k \in Key : (\E n \in Node : k \in owner[n]) \/ (\E n \in Node, v \in Value : <<n,k,v>> \in transfer_msg)
+
+=== RETURN CODE: 0 ===

@@ -1,0 +1,85 @@
+=== STDOUT ===
+I3DP started with arguments: Namespace(spec='<redacted>', seed=902746, tlc_workers='auto', java_exe=None, debug=True, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, use_apalache=False, all_tlc=True, apalache_heap_gb=None)
+Cleaning artifacts from the previous run.
+Deleted 52 items from <redacted>
+Deleted 30 items from <redacted>
+Deleted 4 items from <redacted>
+Deleted: <redacted>
+Cleanup completed. Deleted 87 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ x = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0) /\ y = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0) /\ pc = (0 :> "b" @@ 1 :> "Done" @@ 2 :> "Done" @@ 3 :> "Done") post=/\ x' = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0) /\ y' = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0) /\ pc' = (0 :> "b" @@ 1 :> "Done" @@ 2 :> "Done" @@ 3 :> "Done")
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ x = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0) /\\ y = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0) /\\ pc = (0 :> "b" @@ 1 :> "Done" @@ 2 :> "Done" @@ 3 :> "Done")']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 4 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 11 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : (\\E j \\in 0..(N-1) : pc[j] # "Done")
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : x[i] = 1
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : pc[i] = "Done" => y[i] <= x[(i-1) % N]
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : x[(i+1) % N] = 1
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : pc[i] \\in {"b", "Done"} => x[i] = 1
+  [SyntaxCheck] PASS: (\\E i \\in 0..(N-1) : pc[i] # "Done") \\/ (\\E i \\in 0..(N-1) : y[i] = 1)
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : y[i] = 1 => x[(i-1) % N] = 1
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : pc[i] = "b" => x[i] = 1
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : pc[(i+1) % N] # "a" => x[(i+1) % N] = 1
+  [SyntaxCheck] PASS: (\\A i \\in 0..(N-1) : pc[i] = "Done") => (\\E i \\in 0..(N-1) : y[i] = 1)
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : y[i] <= x[(i-1) % N]
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : pc[i] = "a"
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : x[i] = 0 => pc[i] = "a"
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : (pc[i] = "Done" /\\ y[i] = 0) => x[(i-1) % N] = 0
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : pc[i] = "Done" => x[i] = 1
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : (pc[i] = "Done" /\\ pc[(i+1) % N] \\in {"b", "Done"}) => x[i] = 1
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : (pc[i] = "Done" /\\ y[i] = 0) => (\\E j \\in 0..(N-1) : pc[j] # "Done")
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : pc[i] \\in {"a", "b"} => y[i] = 0
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : x[(i-1) % N] = 1
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : x[(i-1) % N] = 0
+  [SyntaxCheck] PASS: (\\E i \\in 0..(N-1) : pc[i] # "a") => (\\E i \\in 0..(N-1) : x[i] = 1)
+  [SyntaxCheck] PASS: \\A i \\in 0..(N-1) : y[i] = 0
+Checking 22 candidate invariants in spec file '<redacted>'
+Found 13 / 22 candidate invariants satisfied in 5.79s.
+  Generated invariants (22): ['(\\A i \\in 0..(N-1) : pc[i] = "Done") => (\\E i \\in 0..(N-1) : y[i] = 1)', '(\\E i \\in 0..(N-1) : pc[i] # "Done") \\/ (\\E i \\in 0..(N-1) : y[i] = 1)', '(\\E i \\in 0..(N-1) : pc[i] # "a") => (\\E i \\in 0..(N-1) : x[i] = 1)', '\\A i \\in 0..(N-1) : (\\E j \\in 0..(N-1) : pc[j] # "Done")', '\\A i \\in 0..(N-1) : (pc[i] = "Done" /\\ pc[(i+1) % N] \\in {"b", "Done"}) => x[i] = 1']...
+  Satisfied invariants (13): ['(\\A i \\in 0..(N-1) : pc[i] = "Done") => (\\E i \\in 0..(N-1) : y[i] = 1)', '(\\E i \\in 0..(N-1) : pc[i] # "Done") \\/ (\\E i \\in 0..(N-1) : y[i] = 1)', '(\\E i \\in 0..(N-1) : pc[i] # "a") => (\\E i \\in 0..(N-1) : x[i] = 1)', '\\A i \\in 0..(N-1) : (pc[i] = "Done" /\\ pc[(i+1) % N] \\in {"b", "Done"}) => x[i] = 1', '\\A i \\in 0..(N-1) : pc[(i+1) % N] # "a" => x[(i+1) % N] = 1', '\\A i \\in 0..(N-1) : pc[i] = "Done" => x[i] = 1', '\\A i \\in 0..(N-1) : pc[i] = "Done" => y[i] <= x[(i-1) % N]', '\\A i \\in 0..(N-1) : pc[i] = "b" => x[i] = 1', '\\A i \\in 0..(N-1) : pc[i] \\in {"a", "b"} => y[i] = 0', '\\A i \\in 0..(N-1) : pc[i] \\in {"b", "Done"} => x[i] = 1']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A i \in 0..(N-1) : pc[i] = "b" => x[i] = 1]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A i \in 0..(N-1) : pc[i] = "b" => x[i] = 1
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A i \in 0..(N-1) : pc[i] = "b" => x[i] = 1 inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ x = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1) /\ y = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0) /\ pc = (0 :> "Done" @@ 1 :> "Done" @@ 2 :> "Done" @@ 3 :> "b") post=/\ x' = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1) /\ y' = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0) /\ pc' = (0 :> "Done" @@ 1 :> "Done" @@ 2 :> "Done" @@ 3 :> "b")
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ x = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1) /\\ y = (0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0) /\\ pc = (0 :> "Done" @@ 1 :> "Done" @@ 2 :> "Done" @@ 3 :> "b")']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A i \in 0..(N-1) : x[i] = 0 => pc[i] = "a"]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A i \in 0..(N-1) : x[i] = 0 => pc[i] = "a"
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A i \in 0..(N-1) : x[i] = 0 => pc[i] = "a" inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=\A i \in 0..(N-1) : pc[i] = "b" => x[i] = 1 source=F1[3 clauses; clause 2/3] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A i \in 0..(N-1) : pc[i] = "b" => x[i] = 1 source=F1[3 clauses; clause 2/3] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_1 clause=\A i \in 0..(N-1) : x[i] = 0 => pc[i] = "a" source=F1[3 clauses; clause 3/3] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A i \in 0..(N-1) : x[i] = 0 => pc[i] = "a" source=F1[3 clauses; clause 3/3] target=F2[3 clauses; clause 3/3]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=1 kept=1 removed_clauses=['StrConj_0']
+Total time: 49.65s
+Frame push summary: 2 succeeded, 0 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ \A i \in 0..(N-1) : x[i] = 0 => pc[i] = "a"
+
+=== RETURN CODE: 0 ===

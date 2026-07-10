@@ -1,0 +1,7 @@
+{
+  "constants": "CONSTANTS\nRM={rm1,rm2,rm3}\nrm1=rm1\nrm2=rm2\nrm3=rm3\n",
+  "constraint": "",
+  "model_consts": "CONSTANT rm1,rm2,rm3",
+  "symmetry": false,
+  "typeok": "TCTypeOK"
+}

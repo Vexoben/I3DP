@@ -1,0 +1,21 @@
+{
+  "constants": [
+    "CONSTANTS",
+    "Nil = Nil",
+    "Server = {n1,n2,n3}",
+    "Secondary = Secondary",
+    "Primary = Primary",
+    "MaxLogLen = 0",
+    "MaxTerm = 3",
+    "MaxConfigVersion = 3",
+    "InitTerm = 0",
+    "Nat <- NatFinite",
+    "n1 = n1",
+    "n2 = n2",
+    "n3 = n3"
+  ],
+  "constraint": "CONSTRAINT StateConstraint",
+  "model_consts": "CONSTANT n1,n2,n3",
+  "symmetry": true,
+  "typeok": "TypeOKRandom"
+}

@@ -1,0 +1,7 @@
+{
+  "constants": "CONSTANTS\nNode={n1,n2,n3}\nn1=n1\nn2=n2\nn3=n3\n",
+  "constraint": "CONSTRAINT StateConstraint",
+  "model_consts": "CONSTANT n1,n2,n3",
+  "symmetry": true,
+  "typeok": "TypeOKRandom"
+}

@@ -1,0 +1,7 @@
+{
+  "constants": "CONSTANTS\nNode={n1,n2,n3}\nPacket={p1,p2}\nn1=n1\nn2=n2\nn3=n3\np1=p1\np2=p2\n",
+  "constraint": "",
+  "model_consts": "CONSTANT n1,n2,n3,p1,p2",
+  "symmetry": true,
+  "typeok": "TypeOK"
+}

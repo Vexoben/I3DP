@@ -1,0 +1,205 @@
+=== STDOUT ===
+I3DP started with arguments: Namespace(spec='<redacted>', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
+Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
+Cleaning artifacts from the previous run.
+Deleted 155 items from <redacted>
+Deleted 53 items from <redacted>
+Deleted 16 items from <redacted>
+Deleted: <redacted>
+Deleted: <redacted>
+Cleanup completed. Deleted 226 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ leader = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg = {<<n1,n1>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,FALSE>>}) /\ decided = {<<n1,v2>>} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n1,n4>>} post=/\ leader' = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg' = {<<n1,n1>>} /\ voting_quorum' = {n2,n3,n4} /\ voted' = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,FALSE>>}) /\ decided' = {<<n1,v2>>} /\ votes' = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg' = {<<n1,n4>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ leader = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\\ vote_msg = {<<n1,n1>>} /\\ voting_quorum = {n2,n3,n4} /\\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,FALSE>>}) /\\ decided = {<<n1,v2>>} /\\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\\ vote_request_msg = {<<n1,n4>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 9 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 15 complete invariant clauses
+Generated 15 candidate invariant clauses from LLM
+[Generalize] Adding 14 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A i, j \\in Node : \\A k, m \\in Value : (leader[i] /\\ leader[j] /\\ <<i,k>> \\in decided /\\ <<j,m>> \\in decided) => k = m
+  [SyntaxCheck] PASS: \\A i \\in Node : \\A v \\in Value : <<i,v>> \\in decided => leader[i]
+  [SyntaxCheck] PASS: \\A i, j \\in Node : voted[j]
+  [SyntaxCheck] PASS: \\A i \\in Node : leader[i] => \\E Q \\in Quorum : \\A v \\in Q : <<v,i>> \\in vote_msg
+  [SyntaxCheck] PASS: \\A i \\in Node : \\A vx \\in Value : <<i,vx>> \\in decided => (\\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes)
+  [SyntaxCheck] PASS: \\A i, j \\in Node : i = j
+  [SyntaxCheck] PASS: \\A i, j \\in Node : \\E Q1, Q2 \\in Quorum : \\E v \\in Q1 \\cap Q2 : <<i,v>> \\in votes /\\ <<j,v>> \\in votes
+  [SyntaxCheck] PASS: \\A i \\in Node : \\E Q \\in Quorum : \\A v \\in Q : <<v,i>> \\in vote_msg
+  [SyntaxCheck] PASS: \\A i \\in Node : \\E j \\in Node : <<i,j>> \\in vote_msg
+  [SyntaxCheck] PASS: \\A i, j \\in Node : (leader[i] /\\ leader[j] /\\ i # j) => \\E Q1, Q2 \\in Quorum : \\E v \\in Q1 \\cap Q2 : <<i,v>> \\in votes /\\ <<j,v>> \\in votes
+  [SyntaxCheck] PASS: \\A i, j \\in Node : <<i,j>> \\in votes => voted[j]
+  [SyntaxCheck] PASS: \\A i, j \\in Node : (leader[i] /\\ leader[j]) => i = j
+  [SyntaxCheck] PASS: \\A i, j \\in Node : <<j,i>> \\in vote_msg
+  [SyntaxCheck] PASS: \\A i, j1, j2 \\in Node : (<<i,j1>> \\in vote_msg /\\ <<i,j2>> \\in vote_msg) => j1 = j2
+  [SyntaxCheck] PASS: \\A i, j \\in Node : <<i,j>> \\in votes => <<j,i>> \\in vote_msg
+  [SyntaxCheck] PASS: \\A i \\in Node : leader[i] => \\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes
+  [SyntaxCheck] PASS: \\A i \\in Node : \\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes
+  [SyntaxCheck] PASS: \\A i, j \\in Node : voted[i]
+  [SyntaxCheck] PASS: \\A i, j1, j2 \\in Node : (<<j1,i>> \\in votes /\\ <<j2,i>> \\in votes) => j1 = j2
+  [SyntaxCheck] PASS: \\A i, j1, j2 \\in Node : j1 = j2
+  [SyntaxCheck] PASS: \\A i \\in Node : (\\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes)
+  [SyntaxCheck] PASS: \\A i, j \\in Node : <<j,i>> \\in vote_request_msg
+  [SyntaxCheck] PASS: \\A i \\in Node : voted[i] => \\E j \\in Node : <<i,j>> \\in vote_msg
+  [SyntaxCheck] FAIL: \\A i, j \\in Node : k = m
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A i, j \\in Node : <<i,j>> \\in vote_msg => <<j,i>> \\in vote_request_msg
+  [SyntaxCheck] PASS: \\A i, j \\in Node : <<i,j>> \\in vote_msg => voted[i]
+  [SyntaxCheck] PASS: \\A v \\in voting_quorum : voted[v]
+  [SyntaxCheck] PASS: \\A i \\in Node : leader[i]
+  Failed invariants appended to: <redacted>
+Checking 27 candidate invariants in spec file '<redacted>'
+Found 14 / 27 candidate invariants satisfied in 201.51s.
+  Generated invariants (27): ['\\A i \\in Node : (\\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes)', '\\A i \\in Node : \\A v \\in Value : <<i,v>> \\in decided => leader[i]', '\\A i \\in Node : \\A vx \\in Value : <<i,vx>> \\in decided => (\\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes)', '\\A i \\in Node : \\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes', '\\A i \\in Node : \\E Q \\in Quorum : \\A v \\in Q : <<v,i>> \\in vote_msg']...
+  Satisfied invariants (14): ['\\A i \\in Node : \\A v \\in Value : <<i,v>> \\in decided => leader[i]', '\\A i \\in Node : \\A vx \\in Value : <<i,vx>> \\in decided => (\\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes)', '\\A i \\in Node : leader[i] => \\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes', '\\A i \\in Node : leader[i] => \\E Q \\in Quorum : \\A v \\in Q : <<v,i>> \\in vote_msg', '\\A i \\in Node : voted[i] => \\E j \\in Node : <<i,j>> \\in vote_msg', '\\A i, j \\in Node : (leader[i] /\\ leader[j] /\\ i # j) => \\E Q1, Q2 \\in Quorum : \\E v \\in Q1 \\cap Q2 : <<i,v>> \\in votes /\\ <<j,v>> \\in votes', '\\A i, j \\in Node : (leader[i] /\\ leader[j]) => i = j', '\\A i, j \\in Node : <<i,j>> \\in vote_msg => <<j,i>> \\in vote_request_msg', '\\A i, j \\in Node : <<i,j>> \\in vote_msg => voted[i]', '\\A i, j \\in Node : <<i,j>> \\in votes => <<j,i>> \\in vote_msg']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A i, j \in Node : <<i,j>> \in votes => voted[j]]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A i, j \in Node : <<i,j>> \in votes => voted[j]
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A i, j \in Node : <<i,j>> \in votes => voted[j] inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ leader = SetAsFun({<<n1,TRUE>>,<<n2,FALSE>>,<<n3,TRUE>>,<<n4,FALSE>>}) /\ vote_msg = {<<n1,n1>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {<<n2,v2>>} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n2,n2>>,<<n2,n3>>,<<n3,n1>>,<<n3,n2>>,<<n3,n3>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n1,n4>>} post=/\ leader' = SetAsFun({<<n1,TRUE>>,<<n2,FALSE>>,<<n3,TRUE>>,<<n4,FALSE>>}) /\ vote_msg' = {<<n1,n1>>} /\ voting_quorum' = {n2,n3,n4} /\ voted' = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided' = {<<n2,v2>>} /\ votes' = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n2,n2>>,<<n2,n3>>,<<n3,n1>>,<<n3,n2>>,<<n3,n3>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg' = {<<n1,n4>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ leader = SetAsFun({<<n1,TRUE>>,<<n2,FALSE>>,<<n3,TRUE>>,<<n4,FALSE>>}) /\\ vote_msg = {<<n1,n1>>} /\\ voting_quorum = {n2,n3,n4} /\\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\\ decided = {<<n2,v2>>} /\\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n2,n2>>,<<n2,n3>>,<<n3,n1>>,<<n3,n2>>,<<n3,n3>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\\ vote_request_msg = {<<n1,n4>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ leader = SetAsFun({<<n1,TRUE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg = {<<n1,n1>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {<<n3,v2>>} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n2,n2>>,<<n2,n3>>,<<n3,n1>>,<<n3,n2>>,<<n3,n3>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n1,n4>>} post=/\ leader' = SetAsFun({<<n1,TRUE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg' = {<<n1,n1>>} /\ voting_quorum' = {n2,n3,n4} /\ voted' = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided' = {<<n3,v2>>} /\ votes' = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n2,n2>>,<<n2,n3>>,<<n3,n1>>,<<n3,n2>>,<<n3,n3>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg' = {<<n1,n4>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ leader = SetAsFun({<<n1,TRUE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\\ vote_msg = {<<n1,n1>>} /\\ voting_quorum = {n2,n3,n4} /\\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\\ decided = {<<n3,v2>>} /\\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n2,n1>>,<<n2,n2>>,<<n2,n3>>,<<n3,n1>>,<<n3,n2>>,<<n3,n3>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\\ vote_request_msg = {<<n1,n4>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_2
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_2=\A i, j \in Node : <<i,j>> \in votes => <<j,i>> \in vote_msg]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_2 clause=\A i, j \in Node : <<i,j>> \in votes => <<j,i>> \in vote_msg
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_2 clause=\A i, j \in Node : <<i,j>> \in votes => <<j,i>> \in vote_msg inserted=True target=F1[4 clauses; clause 4/4]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,TRUE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg = {<<n1,n1>>,<<n2,n1>>,<<n2,n4>>,<<n3,n1>>,<<n3,n4>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {<<n4,v1>>} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n1,n4>>} post=/\ leader' = SetAsFun({<<n1,FALSE>>,<<n2,TRUE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg' = {<<n1,n1>>,<<n2,n1>>,<<n2,n4>>,<<n3,n1>>,<<n3,n4>>,<<n4,n4>>} /\ voting_quorum' = {n2,n3,n4} /\ voted' = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided' = {<<n4,v1>>} /\ votes' = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg' = {<<n1,n4>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ leader = SetAsFun({<<n1,FALSE>>,<<n2,TRUE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\\ vote_msg = {<<n1,n1>>,<<n2,n1>>,<<n2,n4>>,<<n3,n1>>,<<n3,n4>>,<<n4,n4>>} /\\ voting_quorum = {n2,n3,n4} /\\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\\ decided = {<<n4,v1>>} /\\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\\ vote_request_msg = {<<n1,n4>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_3
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_3
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_3
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_3=\A i \in Node : \A v \in Value : <<i,v>> \in decided => leader[i]]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_3 clause=\A i \in Node : \A v \in Value : <<i,v>> \in decided => leader[i]
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_3 clause=\A i \in Node : \A v \in Value : <<i,v>> \in decided => leader[i] inserted=True target=F1[5 clauses; clause 5/5]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=\A i, j \in Node : <<i,j>> \in votes => voted[j] source=F1[5 clauses; clause 2/5] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] FAIL witness found F[1] clause=StrConj_0
+Clause push failed clause_name=StrConj_0 clause=\A i, j \in Node : <<i,j>> \in votes => voted[j] source=F1[5 clauses; clause 2/5] target=F2[1 clauses; clause absent] pre=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n1,n3>>,<<n2,n2>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ decided = {<<n4,v2>>} /\ votes = {} /\ vote_request_msg = {<<n1,n1>>,<<n4,n3>>} post=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n1,n3>>,<<n2,n2>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ decided = {<<n4,v2>>} /\ votes = {<<n3,n1>>} /\ vote_request_msg = {<<n1,n1>>,<<n4,n3>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_4
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_4
+Using existing clause pool for push failure level=1 clause=StrConj_4
+Local push-failure blocking level=1 clause_name=StrConj_4 clause=\A i, j \in Node : <<i,j>> \in vote_msg => voted[i] inserted=True target=F1[6 clauses; clause 3/6] pre=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n1,n3>>,<<n2,n2>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ decided = {<<n4,v2>>} /\ votes = {} /\ vote_request_msg = {<<n1,n1>>,<<n4,n3>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_0 clause=\A i, j \in Node : <<i,j>> \in votes => voted[j] source=F1[6 clauses; clause 2/6] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A i, j \in Node : <<i,j>> \in votes => voted[j] source=F1[6 clauses; clause 2/6] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_4 clause=\A i, j \in Node : <<i,j>> \in vote_msg => voted[i] source=F1[6 clauses; clause 3/6] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_4
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_4
+Clause push succeeded clause_name=StrConj_4 clause=\A i, j \in Node : <<i,j>> \in vote_msg => voted[i] source=F1[6 clauses; clause 3/6] target=F2[3 clauses; clause 3/3]
+Attempting clause push clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j source=F1[6 clauses; clause 4/6] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] FAIL witness found F[1] clause=StrConj_1
+Clause push failed clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j source=F1[6 clauses; clause 4/6] target=F2[3 clauses; clause absent] pre=/\ leader = SetAsFun({<<n1,TRUE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg = {<<n1,n1>>,<<n2,n1>>,<<n2,n3>>,<<n2,n4>>,<<n3,n1>>,<<n3,n4>>,<<n4,n2>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n2,n4>>,<<n3,n2>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n2,n4>>,<<n4,n3>>} post=/\ leader = SetAsFun({<<n1,TRUE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n2,n1>>,<<n2,n3>>,<<n2,n4>>,<<n3,n1>>,<<n3,n4>>,<<n4,n2>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n2,n4>>,<<n3,n2>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n2,n4>>,<<n4,n3>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_5
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_5
+Using existing clause pool for push failure level=1 clause=StrConj_5
+Local push-failure blocking level=1 clause_name=StrConj_5 clause=\A i, j \in Node : <<i,j>> \in vote_msg => <<j,i>> \in vote_request_msg inserted=True target=F1[7 clauses; clause 7/7] pre=/\ leader = SetAsFun({<<n1,TRUE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg = {<<n1,n1>>,<<n2,n1>>,<<n2,n3>>,<<n2,n4>>,<<n3,n1>>,<<n3,n4>>,<<n4,n2>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n2,n4>>,<<n3,n2>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n2,n4>>,<<n4,n3>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j source=F1[7 clauses; clause 4/7] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] FAIL witness found F[1] clause=StrConj_1
+Clause push failed clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j source=F1[7 clauses; clause 4/7] target=F2[3 clauses; clause absent] pre=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>,<<n3,n3>>,<<n4,n3>>} /\ voting_quorum = {n1,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n3,n1>>,<<n3,n3>>,<<n3,n4>>} /\ vote_request_msg = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n1,n4>>,<<n3,n1>>,<<n3,n3>>,<<n3,n4>>} post=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>,<<n3,n3>>,<<n4,n3>>} /\ voting_quorum = {n1,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n3,n1>>,<<n3,n3>>,<<n3,n4>>} /\ vote_request_msg = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n1,n4>>,<<n3,n1>>,<<n3,n3>>,<<n3,n4>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_6
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_6
+Using existing clause pool for push failure level=1 clause=StrConj_6
+Local push-failure blocking level=1 clause_name=StrConj_6 clause=\A i \in Node : leader[i] => \E Q \in Quorum : \A v \in Q : <<i,v>> \in votes inserted=True target=F1[8 clauses; clause 8/8] pre=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n1,n3>>,<<n2,n1>>,<<n3,n1>>,<<n3,n3>>,<<n4,n3>>} /\ voting_quorum = {n1,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n3,n1>>,<<n3,n3>>,<<n3,n4>>} /\ vote_request_msg = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n1,n4>>,<<n3,n1>>,<<n3,n3>>,<<n3,n4>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j source=F1[8 clauses; clause 4/8] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] FAIL witness found F[1] clause=StrConj_1
+Clause push failed clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j source=F1[8 clauses; clause 4/8] target=F2[3 clauses; clause absent] pre=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n1,n4>>,<<n2,n1>>,<<n2,n3>>,<<n2,n4>>,<<n3,n1>>,<<n3,n3>>,<<n3,n4>>,<<n4,n1>>,<<n4,n3>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n3,n2>>,<<n3,n3>>,<<n3,n4>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n1,n4>>,<<n2,n1>>,<<n3,n2>>,<<n3,n3>>,<<n3,n4>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} post=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n1,n4>>,<<n2,n1>>,<<n2,n3>>,<<n2,n4>>,<<n3,n1>>,<<n3,n3>>,<<n3,n4>>,<<n4,n1>>,<<n4,n3>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n3,n2>>,<<n3,n3>>,<<n3,n4>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n1,n4>>,<<n2,n1>>,<<n3,n2>>,<<n3,n3>>,<<n3,n4>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_7
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_7
+Using existing clause pool for push failure level=1 clause=StrConj_7
+Local push-failure blocking level=1 clause_name=StrConj_7 clause=\A i, j1, j2 \in Node : (<<j1,i>> \in votes /\ <<j2,i>> \in votes) => j1 = j2 inserted=True target=F1[9 clauses; clause 9/9] pre=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ vote_msg = {<<n1,n1>>,<<n1,n4>>,<<n2,n1>>,<<n2,n3>>,<<n2,n4>>,<<n3,n1>>,<<n3,n3>>,<<n3,n4>>,<<n4,n1>>,<<n4,n3>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,TRUE>>,<<n2,TRUE>>,<<n3,TRUE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n3,n2>>,<<n3,n3>>,<<n3,n4>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ vote_request_msg = {<<n1,n1>>,<<n1,n2>>,<<n1,n3>>,<<n1,n4>>,<<n2,n1>>,<<n3,n2>>,<<n3,n3>>,<<n3,n4>>,<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j source=F1[9 clauses; clause 4/9] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A i, j \in Node : (leader[i] /\ leader[j]) => i = j source=F1[9 clauses; clause 4/9] target=F2[4 clauses; clause 4/4]
+Attempting clause push clause_name=StrConj_2 clause=\A i, j \in Node : <<i,j>> \in votes => <<j,i>> \in vote_msg source=F1[9 clauses; clause 5/9] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=\A i, j \in Node : <<i,j>> \in votes => <<j,i>> \in vote_msg source=F1[9 clauses; clause 5/9] target=F2[5 clauses; clause 5/5]
+Attempting clause push clause_name=StrConj_3 clause=\A i \in Node : \A v \in Value : <<i,v>> \in decided => leader[i] source=F1[9 clauses; clause 6/9] target=F2[5 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_3
+Clause push succeeded clause_name=StrConj_3 clause=\A i \in Node : \A v \in Value : <<i,v>> \in decided => leader[i] source=F1[9 clauses; clause 6/9] target=F2[6 clauses; clause 6/6]
+Attempting clause push clause_name=StrConj_5 clause=\A i, j \in Node : <<i,j>> \in vote_msg => <<j,i>> \in vote_request_msg source=F1[9 clauses; clause 7/9] target=F2[6 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_5
+Clause push succeeded clause_name=StrConj_5 clause=\A i, j \in Node : <<i,j>> \in vote_msg => <<j,i>> \in vote_request_msg source=F1[9 clauses; clause 7/9] target=F2[7 clauses; clause 7/7]
+Attempting clause push clause_name=StrConj_6 clause=\A i \in Node : leader[i] => \E Q \in Quorum : \A v \in Q : <<i,v>> \in votes source=F1[9 clauses; clause 8/9] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_6
+Clause push succeeded clause_name=StrConj_6 clause=\A i \in Node : leader[i] => \E Q \in Quorum : \A v \in Q : <<i,v>> \in votes source=F1[9 clauses; clause 8/9] target=F2[8 clauses; clause 8/8]
+Attempting clause push clause_name=StrConj_7 clause=\A i, j1, j2 \in Node : (<<j1,i>> \in votes /\ <<j2,i>> \in votes) => j1 = j2 source=F1[9 clauses; clause 9/9] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] FAIL witness found F[1] clause=StrConj_7
+Clause push failed clause_name=StrConj_7 clause=\A i, j1, j2 \in Node : (<<j1,i>> \in votes /\ <<j2,i>> \in votes) => j1 = j2 source=F1[9 clauses; clause 9/9] target=F2[8 clauses; clause absent] pre=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg = {<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n4,n4>>} /\ vote_request_msg = {<<n1,n1>>,<<n1,n4>>,<<n2,n4>>,<<n3,n4>>,<<n4,n4>>} post=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg = {<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n3,n4>>,<<n4,n4>>} /\ vote_request_msg = {<<n1,n1>>,<<n1,n4>>,<<n2,n4>>,<<n3,n4>>,<<n4,n4>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_8
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_8
+Using existing clause pool for push failure level=1 clause=StrConj_8
+Local push-failure blocking level=1 clause_name=StrConj_8 clause=\A i, j1, j2 \in Node : (<<i,j1>> \in vote_msg /\ <<i,j2>> \in vote_msg) => j1 = j2 inserted=True target=F1[10 clauses; clause 10/10] pre=/\ leader = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,FALSE>>}) /\ vote_msg = {<<n4,n1>>,<<n4,n2>>,<<n4,n3>>,<<n4,n4>>} /\ voting_quorum = {n2,n3,n4} /\ voted = SetAsFun({<<n1,FALSE>>,<<n2,FALSE>>,<<n3,FALSE>>,<<n4,TRUE>>}) /\ decided = {} /\ votes = {<<n4,n4>>} /\ vote_request_msg = {<<n1,n1>>,<<n1,n4>>,<<n2,n4>>,<<n3,n4>>,<<n4,n4>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_7 clause=\A i, j1, j2 \in Node : (<<j1,i>> \in votes /\ <<j2,i>> \in votes) => j1 = j2 source=F1[10 clauses; clause 9/10] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_7
+Clause push succeeded clause_name=StrConj_7 clause=\A i, j1, j2 \in Node : (<<j1,i>> \in votes /\ <<j2,i>> \in votes) => j1 = j2 source=F1[10 clauses; clause 9/10] target=F2[9 clauses; clause 9/9]
+Attempting clause push clause_name=StrConj_8 clause=\A i, j1, j2 \in Node : (<<i,j1>> \in vote_msg /\ <<i,j2>> \in vote_msg) => j1 = j2 source=F1[10 clauses; clause 10/10] target=F2[9 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_8
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_8
+Clause push succeeded clause_name=StrConj_8 clause=\A i, j1, j2 \in Node : (<<i,j1>> \in vote_msg /\ <<i,j2>> \in vote_msg) => j1 = j2 source=F1[10 clauses; clause 10/10] target=F2[10 clauses; clause 10/10]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=4 kept=5 removed_clauses=['StrConj_0', 'StrConj_1', 'StrConj_5', 'StrConj_7']
+Total time: 383.17s
+Frame push summary: 9 succeeded, 5 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOKRandom
+  /\ Safety
+  /\ \A i, j \in Node : <<i,j>> \in vote_msg => voted[i]
+  /\ \A i, j \in Node : <<i,j>> \in votes => <<j,i>> \in vote_msg
+  /\ \A i \in Node : \A v \in Value : <<i,v>> \in decided => leader[i]
+  /\ \A i \in Node : leader[i] => \E Q \in Quorum : \A v \in Q : <<i,v>> \in votes
+  /\ \A i, j1, j2 \in Node : (<<i,j1>> \in vote_msg /\ <<i,j2>> \in vote_msg) => j1 = j2
+
+=== RETURN CODE: 0 ===

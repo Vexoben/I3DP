@@ -1,0 +1,13 @@
+{
+  "constants": [
+    "CONSTANTS",
+    "RM={rm1,rm2,rm3}",
+    "rm1 = rm1",
+    "rm2 = rm2",
+    "rm3 = rm3"
+  ],
+  "constraint": "",
+  "model_consts": "CONSTANT rm1,rm2,rm3",
+  "symmetry": true,
+  "typeok": "TypeOK"
+}

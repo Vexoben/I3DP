@@ -1,0 +1,157 @@
+=== STDOUT ===
+I3DP started with arguments: Namespace(spec='<redacted>', seed=351334, tlc_workers='auto', java_exe=None, debug=True, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, use_apalache=False, all_tlc=True, apalache_heap_gb=None)
+Cleaning artifacts from the previous run.
+Deleted 124 items from <redacted>
+Deleted 74 items from <redacted>
+Deleted 12 items from <redacted>
+Deleted: <redacted>
+Cleanup completed. Deleted 211 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ vote_request_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> TRUE ) /\ voting_quorum = {n1, n2} /\ leader = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\ voted = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) post=/\ vote_request_msg' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> FALSE @@ <<n3, n3>> :> TRUE ) /\ voting_quorum' = {n1, n2} /\ leader' = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ vote_msg' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> FALSE @@ <<n2, n3>> :> FALSE @@ <<n3, n1>> :> FALSE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> FALSE ) /\ voted' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ votes' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> FALSE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> FALSE )
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ vote_request_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> TRUE ) /\\ voting_quorum = {n1, n2} /\\ leader = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\\ voted = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE )']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 6 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 13 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A v \\in Node : (\\E j \\in Node : vote_msg[<<v,j>>])
+  [SyntaxCheck] PASS: \\A v \\in Node : voted[v] => (\\E j \\in Node : vote_msg[<<v,j>>])
+  [SyntaxCheck] PASS: \\A src, d1, d2 \\in Node : (vote_msg[<<src,d1>>] /\\ vote_msg[<<src,d2>>]) => d1 = d2
+  [SyntaxCheck] PASS: \\A i \\in Node : (\\A v \\in voting_quorum : vote_msg[<<v,i>>] /\\ voted[v])
+  [SyntaxCheck] PASS: \\A i, j1, j2 \\in Node : (j1 = j2)
+  [SyntaxCheck] PASS: \\A i \\in Node : leader[i] => (\\E Q \\in Quorums : \\A v \\in Q : votes[<<i,v>>])
+  [SyntaxCheck] PASS: \\A i, j \\in Node : voted[i]
+  [SyntaxCheck] PASS: \\A i, j \\in Node : voted[j]
+  [SyntaxCheck] PASS: \\A i, j \\in Node : vote_request_msg[<<j,i>>]
+  [SyntaxCheck] PASS: \\A i, j \\in Node : vote_msg[<<i,j>>] => voted[i]
+  [SyntaxCheck] PASS: \\A src, d1, d2 \\in Node : d1 = d2
+  [SyntaxCheck] PASS: \\A i, j \\in Node : votes[<<i,j>>] => vote_msg[<<j,i>>]
+  [SyntaxCheck] PASS: \\A i \\in Node : leader[i] => (\\A v \\in voting_quorum : voted[v])
+  [SyntaxCheck] PASS: \\A i, j \\in Node : vote_msg[<<i,j>>] => vote_request_msg[<<j,i>>]
+  [SyntaxCheck] PASS: \\A i \\in Node : (\\A j \\in Node : ~vote_msg[<<i,j>>])
+  [SyntaxCheck] PASS: \\A i \\in Node : (\\A v \\in voting_quorum : votes[<<i,v>>])
+  [SyntaxCheck] PASS: \\A i \\in Node : (\\E Q \\in Quorums : \\A v \\in Q : votes[<<i,v>>])
+  [SyntaxCheck] PASS: \\A i, j \\in Node : vote_msg[<<j,i>>]
+  [SyntaxCheck] PASS: \\A i, j \\in Node : votes[<<i,j>>] => voted[j]
+  [SyntaxCheck] PASS: \\A i \\in Node : leader[i] => (\\A v \\in voting_quorum : vote_msg[<<v,i>>])
+  [SyntaxCheck] PASS: \\A i \\in Node : (\\A v \\in voting_quorum : vote_msg[<<v,i>>])
+  [SyntaxCheck] PASS: \\A i \\in Node : leader[i] => (\\A v \\in voting_quorum : votes[<<i,v>>])
+  [SyntaxCheck] PASS: \\A i \\in Node : leader[i] => (\\A v \\in voting_quorum : vote_msg[<<v,i>>] /\\ voted[v])
+  [SyntaxCheck] PASS: \\A i, j1, j2 \\in Node : (vote_msg[<<i,j1>>] /\\ vote_msg[<<i,j2>>]) => (j1 = j2)
+  [SyntaxCheck] PASS: \\A i \\in Node : (~voted[i]) => (\\A j \\in Node : ~vote_msg[<<i,j>>])
+  [SyntaxCheck] PASS: \\A i \\in Node : (\\A v \\in voting_quorum : voted[v])
+  [SyntaxCheck] PASS: \\E Q \\in Quorums : \\A v \\in Q : (\\A i \\in Node : votes[<<i,v>>] => voted[v])
+Checking 27 candidate invariants in spec file '<redacted>'
+Found 14 / 27 candidate invariants satisfied in 7.93s.
+  Generated invariants (27): ['\\A i \\in Node : (\\A j \\in Node : ~vote_msg[<<i,j>>])', '\\A i \\in Node : (\\A v \\in voting_quorum : vote_msg[<<v,i>>] /\\ voted[v])', '\\A i \\in Node : (\\A v \\in voting_quorum : vote_msg[<<v,i>>])', '\\A i \\in Node : (\\A v \\in voting_quorum : voted[v])', '\\A i \\in Node : (\\A v \\in voting_quorum : votes[<<i,v>>])']...
+  Satisfied invariants (14): ['\\A i \\in Node : (~voted[i]) => (\\A j \\in Node : ~vote_msg[<<i,j>>])', '\\A i \\in Node : leader[i] => (\\A v \\in voting_quorum : vote_msg[<<v,i>>] /\\ voted[v])', '\\A i \\in Node : leader[i] => (\\A v \\in voting_quorum : vote_msg[<<v,i>>])', '\\A i \\in Node : leader[i] => (\\A v \\in voting_quorum : voted[v])', '\\A i \\in Node : leader[i] => (\\A v \\in voting_quorum : votes[<<i,v>>])', '\\A i \\in Node : leader[i] => (\\E Q \\in Quorums : \\A v \\in Q : votes[<<i,v>>])', '\\A i, j \\in Node : vote_msg[<<i,j>>] => vote_request_msg[<<j,i>>]', '\\A i, j \\in Node : vote_msg[<<i,j>>] => voted[i]', '\\A i, j \\in Node : votes[<<i,j>>] => vote_msg[<<j,i>>]', '\\A i, j \\in Node : votes[<<i,j>>] => voted[j]']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A i, j \in Node : votes[<<i,j>>] => voted[j]]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A i, j \in Node : votes[<<i,j>>] => voted[j]
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A i, j \in Node : votes[<<i,j>>] => voted[j] inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ vote_request_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\ voting_quorum = {n2, n3} /\ leader = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> TRUE ) /\ voted = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE) /\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> FALSE ) post=/\ vote_request_msg' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> FALSE @@ <<n2, n3>> :> FALSE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> FALSE ) /\ voting_quorum' = {n2, n3} /\ leader' = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ vote_msg' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> FALSE @@ <<n2, n3>> :> FALSE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> FALSE @@ <<n3, n3>> :> TRUE ) /\ voted' = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE) /\ votes' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> FALSE @@ <<n3, n2>> :> FALSE @@ <<n3, n3>> :> FALSE )
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ vote_request_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\\ voting_quorum = {n2, n3} /\\ leader = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> TRUE ) /\\ voted = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE) /\\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> FALSE )']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A i, j \in Node : votes[<<i,j>>] => vote_msg[<<j,i>>]]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A i, j \in Node : votes[<<i,j>>] => vote_msg[<<j,i>>]
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A i, j \in Node : votes[<<i,j>>] => vote_msg[<<j,i>>] inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ vote_request_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> TRUE ) /\ voting_quorum = {n1, n3} /\ leader = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ vote_msg = ( <<n1, n1>> :> TRUE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> TRUE ) /\ voted = (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> TRUE) /\ votes = ( <<n1, n1>> :> TRUE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> FALSE ) post=/\ vote_request_msg' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> FALSE @@ <<n2, n3>> :> FALSE @@ <<n3, n1>> :> FALSE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE ) /\ voting_quorum' = {n1, n3} /\ leader' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ vote_msg' = ( <<n1, n1>> :> TRUE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> FALSE @@ <<n3, n3>> :> TRUE ) /\ voted' = (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> TRUE) /\ votes' = ( <<n1, n1>> :> TRUE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> FALSE @@ <<n2, n3>> :> FALSE @@ <<n3, n1>> :> FALSE @@ <<n3, n2>> :> FALSE @@ <<n3, n3>> :> FALSE )
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ vote_request_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> TRUE ) /\\ voting_quorum = {n1, n3} /\\ leader = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\\ vote_msg = ( <<n1, n1>> :> TRUE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> TRUE ) /\\ voted = (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> TRUE) /\\ votes = ( <<n1, n1>> :> TRUE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> FALSE )']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_2
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_2=\A i, j \in Node : vote_msg[<<i,j>>] => voted[i]]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_2 clause=\A i, j \in Node : vote_msg[<<i,j>>] => voted[i]
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_2 clause=\A i, j \in Node : vote_msg[<<i,j>>] => voted[i] inserted=True target=F1[4 clauses; clause 3/4]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ vote_request_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\ voting_quorum = {n2, n3} /\ leader = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\ voted = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE) /\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> FALSE ) post=/\ vote_request_msg' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> FALSE @@ <<n3, n1>> :> FALSE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> FALSE ) /\ voting_quorum' = {n2, n3} /\ leader' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ vote_msg' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> FALSE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> FALSE ) /\ voted' = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE) /\ votes' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> FALSE @@ <<n3, n2>> :> FALSE @@ <<n3, n3>> :> FALSE )
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ vote_request_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\\ voting_quorum = {n2, n3} /\\ leader = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> FALSE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\\ voted = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE) /\\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> FALSE )']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_3
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_3
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_3
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_3=\A i, j \in Node : vote_msg[<<i,j>>] => vote_request_msg[<<j,i>>]]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_3 clause=\A i, j \in Node : vote_msg[<<i,j>>] => vote_request_msg[<<j,i>>]
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_3 clause=\A i, j \in Node : vote_msg[<<i,j>>] => vote_request_msg[<<j,i>>] inserted=True target=F1[5 clauses; clause 5/5]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ vote_request_msg = ( <<n1, n1>> :> TRUE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> TRUE ) /\ voting_quorum = {n1, n3} /\ leader = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\ voted = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE) /\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> FALSE ) post=/\ vote_request_msg' = ( <<n1, n1>> :> TRUE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> FALSE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE ) /\ voting_quorum' = {n1, n3} /\ leader' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ vote_msg' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> FALSE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> FALSE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> FALSE ) /\ voted' = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE) /\ votes' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> FALSE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> FALSE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> FALSE @@ <<n3, n3>> :> FALSE )
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ vote_request_msg = ( <<n1, n1>> :> TRUE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> TRUE ) /\\ voting_quorum = {n1, n3} /\\ leader = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) /\\ voted = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE) /\\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> FALSE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> FALSE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> FALSE @@   <<n3, n3>> :> FALSE )']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_4
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_4
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_4
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_4=\A i \in Node : leader[i] => (\A v \in voting_quorum : votes[<<i,v>>])]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_4 clause=\A i \in Node : leader[i] => (\A v \in voting_quorum : votes[<<i,v>>])
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_4 clause=\A i \in Node : leader[i] => (\A v \in voting_quorum : votes[<<i,v>>]) inserted=True target=F1[6 clauses; clause 6/6]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ vote_request_msg = ( <<n1, n1>> :> TRUE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> TRUE ) /\ voting_quorum = {n2, n3} /\ leader = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> TRUE ) /\ voted = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE) /\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE ) post=/\ vote_request_msg' = ( <<n1, n1>> :> TRUE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE ) /\ voting_quorum' = {n2, n3} /\ leader' = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ vote_msg' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> FALSE @@ <<n2, n1>> :> TRUE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> TRUE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> TRUE ) /\ voted' = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE) /\ votes' = ( <<n1, n1>> :> FALSE @@ <<n1, n2>> :> TRUE @@ <<n1, n3>> :> TRUE @@ <<n2, n1>> :> FALSE @@ <<n2, n2>> :> TRUE @@ <<n2, n3>> :> TRUE @@ <<n3, n1>> :> FALSE @@ <<n3, n2>> :> TRUE @@ <<n3, n3>> :> FALSE )
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ vote_request_msg = ( <<n1, n1>> :> TRUE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> TRUE ) /\\ voting_quorum = {n2, n3} /\\ leader = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\\ vote_msg = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> FALSE @@   <<n2, n1>> :> TRUE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> TRUE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> TRUE ) /\\ voted = (n1 :> TRUE @@ n2 :> TRUE @@ n3 :> TRUE) /\\ votes = ( <<n1, n1>> :> FALSE @@   <<n1, n2>> :> TRUE @@   <<n1, n3>> :> TRUE @@   <<n2, n1>> :> FALSE @@   <<n2, n2>> :> TRUE @@   <<n2, n3>> :> TRUE @@   <<n3, n1>> :> FALSE @@   <<n3, n2>> :> TRUE @@   <<n3, n3>> :> FALSE )']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_5
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_5
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_5
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_5=\A i, j1, j2 \in Node : (vote_msg[<<i,j1>>] /\ vote_msg[<<i,j2>>]) => (j1 = j2)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_5 clause=\A i, j1, j2 \in Node : (vote_msg[<<i,j1>>] /\ vote_msg[<<i,j2>>]) => (j1 = j2)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_5 clause=\A i, j1, j2 \in Node : (vote_msg[<<i,j1>>] /\ vote_msg[<<i,j2>>]) => (j1 = j2) inserted=True target=F1[7 clauses; clause 7/7]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=\A i, j \in Node : votes[<<i,j>>] => voted[j] source=F1[7 clauses; clause 2/7] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A i, j \in Node : votes[<<i,j>>] => voted[j] source=F1[7 clauses; clause 2/7] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_2 clause=\A i, j \in Node : vote_msg[<<i,j>>] => voted[i] source=F1[7 clauses; clause 3/7] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=\A i, j \in Node : vote_msg[<<i,j>>] => voted[i] source=F1[7 clauses; clause 3/7] target=F2[3 clauses; clause 3/3]
+Attempting clause push clause_name=StrConj_1 clause=\A i, j \in Node : votes[<<i,j>>] => vote_msg[<<j,i>>] source=F1[7 clauses; clause 4/7] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A i, j \in Node : votes[<<i,j>>] => vote_msg[<<j,i>>] source=F1[7 clauses; clause 4/7] target=F2[4 clauses; clause 4/4]
+Attempting clause push clause_name=StrConj_3 clause=\A i, j \in Node : vote_msg[<<i,j>>] => vote_request_msg[<<j,i>>] source=F1[7 clauses; clause 5/7] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_3
+Clause push succeeded clause_name=StrConj_3 clause=\A i, j \in Node : vote_msg[<<i,j>>] => vote_request_msg[<<j,i>>] source=F1[7 clauses; clause 5/7] target=F2[5 clauses; clause 5/5]
+Attempting clause push clause_name=StrConj_4 clause=\A i \in Node : leader[i] => (\A v \in voting_quorum : votes[<<i,v>>]) source=F1[7 clauses; clause 6/7] target=F2[5 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_4
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_4
+Clause push succeeded clause_name=StrConj_4 clause=\A i \in Node : leader[i] => (\A v \in voting_quorum : votes[<<i,v>>]) source=F1[7 clauses; clause 6/7] target=F2[6 clauses; clause 6/6]
+Attempting clause push clause_name=StrConj_5 clause=\A i, j1, j2 \in Node : (vote_msg[<<i,j1>>] /\ vote_msg[<<i,j2>>]) => (j1 = j2) source=F1[7 clauses; clause 7/7] target=F2[6 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_5
+Clause push succeeded clause_name=StrConj_5 clause=\A i, j1, j2 \in Node : (vote_msg[<<i,j1>>] /\ vote_msg[<<i,j2>>]) => (j1 = j2) source=F1[7 clauses; clause 7/7] target=F2[7 clauses; clause 7/7]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=2 kept=4 removed_clauses=['StrConj_0', 'StrConj_3']
+Total time: 91.92s
+Frame push summary: 6 succeeded, 0 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOKRandom
+  /\ Safety
+  /\ \A i, j \in Node : vote_msg[<<i,j>>] => voted[i]
+  /\ \A i, j \in Node : votes[<<i,j>>] => vote_msg[<<j,i>>]
+  /\ \A i \in Node : leader[i] => (\A v \in voting_quorum : votes[<<i,v>>])
+  /\ \A i, j1, j2 \in Node : (vote_msg[<<i,j1>>] /\ vote_msg[<<i,j2>>]) => (j1 = j2)
+
+=== RETURN CODE: 0 ===

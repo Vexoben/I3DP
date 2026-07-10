@@ -1,0 +1,228 @@
+=== STDOUT ===
+I3DP started with arguments: Namespace(spec='<redacted>', seed=353816, tlc_workers='auto', java_exe=None, debug=True, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, use_apalache=False, all_tlc=True, apalache_heap_gb=None)
+Cleaning artifacts from the previous run.
+Deleted 174 items from <redacted>
+Deleted 111 items from <redacted>
+Deleted 23 items from <redacted>
+Deleted: <redacted>
+Cleanup completed. Deleted 309 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = TRUE /\ holds_lock = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) post=/\ lock_msg' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock' = TRUE /\ holds_lock' = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ grant_msg' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\\ server_holds_lock = TRUE /\\ holds_lock = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 2 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 10 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A x \\in Node : ~holds_lock[x]
+  [SyntaxCheck] PASS: \\A x \\in Node : holds_lock[x] => (~server_holds_lock /\\ \\A y \\in Node : ~grant_msg[y])
+  [SyntaxCheck] PASS: \\A x \\in Node : (~server_holds_lock /\\ \\A y \\in Node : ~holds_lock[y])
+  [SyntaxCheck] PASS: \\A x \\in Node : unlock_msg[x] => ~holds_lock[x]
+  [SyntaxCheck] PASS: \\A x \\in Node : ~grant_msg[x]
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (holds_lock[x] /\\ holds_lock[y]) => (x = y)
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (grant_msg[x] /\\ grant_msg[y]) => (x = y)
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (grant_msg[x] /\\ holds_lock[y]) => (x = y)
+  [SyntaxCheck] PASS: \\A x \\in Node : server_holds_lock => ~grant_msg[x]
+  [SyntaxCheck] PASS: \\A x \\in Node : server_holds_lock => ~holds_lock[x]
+  [SyntaxCheck] PASS: server_holds_lock => \\A x \\in Node : ~grant_msg[x] /\\ ~holds_lock[x] /\\ ~unlock_msg[x]
+  [SyntaxCheck] PASS: \\A x, y \\in Node : ~(grant_msg[x] /\\ holds_lock[y] /\\ x # y)
+  [SyntaxCheck] PASS: server_holds_lock => (\\A x \\in Node : ~grant_msg[x] /\\ ~holds_lock[x])
+  [SyntaxCheck] PASS: \\A x \\in Node : grant_msg[x] => (~server_holds_lock /\\ \\A y \\in Node : ~holds_lock[y])
+  [SyntaxCheck] PASS: \\A x \\in Node : (~server_holds_lock /\\ \\A y \\in Node : ~grant_msg[y])
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (x = y)
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (unlock_msg[x] /\\ grant_msg[y]) => (x = y)
+  [SyntaxCheck] PASS: \\A x \\in Node : ~(grant_msg[x] /\\ unlock_msg[x])
+  [SyntaxCheck] PASS: \\A x, y \\in Node : ((grant_msg[x] \\/ holds_lock[x]) /\\ (grant_msg[y] \\/ holds_lock[y])) => (x = y)
+Checking 19 candidate invariants in spec file '<redacted>'
+Found 14 / 19 candidate invariants satisfied in 3.22s.
+  Generated invariants (19): ['\\A x \\in Node : (~server_holds_lock /\\ \\A y \\in Node : ~grant_msg[y])', '\\A x \\in Node : (~server_holds_lock /\\ \\A y \\in Node : ~holds_lock[y])', '\\A x \\in Node : grant_msg[x] => (~server_holds_lock /\\ \\A y \\in Node : ~holds_lock[y])', '\\A x \\in Node : holds_lock[x] => (~server_holds_lock /\\ \\A y \\in Node : ~grant_msg[y])', '\\A x \\in Node : server_holds_lock => ~grant_msg[x]']...
+  Satisfied invariants (14): ['\\A x \\in Node : grant_msg[x] => (~server_holds_lock /\\ \\A y \\in Node : ~holds_lock[y])', '\\A x \\in Node : holds_lock[x] => (~server_holds_lock /\\ \\A y \\in Node : ~grant_msg[y])', '\\A x \\in Node : server_holds_lock => ~grant_msg[x]', '\\A x \\in Node : server_holds_lock => ~holds_lock[x]', '\\A x \\in Node : unlock_msg[x] => ~holds_lock[x]', '\\A x \\in Node : ~(grant_msg[x] /\\ unlock_msg[x])', '\\A x, y \\in Node : ((grant_msg[x] \\/ holds_lock[x]) /\\ (grant_msg[y] \\/ holds_lock[y])) => (x = y)', '\\A x, y \\in Node : (grant_msg[x] /\\ grant_msg[y]) => (x = y)', '\\A x, y \\in Node : (grant_msg[x] /\\ holds_lock[y]) => (x = y)', '\\A x, y \\in Node : (holds_lock[x] /\\ holds_lock[y]) => (x = y)']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A x \in Node : server_holds_lock => ~grant_msg[x]]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A x \in Node : server_holds_lock => ~grant_msg[x]
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A x \in Node : server_holds_lock => ~grant_msg[x] inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) post=/\ lock_msg' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock' = FALSE /\ holds_lock' = (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\\ server_holds_lock = FALSE /\\ holds_lock = (n1 :> TRUE @@ n2 :> FALSE @@ n3 :> FALSE) /\\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A x, y \in Node : ~(grant_msg[x] /\ holds_lock[y] /\ x # y)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A x, y \in Node : ~(grant_msg[x] /\ holds_lock[y] /\ x # y)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A x, y \in Node : ~(grant_msg[x] /\ holds_lock[y] /\ x # y) inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=\A x \in Node : server_holds_lock => ~grant_msg[x] source=F1[3 clauses; clause 2/3] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] FAIL witness found F[1] clause=StrConj_0
+Clause push failed clause_name=StrConj_0 clause=\A x \in Node : server_holds_lock => ~grant_msg[x] source=F1[3 clauses; clause 2/3] target=F2[1 clauses; clause absent] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) post=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = TRUE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Using existing clause pool for push failure level=1 clause=StrConj_2
+Local push-failure blocking level=1 clause_name=StrConj_2 clause=\A x, y \in Node : (unlock_msg[x] /\ grant_msg[y]) => (x = y) inserted=True target=F1[4 clauses; clause 4/4] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE)
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_0 clause=\A x \in Node : server_holds_lock => ~grant_msg[x] source=F1[4 clauses; clause 2/4] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] FAIL witness found F[1] clause=StrConj_0
+Clause push failed clause_name=StrConj_0 clause=\A x \in Node : server_holds_lock => ~grant_msg[x] source=F1[4 clauses; clause 2/4] target=F2[1 clauses; clause absent] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) post=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = TRUE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_3
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_3
+Using existing clause pool for push failure level=1 clause=StrConj_3
+Local push-failure blocking level=1 clause_name=StrConj_3 clause=\A x \in Node : ~(grant_msg[x] /\ unlock_msg[x]) inserted=True target=F1[5 clauses; clause 2/5] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE)
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_0 clause=\A x \in Node : server_holds_lock => ~grant_msg[x] source=F1[5 clauses; clause 3/5] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A x \in Node : server_holds_lock => ~grant_msg[x] source=F1[5 clauses; clause 3/5] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_3 clause=\A x \in Node : ~(grant_msg[x] /\ unlock_msg[x]) source=F1[5 clauses; clause 2/5] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] FAIL witness found F[1] clause=StrConj_3
+Clause push failed clause_name=StrConj_3 clause=\A x \in Node : ~(grant_msg[x] /\ unlock_msg[x]) source=F1[5 clauses; clause 2/5] target=F2[2 clauses; clause absent] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) post=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE)
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_4
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_4
+Using existing clause pool for push failure level=1 clause=StrConj_4
+Local push-failure blocking level=1 clause_name=StrConj_4 clause=\A x \in Node : grant_msg[x] => (~server_holds_lock /\ \A y \in Node : ~holds_lock[y]) inserted=True target=F1[6 clauses; clause 6/6] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_3 clause=\A x \in Node : ~(grant_msg[x] /\ unlock_msg[x]) source=F1[6 clauses; clause 2/6] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] FAIL witness found F[1] clause=StrConj_3
+Clause push failed clause_name=StrConj_3 clause=\A x \in Node : ~(grant_msg[x] /\ unlock_msg[x]) source=F1[6 clauses; clause 2/6] target=F2[2 clauses; clause absent] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ server_holds_lock = TRUE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) post=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE)
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_5
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_5
+Using existing clause pool for push failure level=1 clause=StrConj_5
+Local push-failure blocking level=1 clause_name=StrConj_5 clause=server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x] inserted=True target=F1[7 clauses; clause 7/7] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ server_holds_lock = TRUE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE)
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_3 clause=\A x \in Node : ~(grant_msg[x] /\ unlock_msg[x]) source=F1[7 clauses; clause 2/7] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_3
+Clause push succeeded clause_name=StrConj_3 clause=\A x \in Node : ~(grant_msg[x] /\ unlock_msg[x]) source=F1[7 clauses; clause 2/7] target=F2[3 clauses; clause 2/3]
+Attempting clause push clause_name=StrConj_1 clause=\A x, y \in Node : ~(grant_msg[x] /\ holds_lock[y] /\ x # y) source=F1[7 clauses; clause 4/7] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] FAIL witness found F[1] clause=StrConj_1
+Clause push failed clause_name=StrConj_1 clause=\A x, y \in Node : ~(grant_msg[x] /\ holds_lock[y] /\ x # y) source=F1[7 clauses; clause 4/7] target=F2[3 clauses; clause absent] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) post=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_6
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_6
+Using existing clause pool for push failure level=1 clause=StrConj_6
+Local push-failure blocking level=1 clause_name=StrConj_6 clause=\A x, y \in Node : (grant_msg[x] /\ grant_msg[y]) => (x = y) inserted=True target=F1[8 clauses; clause 4/8] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_1 clause=\A x, y \in Node : ~(grant_msg[x] /\ holds_lock[y] /\ x # y) source=F1[8 clauses; clause 5/8] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A x, y \in Node : ~(grant_msg[x] /\ holds_lock[y] /\ x # y) source=F1[8 clauses; clause 5/8] target=F2[4 clauses; clause 4/4]
+Attempting clause push clause_name=StrConj_6 clause=\A x, y \in Node : (grant_msg[x] /\ grant_msg[y]) => (x = y) source=F1[8 clauses; clause 4/8] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_6
+Clause push succeeded clause_name=StrConj_6 clause=\A x, y \in Node : (grant_msg[x] /\ grant_msg[y]) => (x = y) source=F1[8 clauses; clause 4/8] target=F2[5 clauses; clause 4/5]
+Attempting clause push clause_name=StrConj_2 clause=\A x, y \in Node : (unlock_msg[x] /\ grant_msg[y]) => (x = y) source=F1[8 clauses; clause 6/8] target=F2[5 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=\A x, y \in Node : (unlock_msg[x] /\ grant_msg[y]) => (x = y) source=F1[8 clauses; clause 6/8] target=F2[6 clauses; clause 6/6]
+Attempting clause push clause_name=StrConj_4 clause=\A x \in Node : grant_msg[x] => (~server_holds_lock /\ \A y \in Node : ~holds_lock[y]) source=F1[8 clauses; clause 7/8] target=F2[6 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_4
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_4
+Clause push succeeded clause_name=StrConj_4 clause=\A x \in Node : grant_msg[x] => (~server_holds_lock /\ \A y \in Node : ~holds_lock[y]) source=F1[8 clauses; clause 7/8] target=F2[7 clauses; clause 7/7]
+Attempting clause push clause_name=StrConj_5 clause=server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x] source=F1[8 clauses; clause 8/8] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] FAIL witness found F[1] clause=StrConj_5
+Clause push failed clause_name=StrConj_5 clause=server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x] source=F1[8 clauses; clause 8/8] target=F2[7 clauses; clause absent] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) post=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = TRUE /\ holds_lock = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+Existing clause pool found no admissible local blocker for push failure level=1; starting LLM round
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 9 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A x \\in Node : unlock_msg[x] => (\\A y \\in Node : ~holds_lock[y])
+  [SyntaxCheck] PASS: server_holds_lock \\/ (\\E n \\in Node : grant_msg[n] \\/ holds_lock[n] \\/ unlock_msg[n])
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (unlock_msg[x] /\\ unlock_msg[y]) => (x = y)
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (unlock_msg[x] /\\ holds_lock[y]) => (x = y)
+  [SyntaxCheck] PASS: \\A x \\in Node : holds_lock[x] => (\\A y \\in Node : y # x => ~unlock_msg[y])
+  [SyntaxCheck] PASS: \\A x \\in Node : ~server_holds_lock
+  [SyntaxCheck] PASS: \\A x, y \\in Node : ((grant_msg[x] \\/ holds_lock[x] \\/ unlock_msg[x]) /\\ (grant_msg[y] \\/ holds_lock[y] \\/ unlock_msg[y])) => (x = y)
+  [SyntaxCheck] PASS: \\A x \\in Node : unlock_msg[x] => (\\A y \\in Node : ~grant_msg[y])
+  [SyntaxCheck] PASS: \\A x \\in Node : unlock_msg[x] => ~server_holds_lock
+  [SyntaxCheck] PASS: \\A x \\in Node : ~(server_holds_lock /\\ unlock_msg[x])
+  [SyntaxCheck] PASS: ~server_holds_lock => (\\E n \\in Node : grant_msg[n] \\/ holds_lock[n] \\/ unlock_msg[n])
+  [SyntaxCheck] PASS: \\A x \\in Node : (\\A y \\in Node : ~holds_lock[y])
+  [SyntaxCheck] PASS: server_holds_lock => (\\A x \\in Node : ~grant_msg[x] /\\ ~holds_lock[x] /\\ ~unlock_msg[x])
+  [SyntaxCheck] PASS: \\A x, y \\in Node : ((holds_lock[x] \\/ unlock_msg[x]) /\\ (holds_lock[y] \\/ unlock_msg[y])) => (x = y)
+  [SyntaxCheck] PASS: \\A x \\in Node : (\\A y \\in Node : y # x => ~unlock_msg[y])
+  [SyntaxCheck] PASS: \\A x \\in Node : (\\A y \\in Node : ~grant_msg[y])
+  [SyntaxCheck] PASS: \\A x, y \\in Node : (x = y)
+  [SyntaxCheck] PASS: \\A x, y \\in Node : ~(grant_msg[x] /\\ unlock_msg[y])
+  [SyntaxCheck] PASS: \\A x, y \\in Node : ((grant_msg[x] \\/ holds_lock[x]) /\\ unlock_msg[y]) => (x = y)
+Checking 19 candidate invariants in spec file '<redacted>'
+Found 14 / 19 candidate invariants satisfied in 3.16s.
+  Generated invariants (19): ['\\A x \\in Node : (\\A y \\in Node : y # x => ~unlock_msg[y])', '\\A x \\in Node : (\\A y \\in Node : ~grant_msg[y])', '\\A x \\in Node : (\\A y \\in Node : ~holds_lock[y])', '\\A x \\in Node : holds_lock[x] => (\\A y \\in Node : y # x => ~unlock_msg[y])', '\\A x \\in Node : unlock_msg[x] => (\\A y \\in Node : ~grant_msg[y])']...
+  Satisfied invariants (14): ['\\A x \\in Node : holds_lock[x] => (\\A y \\in Node : y # x => ~unlock_msg[y])', '\\A x \\in Node : unlock_msg[x] => (\\A y \\in Node : ~grant_msg[y])', '\\A x \\in Node : unlock_msg[x] => (\\A y \\in Node : ~holds_lock[y])', '\\A x \\in Node : unlock_msg[x] => ~server_holds_lock', '\\A x \\in Node : ~(server_holds_lock /\\ unlock_msg[x])', '\\A x, y \\in Node : ((grant_msg[x] \\/ holds_lock[x] \\/ unlock_msg[x]) /\\ (grant_msg[y] \\/ holds_lock[y] \\/ unlock_msg[y])) => (x = y)', '\\A x, y \\in Node : ((grant_msg[x] \\/ holds_lock[x]) /\\ unlock_msg[y]) => (x = y)', '\\A x, y \\in Node : ((holds_lock[x] \\/ unlock_msg[x]) /\\ (holds_lock[y] \\/ unlock_msg[y])) => (x = y)', '\\A x, y \\in Node : (unlock_msg[x] /\\ holds_lock[y]) => (x = y)', '\\A x, y \\in Node : (unlock_msg[x] /\\ unlock_msg[y]) => (x = y)']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_7
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_7
+Local push-failure blocking level=1 clause_name=StrConj_7 clause=\A x, y \in Node : (unlock_msg[x] /\ holds_lock[y]) => (x = y) inserted=True target=F1[9 clauses; clause 7/9] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE)
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_5 clause=server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x] source=F1[9 clauses; clause 9/9] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] FAIL witness found F[1] clause=StrConj_5
+Clause push failed clause_name=StrConj_5 clause=server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x] source=F1[9 clauses; clause 9/9] target=F2[7 clauses; clause absent] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE) post=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = TRUE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE)
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_8
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_8
+Using existing clause pool for push failure level=1 clause=StrConj_8
+Local push-failure blocking level=1 clause_name=StrConj_8 clause=\A x, y \in Node : (unlock_msg[x] /\ unlock_msg[y]) => (x = y) inserted=True target=F1[10 clauses; clause 8/10] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> TRUE @@ n3 :> TRUE)
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_5 clause=server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x] source=F1[10 clauses; clause 10/10] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] FAIL witness found F[1] clause=StrConj_5
+Clause push failed clause_name=StrConj_5 clause=server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x] source=F1[10 clauses; clause 10/10] target=F2[7 clauses; clause absent] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) post=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = TRUE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_9
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_9
+Using existing clause pool for push failure level=1 clause=StrConj_9
+Local push-failure blocking level=1 clause_name=StrConj_9 clause=\A x \in Node : unlock_msg[x] => ~holds_lock[x] inserted=True target=F1[11 clauses; clause 2/11] pre=/\ lock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ server_holds_lock = FALSE /\ holds_lock = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ grant_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE) /\ unlock_msg = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE)
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_5 clause=server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x] source=F1[11 clauses; clause 11/11] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_5
+Clause push succeeded clause_name=StrConj_5 clause=server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x] source=F1[11 clauses; clause 11/11] target=F2[8 clauses; clause 8/8]
+Attempting clause push clause_name=StrConj_9 clause=\A x \in Node : unlock_msg[x] => ~holds_lock[x] source=F1[11 clauses; clause 2/11] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_9
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_9
+Clause push succeeded clause_name=StrConj_9 clause=\A x \in Node : unlock_msg[x] => ~holds_lock[x] source=F1[11 clauses; clause 2/11] target=F2[9 clauses; clause 2/9]
+Attempting clause push clause_name=StrConj_7 clause=\A x, y \in Node : (unlock_msg[x] /\ holds_lock[y]) => (x = y) source=F1[11 clauses; clause 8/11] target=F2[9 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_7
+Clause push succeeded clause_name=StrConj_7 clause=\A x, y \in Node : (unlock_msg[x] /\ holds_lock[y]) => (x = y) source=F1[11 clauses; clause 8/11] target=F2[10 clauses; clause 8/10]
+Attempting clause push clause_name=StrConj_8 clause=\A x, y \in Node : (unlock_msg[x] /\ unlock_msg[y]) => (x = y) source=F1[11 clauses; clause 9/11] target=F2[10 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_8
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_8
+Clause push succeeded clause_name=StrConj_8 clause=\A x, y \in Node : (unlock_msg[x] /\ unlock_msg[y]) => (x = y) source=F1[11 clauses; clause 9/11] target=F2[11 clauses; clause 9/11]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=2 kept=8 removed_clauses=['StrConj_0', 'StrConj_1']
+Total time: 89.86s
+Frame push summary: 10 succeeded, 8 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ \A x \in Node : unlock_msg[x] => ~holds_lock[x]
+  /\ \A x \in Node : ~(grant_msg[x] /\ unlock_msg[x])
+  /\ \A x, y \in Node : (grant_msg[x] /\ grant_msg[y]) => (x = y)
+  /\ \A x, y \in Node : (unlock_msg[x] /\ grant_msg[y]) => (x = y)
+  /\ \A x, y \in Node : (unlock_msg[x] /\ holds_lock[y]) => (x = y)
+  /\ \A x, y \in Node : (unlock_msg[x] /\ unlock_msg[y]) => (x = y)
+  /\ \A x \in Node : grant_msg[x] => (~server_holds_lock /\ \A y \in Node : ~holds_lock[y])
+  /\ server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x]
+
+=== RETURN CODE: 0 ===

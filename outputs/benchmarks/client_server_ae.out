@@ -1,0 +1,87 @@
+=== STDOUT ===
+I3DP started with arguments: Namespace(spec='<redacted>', seed=963919, tlc_workers='auto', java_exe=None, debug=True, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, use_apalache=True, all_tlc=False, apalache_heap_gb=None)
+Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
+Cleaning artifacts from the previous run.
+Deleted 35 items from <redacted>
+Deleted 13 items from <redacted>
+Deleted 2 items from <redacted>
+Deleted: <redacted>
+Deleted: <redacted>
+Cleanup completed. Deleted 52 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ request_sent = {<<n1,r1>>,<<n1,r2>>,<<n3,r1>>} /\ match = {} /\ response_received = {} /\ response_sent = {<<n2,p1>>} post=/\ request_sent' = {<<n1,r1>>,<<n1,r2>>,<<n3,r1>>} /\ match' = {} /\ response_received' = {} /\ response_sent' = {<<n2,p1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ request_sent = {<<n1,r1>>,<<n1,r2>>,<<n3,r1>>} /\\ match = {} /\\ response_received = {} /\\ response_sent = {<<n2,p1>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 5 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 13 complete invariant clauses
+Generated 13 candidate invariant clauses from LLM
+[Generalize] Adding 10 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A p \\in Response : (\\E n \\in Node : <<n,p>> \\in response_sent) => (\\E r \\in Request : <<r,p>> \\in match)
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => \\E r \\in Request : <<n,r>> \\in request_sent
+  [SyntaxCheck] PASS: match = {} => response_received = {}
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : ResponseMatched(n,p)
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => <<n,p>> \\in response_sent
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : \\E r \\in Request : <<r,p>> \\in match /\\ <<n,r>> \\in request_sent
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : \\E r \\in Request : <<n,r>> \\in request_sent /\\ <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => \\E r \\in Request : <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E r \\in Request : <<n,r>> \\in request_sent
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => \\E r \\in Request : <<n,r>> \\in request_sent /\\ <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : \\E r \\in Request : <<r,p>> \\in match
+  [SyntaxCheck] PASS: response_received \\subseteq response_sent
+  [SyntaxCheck] PASS: match = {} => response_sent = {}
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E r \\in Request : <<r,p>> \\in match /\\ <<n,r>> \\in request_sent
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : \\E r \\in Request : <<n,r>> \\in request_sent
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E r \\in Request : <<n,r>> \\in request_sent /\\ <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A p \\in Response : (\\E r \\in Request : <<r,p>> \\in match)
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => ResponseMatched(n,p)
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E r \\in Request : <<r,p>> \\in match
+Checking 20 candidate invariants in spec file '<redacted>'
+Found 13 / 20 candidate invariants satisfied in 15.55s.
+  Generated invariants (20): ['\\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => <<n,p>> \\in response_sent', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => \\E r \\in Request : <<n,r>> \\in request_sent', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => \\E r \\in Request : <<n,r>> \\in request_sent /\\ <<r,p>> \\in match', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => \\E r \\in Request : <<r,p>> \\in match', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent']...
+  Satisfied invariants (13): ['\\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => <<n,p>> \\in response_sent', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => \\E r \\in Request : <<n,r>> \\in request_sent', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => \\E r \\in Request : <<n,r>> \\in request_sent /\\ <<r,p>> \\in match', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => \\E r \\in Request : <<r,p>> \\in match', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => ResponseMatched(n,p)', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E r \\in Request : <<n,r>> \\in request_sent', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E r \\in Request : <<n,r>> \\in request_sent /\\ <<r,p>> \\in match', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E r \\in Request : <<r,p>> \\in match', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E r \\in Request : <<r,p>> \\in match /\\ <<n,r>> \\in request_sent', '\\A p \\in Response : (\\E n \\in Node : <<n,p>> \\in response_sent) => (\\E r \\in Request : <<r,p>> \\in match)']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=match = {} => response_sent = {}]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=match = {} => response_sent = {}
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=match = {} => response_sent = {} inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ request_sent = {<<n1,r1>>} /\ match = {<<r2,p1>>} /\ response_received = {} /\ response_sent = {<<n2,p1>>} post=/\ request_sent' = {<<n1,r1>>} /\ match' = {<<r2,p1>>} /\ response_received' = {} /\ response_sent' = {<<n2,p1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ request_sent = {<<n1,r1>>} /\\ match = {<<r2,p1>>} /\\ response_received = {} /\\ response_sent = {<<n2,p1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A n \in Node, p \in Response : <<n,p>> \in response_sent => ResponseMatched(n,p)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => ResponseMatched(n,p)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => ResponseMatched(n,p) inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=match = {} => response_sent = {} source=F1[3 clauses; clause 2/3] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=match = {} => response_sent = {} source=F1[3 clauses; clause 2/3] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_1 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => ResponseMatched(n,p) source=F1[3 clauses; clause 3/3] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => ResponseMatched(n,p) source=F1[3 clauses; clause 3/3] target=F2[3 clauses; clause 3/3]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=1 kept=1 removed_clauses=['StrConj_0']
+Total time: 152.52s
+Frame push summary: 2 succeeded, 0 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ \A n \in Node, p \in Response : <<n,p>> \in response_sent => ResponseMatched(n,p)
+
+=== RETURN CODE: 0 ===

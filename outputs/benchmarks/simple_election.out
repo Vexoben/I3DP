@@ -1,0 +1,135 @@
+I3DP started with arguments: Namespace(spec='<redacted>', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, use_apalache=False, all_tlc=True, apalache_heap_gb=None)
+Cleaning artifacts from the previous run.
+Deleted 380 items from <redacted>
+Deleted 249 items from <redacted>
+Deleted 59 items from <redacted>
+Deleted: <redacted>
+Cleanup completed. Deleted 689 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ promise = {<<a1, p1>>, <<a2, p1>>} /\ leader = {p2} /\ start = {} post=/\ promise' = {<<a1, p1>>, <<a2, p1>>} /\ leader' = {p2} /\ start' = {}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ promise = {<<a1, p1>>, <<a2, p1>>} /\\ leader = {p2} /\\ start = {}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 6 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 9 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A p \\in Proposer : p \\in leader => \\E Q \\in Quorum : \\A a \\in Q : <<a,p>> \\in promise
+  [SyntaxCheck] PASS: \\A pi, pj \\in Proposer : pi = pj
+  [SyntaxCheck] PASS: \\A a \\in Acceptor : \\A p \\in Proposer : <<a,p>> \\in promise => p \\in start
+  [SyntaxCheck] PASS: \\A p \\in Proposer : p \\in leader => (p \\in start /\\ \\E Q \\in Quorum : \\A a \\in Q : <<a,p>> \\in promise)
+  [SyntaxCheck] PASS: \\A ap \\in promise : ap[2] \\in start
+  [SyntaxCheck] PASS: \\A p \\in Proposer : (p \\in start /\\ \\E Q \\in Quorum : \\A a \\in Q : <<a,p>> \\in promise)
+  [SyntaxCheck] FAIL: \\A a \\in Acceptor : p \\in start
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A p \\in Proposer : \\E a \\in Acceptor : <<a,p>> \\in promise
+  [SyntaxCheck] PASS: \\A p \\in Proposer : p \\in start
+  [SyntaxCheck] PASS: \\A pi, pj \\in Proposer : \\A Q1, Q2 \\in Quorum : (pi \\in leader /\\ (\\A a \\in Q2 : <<a,pj>> \\in promise)) => pi = pj
+  [SyntaxCheck] FAIL: \\A a \\in Acceptor : pi = pj
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A p \\in Proposer : p \\in leader => p \\in start
+  [SyntaxCheck] PASS: \\A a \\in Acceptor : \\A pi, pj \\in Proposer : (<<a,pi>> \\in promise /\\ <<a,pj>> \\in promise) => pi = pj
+  [SyntaxCheck] PASS: start = {} => promise = {}
+  [SyntaxCheck] PASS: \\A p \\in Proposer : \\E Q \\in Quorum : \\A a \\in Q : <<a,p>> \\in promise
+  [SyntaxCheck] PASS: promise \\subseteq (Acceptor \\X start)
+  [SyntaxCheck] PASS: \\A pi, pj \\in Proposer : (pi \\in leader /\\ pj \\in leader) => pi = pj
+  [SyntaxCheck] PASS: \\A p \\in Proposer : p \\in leader => \\E a \\in Acceptor : <<a,p>> \\in promise
+  [SyntaxCheck] PASS: leader \\subseteq start
+  [SyntaxCheck] PASS: promise = {} => leader = {}
+  [SyntaxCheck] PASS: \\A pi, pj \\in Proposer : \\A Q \\in Quorum : (pi \\in leader /\\ \\A a \\in Q : <<a,pj>> \\in promise) => pi = pj
+  Failed invariants appended to: <redacted>
+Checking 19 candidate invariants in spec file '<redacted>'
+Found 14 / 19 candidate invariants satisfied in 3.07s.
+  Generated invariants (19): ['\\A a \\in Acceptor : \\A p \\in Proposer : <<a,p>> \\in promise => p \\in start', '\\A a \\in Acceptor : \\A pi, pj \\in Proposer : (<<a,pi>> \\in promise /\\ <<a,pj>> \\in promise) => pi = pj', '\\A ap \\in promise : ap[2] \\in start', '\\A p \\in Proposer : (p \\in start /\\ \\E Q \\in Quorum : \\A a \\in Q : <<a,p>> \\in promise)', '\\A p \\in Proposer : \\E Q \\in Quorum : \\A a \\in Q : <<a,p>> \\in promise']...
+  Satisfied invariants (14): ['\\A a \\in Acceptor : \\A p \\in Proposer : <<a,p>> \\in promise => p \\in start', '\\A a \\in Acceptor : \\A pi, pj \\in Proposer : (<<a,pi>> \\in promise /\\ <<a,pj>> \\in promise) => pi = pj', '\\A ap \\in promise : ap[2] \\in start', '\\A p \\in Proposer : p \\in leader => (p \\in start /\\ \\E Q \\in Quorum : \\A a \\in Q : <<a,p>> \\in promise)', '\\A p \\in Proposer : p \\in leader => \\E Q \\in Quorum : \\A a \\in Q : <<a,p>> \\in promise', '\\A p \\in Proposer : p \\in leader => \\E a \\in Acceptor : <<a,p>> \\in promise', '\\A p \\in Proposer : p \\in leader => p \\in start', '\\A pi, pj \\in Proposer : (pi \\in leader /\\ pj \\in leader) => pi = pj', '\\A pi, pj \\in Proposer : \\A Q \\in Quorum : (pi \\in leader /\\ \\A a \\in Q : <<a,pj>> \\in promise) => pi = pj', '\\A pi, pj \\in Proposer : \\A Q1, Q2 \\in Quorum : (pi \\in leader /\\ (\\A a \\in Q2 : <<a,pj>> \\in promise)) => pi = pj']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=leader \subseteq start]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=leader \subseteq start
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=leader \subseteq start inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ promise = {<<a1, p2>>, <<a2, p2>>} /\ leader = {p1} /\ start = {p1} post=/\ promise' = {<<a1, p2>>, <<a2, p2>>} /\ leader' = {p1} /\ start' = {p1}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ promise = {<<a1, p2>>, <<a2, p2>>} /\\ leader = {p1} /\\ start = {p1}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A ap \in promise : ap[2] \in start]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A ap \in promise : ap[2] \in start
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A ap \in promise : ap[2] \in start inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ promise = {<<a1, p1>>, <<a2, p1>>} /\ leader = {p2} /\ start = {p1, p2} post=/\ promise' = {<<a1, p1>>, <<a2, p1>>} /\ leader' = {p2} /\ start' = {p1, p2}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ promise = {<<a1, p1>>, <<a2, p1>>} /\\ leader = {p2} /\\ start = {p1, p2}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_2
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_2=\A p \in Proposer : p \in leader => \E a \in Acceptor : <<a,p>> \in promise]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_2 clause=\A p \in Proposer : p \in leader => \E a \in Acceptor : <<a,p>> \in promise
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_2 clause=\A p \in Proposer : p \in leader => \E a \in Acceptor : <<a,p>> \in promise inserted=True target=F1[4 clauses; clause 4/4]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ promise = {<<a1, p1>>, <<a1, p2>>, <<a2, p1>>} /\ leader = {p2} /\ start = {p1, p2} post=/\ promise' = {<<a1, p1>>, <<a1, p2>>, <<a2, p1>>} /\ leader' = {p2} /\ start' = {p1, p2}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ promise = {<<a1, p1>>, <<a1, p2>>, <<a2, p1>>} /\\ leader = {p2} /\\ start = {p1, p2}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_3
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_3
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_3
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_3=\A p \in Proposer : p \in leader => \E Q \in Quorum : \A a \in Q : <<a,p>> \in promise]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_3 clause=\A p \in Proposer : p \in leader => \E Q \in Quorum : \A a \in Q : <<a,p>> \in promise
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_3 clause=\A p \in Proposer : p \in leader => \E Q \in Quorum : \A a \in Q : <<a,p>> \in promise inserted=True target=F1[5 clauses; clause 5/5]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ promise = {<<a1, p1>>, <<a1, p2>>, <<a2, p1>>, <<a2, p2>>} /\ leader = {p1} /\ start = {p1, p2} post=/\ promise' = {<<a1, p1>>, <<a1, p2>>, <<a2, p1>>, <<a2, p2>>} /\ leader' = {p1} /\ start' = {p1, p2}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ promise = {<<a1, p1>>, <<a1, p2>>, <<a2, p1>>, <<a2, p2>>} /\\ leader = {p1} /\\ start = {p1, p2}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_4
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_4
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_4
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_4=\A a \in Acceptor : \A pi, pj \in Proposer : (<<a,pi>> \in promise /\ <<a,pj>> \in promise) => pi = pj]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_4 clause=\A a \in Acceptor : \A pi, pj \in Proposer : (<<a,pi>> \in promise /\ <<a,pj>> \in promise) => pi = pj
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_4 clause=\A a \in Acceptor : \A pi, pj \in Proposer : (<<a,pi>> \in promise /\ <<a,pj>> \in promise) => pi = pj inserted=True target=F1[6 clauses; clause 6/6]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=leader \subseteq start source=F1[6 clauses; clause 2/6] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=leader \subseteq start source=F1[6 clauses; clause 2/6] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_1 clause=\A ap \in promise : ap[2] \in start source=F1[6 clauses; clause 3/6] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A ap \in promise : ap[2] \in start source=F1[6 clauses; clause 3/6] target=F2[3 clauses; clause 3/3]
+Attempting clause push clause_name=StrConj_2 clause=\A p \in Proposer : p \in leader => \E a \in Acceptor : <<a,p>> \in promise source=F1[6 clauses; clause 4/6] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=\A p \in Proposer : p \in leader => \E a \in Acceptor : <<a,p>> \in promise source=F1[6 clauses; clause 4/6] target=F2[4 clauses; clause 4/4]
+Attempting clause push clause_name=StrConj_3 clause=\A p \in Proposer : p \in leader => \E Q \in Quorum : \A a \in Q : <<a,p>> \in promise source=F1[6 clauses; clause 5/6] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_3
+Clause push succeeded clause_name=StrConj_3 clause=\A p \in Proposer : p \in leader => \E Q \in Quorum : \A a \in Q : <<a,p>> \in promise source=F1[6 clauses; clause 5/6] target=F2[5 clauses; clause 5/5]
+Attempting clause push clause_name=StrConj_4 clause=\A a \in Acceptor : \A pi, pj \in Proposer : (<<a,pi>> \in promise /\ <<a,pj>> \in promise) => pi = pj source=F1[6 clauses; clause 6/6] target=F2[5 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_4
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_4
+Clause push succeeded clause_name=StrConj_4 clause=\A a \in Acceptor : \A pi, pj \in Proposer : (<<a,pi>> \in promise /\ <<a,pj>> \in promise) => pi = pj source=F1[6 clauses; clause 6/6] target=F2[6 clauses; clause 6/6]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=3 kept=2 removed_clauses=['StrConj_0', 'StrConj_1', 'StrConj_2']
+Total time: 46.22s
+Frame push summary: 5 succeeded, 0 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ \A p \in Proposer : p \in leader => \E Q \in Quorum : \A a \in Q : <<a,p>> \in promise
+  /\ \A a \in Acceptor : \A pi, pj \in Proposer : (<<a,pi>> \in promise /\ <<a,pj>> \in promise) => pi = pj
+
+=== RETURN CODE: 0 ===

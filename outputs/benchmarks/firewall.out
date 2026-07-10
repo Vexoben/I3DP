@@ -1,0 +1,68 @@
+=== STDOUT ===
+I3DP started with arguments: Namespace(spec='<redacted>', seed=763497, tlc_workers='auto', java_exe=None, debug=True, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, use_apalache=False, all_tlc=True, apalache_heap_gb=None)
+Cleaning artifacts from the previous run.
+Deleted 68 items from <redacted>
+Deleted 40 items from <redacted>
+Deleted 6 items from <redacted>
+Deleted: <redacted>
+Cleanup completed. Deleted 115 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ internal = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ sent = (n1 :> {} @@ n2 :> {} @@ n3 :> {n1}) /\ allowed_in = {n2} post=/\ internal' = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\ sent' = (n1 :> {} @@ n2 :> {} @@ n3 :> {n1}) /\ allowed_in' = {n2}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ internal = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> TRUE) /\\ sent = (n1 :> {} @@ n2 :> {} @@ n3 :> {n1}) /\\ allowed_in = {n2}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 3 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 9 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: allowed_in \\subseteq UNION {sent[i] : i \\in {n \\in Node : internal[n]}}
+  [SyntaxCheck] PASS: \\A n \\in allowed_in : \\E i \\in Node : internal[i] /\\ n \\in sent[i]
+  [SyntaxCheck] PASS: \\A s, d \\in Node : s \\in allowed_in
+  [SyntaxCheck] PASS: \\A s, d \\in Node : (d \\in sent[s] /\\ internal[d]) => s \\in allowed_in
+  [SyntaxCheck] PASS: \\A n \\in Node : (\\E i \\in Node : internal[i] /\\ n \\in sent[i])
+  [SyntaxCheck] PASS: allowed_in = UNION {sent[i] : i \\in {n \\in Node : internal[n]}}
+  [SyntaxCheck] PASS: \\A s, d \\in Node : (internal[s] /\\ internal[d]) => d \\notin sent[s]
+  [SyntaxCheck] PASS: \\A s \\in Node : s \\in allowed_in
+  [SyntaxCheck] PASS: \\A s, d \\in Node : (d \\in sent[s] /\\ ~internal[s] /\\ internal[d]) => s \\in allowed_in
+  [SyntaxCheck] PASS: \\A s \\in Node : ~internal[s] => \\A d \\in sent[s] : internal[d]
+  [SyntaxCheck] PASS: \\A s \\in Node : \\A d \\in sent[s] : internal[d]
+  [SyntaxCheck] PASS: \\A s \\in Node : (~internal[s] /\\ sent[s] # {}) => s \\in allowed_in
+  [SyntaxCheck] PASS: \\A i \\in Node : \\A d \\in sent[i] : d \\in allowed_in
+  [SyntaxCheck] PASS: \\A n \\in allowed_in : ~internal[n]
+  [SyntaxCheck] PASS: \\A n \\in Node : n \\notin sent[n]
+  [SyntaxCheck] PASS: \\A s, d \\in Node : d \\notin sent[s]
+  [SyntaxCheck] PASS: \\A s \\in Node : \\A d \\in sent[s] : ~internal[d]
+  [SyntaxCheck] PASS: \\A s \\in Node : internal[s] => \\A d \\in sent[s] : ~internal[d]
+  [SyntaxCheck] PASS: \\A i \\in Node : internal[i] => \\A d \\in sent[i] : d \\in allowed_in
+  [SyntaxCheck] PASS: \\A s \\in Node : ~internal[s] => (sent[s] = {} \\/ s \\in allowed_in)
+  [SyntaxCheck] PASS: \\A s \\in Node : (sent[s] = {} \\/ s \\in allowed_in)
+  [SyntaxCheck] PASS: \\A n \\in Node : n \\in allowed_in <=> (\\E i \\in Node : internal[i] /\\ n \\in sent[i])
+Checking 22 candidate invariants in spec file '<redacted>'
+Found 14 / 22 candidate invariants satisfied in 5.48s.
+  Generated invariants (22): ['\\A i \\in Node : \\A d \\in sent[i] : d \\in allowed_in', '\\A i \\in Node : internal[i] => \\A d \\in sent[i] : d \\in allowed_in', '\\A n \\in Node : (\\E i \\in Node : internal[i] /\\ n \\in sent[i])', '\\A n \\in Node : n \\in allowed_in <=> (\\E i \\in Node : internal[i] /\\ n \\in sent[i])', '\\A n \\in Node : n \\notin sent[n]']...
+  Satisfied invariants (14): ['\\A i \\in Node : internal[i] => \\A d \\in sent[i] : d \\in allowed_in', '\\A n \\in Node : n \\in allowed_in <=> (\\E i \\in Node : internal[i] /\\ n \\in sent[i])', '\\A n \\in Node : n \\notin sent[n]', '\\A n \\in allowed_in : \\E i \\in Node : internal[i] /\\ n \\in sent[i]', '\\A n \\in allowed_in : ~internal[n]', '\\A s \\in Node : (~internal[s] /\\ sent[s] # {}) => s \\in allowed_in', '\\A s \\in Node : internal[s] => \\A d \\in sent[s] : ~internal[d]', '\\A s \\in Node : ~internal[s] => (sent[s] = {} \\/ s \\in allowed_in)', '\\A s \\in Node : ~internal[s] => \\A d \\in sent[s] : internal[d]', '\\A s, d \\in Node : (d \\in sent[s] /\\ internal[d]) => s \\in allowed_in']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=allowed_in = UNION {sent[i] : i \in {n \in Node : internal[n]}}]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=allowed_in = UNION {sent[i] : i \in {n \in Node : internal[n]}}
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=allowed_in = UNION {sent[i] : i \in {n \in Node : internal[n]}} inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=allowed_in = UNION {sent[i] : i \in {n \in Node : internal[n]}} source=F1[2 clauses; clause 2/2] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=allowed_in = UNION {sent[i] : i \in {n \in Node : internal[n]}} source=F1[2 clauses; clause 2/2] target=F2[2 clauses; clause 2/2]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Total time: 35.06s
+Frame push summary: 1 succeeded, 0 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ allowed_in = UNION {sent[i] : i \in {n \in Node : internal[n]}}
+
+=== RETURN CODE: 0 ===

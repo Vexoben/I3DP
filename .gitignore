@@ -1,0 +1,21 @@
+.release-check-venv/
+src/i3dp.egg-info/
+__pycache__/
+*.pyc
+.venv/
+
+# Runtime artifacts
+.tlacache/
+_apalache-out/
+ic3-out/
+gen_tla/
+states/
+tmp/
+results/
+*Apalache_*/
+*.out.bak
+syntax_error.log
+benchmarks/*/lib/
+
+# macOS
+.DS_Store

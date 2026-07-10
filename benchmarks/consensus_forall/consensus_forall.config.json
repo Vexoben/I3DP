@@ -1,0 +1,7 @@
+{
+  "constants": "CONSTANT\nNode = {n1,n2,n3,n4}\nQuorum = {{n1,n2,n3},{n1,n2,n4},{n1,n3,n4},{n2,n3,n4}}\nValue={v1,v2}\nn1 = n1\nn2 = n2\nn3 = n3\nn4 = n4\nv1=v1\nv2=v2\n",
+  "constraint": "",
+  "model_consts": "CONSTANT n1,n2,n3,n4,v1,v2",
+  "symmetry": true,
+  "typeok": "TypeOKRandom"
+}

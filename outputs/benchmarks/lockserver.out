@@ -1,0 +1,67 @@
+=== STDOUT ===
+I3DP started with arguments: Namespace(spec='<redacted>', seed=None, tlc_workers='auto', java_exe=None, debug=True, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='<redacted>', llm_model='anthropic/claude-opus-4.6', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Cleaning artifacts from the previous run.
+Cleanup completed. Deleted 0 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ semaphore = (s1 :> FALSE @@ s2 :> TRUE) /\ clientlocks = (c1 :> {} @@ c2 :> {s1, s2}) post=/\ semaphore' = (s1 :> FALSE @@ s2 :> TRUE) /\ clientlocks' = (c1 :> {} @@ c2 :> {s1, s2})
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ semaphore = (s1 :> FALSE @@ s2 :> TRUE) /\\ clientlocks = (c1 :> {} @@ c2 :> {s1, s2})']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 2 unique quantifier templates from spec
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+LLM generated 13 complete invariant clauses
+Generated 13 candidate invariant clauses from LLM
+[Generalize] Adding 10 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A ci, cj \\in Client : (clientlocks[ci] \\cap clientlocks[cj] # {}) => (ci = cj)
+  [SyntaxCheck] PASS: \\A c \\in Client : (\\E s \\in clientlocks[c] : semaphore[s] = FALSE)
+  [SyntaxCheck] PASS: \\A c \\in Client : clientlocks[c] # {} => (\\E s \\in clientlocks[c] : semaphore[s] = FALSE)
+  [SyntaxCheck] PASS: \\A ci, cj \\in Client : clientlocks[ci] \\cap clientlocks[cj] = {}
+  [SyntaxCheck] PASS: \\A s \\in Server : (\\E c \\in Client : s \\in clientlocks[c])
+  [SyntaxCheck] PASS: \\A s \\in Server : semaphore[s] = TRUE <=> \\A ci, cj \\in Client : s \\notin clientlocks[ci] \\cup clientlocks[cj]
+  [SyntaxCheck] PASS: clientlocks \\in [Client -> SUBSET Server]
+  [SyntaxCheck] PASS: \\A s \\in Server : semaphore[s] = TRUE => (\\A c \\in Client : s \\notin clientlocks[c])
+  [SyntaxCheck] PASS: \\A s \\in Server : \\A ci, cj \\in Client : (s \\in clientlocks[ci] /\\ s \\in clientlocks[cj]) => ci = cj
+  [SyntaxCheck] FAIL: \\A s \\in Server : ci = cj
+               -> Semantic errors:
+  [SyntaxCheck] FAIL: \\A c \\in Client : semaphore[s] = FALSE
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A c \\in Client : clientlocks[c] \\subseteq {s \\in Server : semaphore[s] = FALSE}
+  [SyntaxCheck] PASS: \\A s \\in Server : \\A ci, cj \\in Client : s \\notin clientlocks[ci] \\cup clientlocks[cj]
+  [SyntaxCheck] PASS: \\A s \\in Server : semaphore[s] = TRUE <=> (\\A c \\in Client : s \\notin clientlocks[c])
+  [SyntaxCheck] PASS: semaphore \\in [Server -> BOOLEAN]
+  [SyntaxCheck] PASS: \\A s \\in Server : semaphore[s] = FALSE => (\\E c \\in Client : s \\in clientlocks[c] /\\ \\A cj \\in Client : s \\in clientlocks[cj] => cj = c)
+  [SyntaxCheck] PASS: \\A c \\in Client : \\A s \\in Server : s \\in clientlocks[c] => semaphore[s] = FALSE
+  [SyntaxCheck] PASS: \\A s \\in Server : (\\E c \\in Client : s \\in clientlocks[c] /\\ \\A cj \\in Client : s \\in clientlocks[cj] => cj = c)
+  [SyntaxCheck] PASS: \\A s \\in Server : semaphore[s] = FALSE => (\\E c \\in Client : s \\in clientlocks[c])
+  [SyntaxCheck] PASS: \\A ci, cj \\in Client : (ci = cj)
+  [SyntaxCheck] PASS: \\A s \\in Server : (\\A c \\in Client : s \\notin clientlocks[c])
+  [SyntaxCheck] PASS: \\A ci, cj \\in Client : ci # cj => clientlocks[ci] \\cap clientlocks[cj] = {}
+  Failed invariants appended to: <redacted>
+Checking 20 candidate invariants in spec file '<redacted>'
+Found 13 / 20 candidate invariants satisfied in 4.43s.
+  Generated invariants (20): ['\\A c \\in Client : (\\E s \\in clientlocks[c] : semaphore[s] = FALSE)', '\\A c \\in Client : \\A s \\in Server : s \\in clientlocks[c] => semaphore[s] = FALSE', '\\A c \\in Client : clientlocks[c] # {} => (\\E s \\in clientlocks[c] : semaphore[s] = FALSE)', '\\A c \\in Client : clientlocks[c] \\subseteq {s \\in Server : semaphore[s] = FALSE}', '\\A ci, cj \\in Client : (ci = cj)']...
+  Satisfied invariants (13): ['\\A c \\in Client : \\A s \\in Server : s \\in clientlocks[c] => semaphore[s] = FALSE', '\\A c \\in Client : clientlocks[c] # {} => (\\E s \\in clientlocks[c] : semaphore[s] = FALSE)', '\\A c \\in Client : clientlocks[c] \\subseteq {s \\in Server : semaphore[s] = FALSE}', '\\A ci, cj \\in Client : (clientlocks[ci] \\cap clientlocks[cj] # {}) => (ci = cj)', '\\A ci, cj \\in Client : ci # cj => clientlocks[ci] \\cap clientlocks[cj] = {}', '\\A s \\in Server : \\A ci, cj \\in Client : (s \\in clientlocks[ci] /\\ s \\in clientlocks[cj]) => ci = cj', '\\A s \\in Server : semaphore[s] = FALSE => (\\E c \\in Client : s \\in clientlocks[c] /\\ \\A cj \\in Client : s \\in clientlocks[cj] => cj = c)', '\\A s \\in Server : semaphore[s] = FALSE => (\\E c \\in Client : s \\in clientlocks[c])', '\\A s \\in Server : semaphore[s] = TRUE <=> (\\A c \\in Client : s \\notin clientlocks[c])', '\\A s \\in Server : semaphore[s] = TRUE <=> \\A ci, cj \\in Client : s \\notin clientlocks[ci] \\cup clientlocks[cj]']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A c \in Client : \A s \in Server : s \in clientlocks[c] => semaphore[s] = FALSE]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A c \in Client : \A s \in Server : s \in clientlocks[c] => semaphore[s] = FALSE
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A c \in Client : \A s \in Server : s \in clientlocks[c] => semaphore[s] = FALSE inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=\A c \in Client : \A s \in Server : s \in clientlocks[c] => semaphore[s] = FALSE source=F1[2 clauses; clause 2/2] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A c \in Client : \A s \in Server : s \in clientlocks[c] => semaphore[s] = FALSE source=F1[2 clauses; clause 2/2] target=F2[2 clauses; clause 2/2]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Total time: 59.69s
+Frame push summary: 1 succeeded, 0 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ \A c \in Client : \A s \in Server : s \in clientlocks[c] => semaphore[s] = FALSE
+
+=== RETURN CODE: 0 ===
