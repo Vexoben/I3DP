@@ -417,6 +417,8 @@ def run_benchmark(
     seed: Optional[int] = None,
     live_output: bool = False,
     llm_model: Optional[str] = None,
+    llm_record: Optional[str] = None,
+    llm_replay: Optional[str] = None,
     tlc: bool = False,
 ) -> tuple[bool, str, str]:
     """Run a single benchmark and return (success, stdout, stderr)."""
@@ -424,12 +426,17 @@ def run_benchmark(
 
     # Use random seed if none provided
     actual_seed = seed if seed is not None else random.randint(1, 999999)
-    cmd.extend(["--seed", str(actual_seed)])
+    if llm_replay is None:
+        cmd.extend(["--seed", str(actual_seed)])
     if llm_model is not None:
         cmd.extend(["--llm_model", llm_model])
+    if llm_record is not None:
+        cmd.extend(["--llm-record", llm_record])
+    if llm_replay is not None:
+        cmd.extend(["--llm-replay", llm_replay])
     if tlc:
         cmd.append("--all_tlc")
-    print(f"Seed: {actual_seed}")
+    print(f"Seed: {'from replay log' if llm_replay is not None else actual_seed}")
 
     output_file = get_output_file(name)
     output_file.parent.mkdir(parents=True, exist_ok=True)
@@ -668,15 +675,6 @@ def main():
     """Run all benchmarks and report results."""
     import argparse
 
-    if not os.getenv("OPENROUTER_API_KEY"):
-        print(
-            "ERROR: OPENROUTER_API_KEY is not set.\n"
-            "Obtain an API key from https://openrouter.ai/keys and run:\n"
-            "  export OPENROUTER_API_KEY='sk-or-v1-...'\n"
-            "Or add it to your shell profile (~/.zshrc, ~/.bashrc, etc.)."
-        )
-        sys.exit(1)
-
     parser = argparse.ArgumentParser(description="Run I3DP benchmarks")
     parser.add_argument(
         "benchmarks",
@@ -718,6 +716,17 @@ def main():
         default="anthropic/claude-opus-4.6",
         help="LLM model name (default: anthropic/claude-opus-4.6).",
     )
+    llm_log_group = parser.add_mutually_exclusive_group()
+    llm_log_group.add_argument(
+        "--llm-record",
+        metavar="PATH",
+        help="Record LLM prompts and responses for one benchmark.",
+    )
+    llm_log_group.add_argument(
+        "--llm-replay",
+        metavar="PATH",
+        help="Replay one benchmark from a recorded LLM log without API costs.",
+    )
     parser.add_argument(
         "--tlc",
         action="store_true",
@@ -726,6 +735,10 @@ def main():
     args = parser.parse_args()
     if args.parallel != 1:
         parser.error("TLC benchmark runs must be sequential; set --parallel to 1.")
+    if not os.getenv("OPENROUTER_API_KEY") and args.llm_replay is None:
+        parser.error(
+            "OPENROUTER_API_KEY is not set; set it for live runs or use --llm-replay"
+        )
 
     run_all = args.run_all
     requested = args.benchmarks if args.benchmarks else BENCHMARKS
@@ -736,6 +749,8 @@ def main():
     if not benchmarks_to_run:
         print("No valid benchmarks to run.")
         sys.exit(1)
+    if (args.llm_record or args.llm_replay) and len(benchmarks_to_run) != 1:
+        parser.error("--llm-record and --llm-replay require exactly one benchmark")
 
     # Filter out already successful and timed-out benchmarks unless overridden
     if not run_all and not args.benchmarks:
@@ -800,6 +815,8 @@ def main():
                 seeds[name],
                 args.live_output,
                 llm_model=args.llm_model,
+                llm_record=args.llm_record,
+                llm_replay=args.llm_replay,
                 tlc=args.tlc,
             )
             output_content = get_output_file(name).read_text()

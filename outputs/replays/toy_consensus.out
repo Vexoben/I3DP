@@ -1,0 +1,71 @@
+I3DP started with arguments: Namespace(spec='benchmarks/toy_consensus/toy_consensus', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/toy_consensus.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/toy_consensus.recovered.jsonl
+Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus/results/toy_consensus.run.20260729_102459_371394.log
+TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus/results/toy_consensus.tlc.20260729_102459_371394.log
+Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus/results/toy_consensus.debug.20260729_102459_371394.json
+Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus/toy_consensus --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/toy_consensus.recovered.jsonl --status-ui off --all_tlc --seed 766908 --debug --trace-tlc --no-cleanup
+Cleaning artifacts from the previous run.
+Cleanup completed. Deleted 0 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {v2} /\ vote = (n1 :> v1 @@ n2 :> v1 @@ n3 :> v2) post=/\ decision' = {v2} /\ vote' = (n1 :> v1 @@ n2 :> v1 @@ n3 :> v2)
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {v2} /\\ vote = (n1 :> v1 @@ n2 :> v1 @@ n3 :> v2)']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 4 unique quantifier templates from spec
+LLM replay prompt mismatch at completion 0: expected 1fd28b7776b9aa270bc620df6011924f23844a4f30e05a8443f798fd076afa24, got d09055edc726f2d3edb40e1711b0791410c76e009380a85c441644af8be0aa1d; replaying the recorded response by sequence
+Replayed LLM completion 1/1
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 6 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A i, j \\in Value : i = j
+  [SyntaxCheck] FAIL: \\A Q \\in Quorums : (decision \\subseteq {v})
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A v \\in Value : (\\A n \\in Node : vote[n] = v) => (decision \\subseteq {v})
+  [SyntaxCheck] PASS: \\A Q \\in Quorums : \\A v \\in Value : (\\A m \\in Q : vote[m] = v) => (decision \\subseteq {v})
+  [SyntaxCheck] PASS: \\A vi, vj \\in decision : vi = vj
+  [SyntaxCheck] PASS: \\A v \\in Value : (decision \\subseteq {v})
+  [SyntaxCheck] PASS: \\A Q1, Q2 \\in Quorums : \\A i, j \\in Value : ((\\A m \\in Q1 : vote[m] = i) /\\ (\\A m \\in Q2 : vote[m] = j)) => i = j
+  [SyntaxCheck] PASS: Cardinality(decision) <= 1
+  [SyntaxCheck] PASS: \\A v \\in Value : (\\E Q \\in Quorums : \\A m \\in Q : vote[m] = v) => (decision = {} \\/ decision = {v})
+  [SyntaxCheck] PASS: \\A i, j \\in Value : (\\E Q1 \\in Quorums : \\A m \\in Q1 : vote[m] = i) /\\ (\\E Q2 \\in Quorums : \\A m \\in Q2 : vote[m] = j) => i = j
+  [SyntaxCheck] PASS: decision # {} => \\E Q \\in Quorums : \\A m \\in Q : vote[m] # Nil
+  [SyntaxCheck] PASS: \\A v \\in Value : Cardinality({n \\in Node : vote[n] = v}) * 2 > Cardinality(Node)
+  [SyntaxCheck] PASS: \\A v \\in Value : (decision = {} \\/ decision = {v})
+  [SyntaxCheck] PASS: (\\E Q \\in Quorums : \\A m \\in Q : vote[m] = Nil) => decision = {}
+  [SyntaxCheck] PASS: \\A v \\in decision : \\E Q \\in Quorums : \\A m \\in Q : vote[m] = v
+  [SyntaxCheck] FAIL: \\A Q1, Q2 \\in Quorums : i = j
+               -> Semantic errors:
+  [SyntaxCheck] PASS: \\A n \\in Node : vote[n] \\in Value \\cup {Nil}
+  [SyntaxCheck] PASS: \\A v \\in decision : \\E n \\in Node : vote[n] = v
+  [SyntaxCheck] PASS: decision = {} \\/ \\E v \\in Value : \\E Q \\in Quorums : (\\A m \\in Q : vote[m] = v) /\\ decision = {v}
+  [SyntaxCheck] PASS: \\A v \\in Value : v \\in decision => Cardinality({n \\in Node : vote[n] = v}) * 2 > Cardinality(Node)
+  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+Checking 18 candidate invariants in spec file 'gen_tla/toy_consensus_InvCheck_766908'
+Found 14 / 18 candidate invariants satisfied in 2.51s.
+  Generated invariants (18): ['(\\E Q \\in Quorums : \\A m \\in Q : vote[m] = Nil) => decision = {}', 'Cardinality(decision) <= 1', '\\A Q \\in Quorums : \\A v \\in Value : (\\A m \\in Q : vote[m] = v) => (decision \\subseteq {v})', '\\A Q1, Q2 \\in Quorums : \\A i, j \\in Value : ((\\A m \\in Q1 : vote[m] = i) /\\ (\\A m \\in Q2 : vote[m] = j)) => i = j', '\\A i, j \\in Value : (\\E Q1 \\in Quorums : \\A m \\in Q1 : vote[m] = i) /\\ (\\E Q2 \\in Quorums : \\A m \\in Q2 : vote[m] = j) => i = j']...
+  Satisfied invariants (14): ['(\\E Q \\in Quorums : \\A m \\in Q : vote[m] = Nil) => decision = {}', 'Cardinality(decision) <= 1', '\\A Q \\in Quorums : \\A v \\in Value : (\\A m \\in Q : vote[m] = v) => (decision \\subseteq {v})', '\\A Q1, Q2 \\in Quorums : \\A i, j \\in Value : ((\\A m \\in Q1 : vote[m] = i) /\\ (\\A m \\in Q2 : vote[m] = j)) => i = j', '\\A i, j \\in Value : (\\E Q1 \\in Quorums : \\A m \\in Q1 : vote[m] = i) /\\ (\\E Q2 \\in Quorums : \\A m \\in Q2 : vote[m] = j) => i = j', '\\A n \\in Node : vote[n] \\in Value \\cup {Nil}', '\\A v \\in Value : (\\A n \\in Node : vote[n] = v) => (decision \\subseteq {v})', '\\A v \\in Value : (\\E Q \\in Quorums : \\A m \\in Q : vote[m] = v) => (decision = {} \\/ decision = {v})', '\\A v \\in Value : v \\in decision => Cardinality({n \\in Node : vote[n] = v}) * 2 > Cardinality(Node)', '\\A v \\in decision : \\E Q \\in Quorums : \\A m \\in Q : vote[m] = v']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A v \in decision : \E Q \in Quorums : \A m \in Q : vote[m] = v]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A v \in decision : \E Q \in Quorums : \A m \in Q : vote[m] = v
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A v \in decision : \E Q \in Quorums : \A m \in Q : vote[m] = v inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=\A v \in decision : \E Q \in Quorums : \A m \in Q : vote[m] = v source=F1[2 clauses; clause 2/2] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A v \in decision : \E Q \in Quorums : \A m \in Q : vote[m] = v source=F1[2 clauses; clause 2/2] target=F2[2 clauses; clause 2/2]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+LLM replay consumed all 1 recorded completions
+Total time: 10.27s
+Frame push summary: 1 succeeded, 0 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ \A v \in decision : \E Q \in Quorums : \A m \in Q : vote[m] = v
+Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus/results/toy_consensus.debug.20260729_102459_371394.json
+TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus/results/toy_consensus.tlc.20260729_102459_371394.log

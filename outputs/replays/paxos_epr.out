@@ -1,0 +1,476 @@
+I3DP started with arguments: Namespace(spec='benchmarks/paxos_epr/paxos_epr', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/paxos_epr.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
+Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
+Replaying 5 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/paxos_epr.recovered.jsonl
+Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.run.20260729_105503_217454.log
+TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.tlc.20260729_105503_217454.log
+Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.debug.20260729_105503_217454.json
+Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/paxos_epr --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/paxos_epr.recovered.jsonl --status-ui off --seed 913075 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
+Cleaning artifacts from the previous run.
+Cleanup completed. Deleted 0 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a2,1,v1>>} /\ proposal = {<<0,v2>>} /\ one_b_max_vote = {} /\ vote = {<<a1,0,v1>>,<<a1,0,v2>>,<<a1,1,v2>>,<<a2,1,v1>>,<<a2,1,v2>>} /\ left_rnd = {} /\ one_a = {1} /\ one_b = {<<a1,1>>,<<a2,1>>,<<a3,1>>} post=/\ decision' = {<<a2,1,v1>>} /\ proposal' = {<<0,v2>>} /\ one_b_max_vote' = {} /\ vote' = {<<a1,0,v1>>,<<a1,0,v2>>,<<a1,1,v2>>,<<a2,1,v1>>,<<a2,1,v2>>} /\ left_rnd' = {} /\ one_a' = {1} /\ one_b' = {<<a1,1>>,<<a2,1>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a2,1,v1>>} /\\ proposal = {<<0,v2>>} /\\ one_b_max_vote = {} /\\ vote = {<<a1,0,v1>>,<<a1,0,v2>>,<<a1,1,v2>>,<<a2,1,v1>>,<<a2,1,v2>>} /\\ left_rnd = {} /\\ one_a = {1} /\\ one_b = {<<a1,1>>,<<a2,1>>,<<a3,1>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 14 unique quantifier templates from spec
+LLM replay prompt mismatch at completion 0: expected aee93707d96f4647b1b341f7d387c0c279651f86fab2d65940e3e8022cb03f8c, got 4a14103df541612ffd00241103a500886201086ffdb50af25b2bb2a23d3f5683; replaying the recorded response by sequence
+Replayed LLM completion 1/5
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 14 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => \\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote
+  [SyntaxCheck] PASS: \\A n \\in Node, r1, r2 \\in Round : <<n,r2>> \\in left_rnd
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round \\cup {None}, v \\in Value : <<n,r>> \\in one_b
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\notin vote
+  [SyntaxCheck] PASS: \\A n1 \\in Node, r \\in Round, i, j \\in Value : (<<n1,r,i>> \\in decision /\\ <<r,j>> \\in proposal) => i = j
+  [SyntaxCheck] PASS: \\A n1, n2 \\in Node, r1, r2 \\in Round, i, j \\in Value : i = j
+  [SyntaxCheck] PASS: \\A n \\in Node, r1, r2 \\in Round : (<<n,r1>> \\in one_b /\\ r2 < r1) => <<n,r2>> \\in left_rnd
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r>> \\notin left_rnd
+  [SyntaxCheck] PASS: \\A r \\in Round, i, j \\in Value : (<<r,i>> \\in proposal /\\ <<r,j>> \\in proposal) => i = j
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : <<n,r>> \\in one_b => r \\in one_a
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (<<n,r,None,v>> \\in one_b_max_vote) => (\\A rx \\in Round, vx \\in Value : (r > rx) => <<n,rx,vx>> \\notin vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (<<n,r>> \\in left_rnd) => <<n,r,v>> \\notin vote
+  [SyntaxCheck] PASS: \\A r \\in Round, v \\in Value : r \\in one_a
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, i, j \\in Value : (<<n,r,i>> \\in vote /\\ <<r,j>> \\in proposal) => i = j
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, i, j \\in Value : i = j
+  [SyntaxCheck] PASS: \\A r \\in Round, v \\in Value : <<r,v>> \\in proposal => r \\in one_a
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => <<n,r>> \\notin left_rnd
+  [SyntaxCheck] PASS: \\A n1 \\in Node, r \\in Round, i, j \\in Value : i = j
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\A rx \\in Round, vx \\in Value : (r > rx) => <<n,rx,vx>> \\notin vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<r,v>> \\in proposal
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : \\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote => <<n,r>> \\in one_b
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : r \\in one_a
+  [SyntaxCheck] PASS: \\A n1, n2 \\in Node, r1, r2 \\in Round, i, j \\in Value : (<<n1,r1,i>> \\in decision /\\ <<n2,r2,j>> \\in decision) => i = j
+  [SyntaxCheck] PASS: \\A r \\in Round, i, j \\in Value : i = j
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => <<r,v>> \\in proposal
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => <<r,v>> \\in proposal
+Checking 27 candidate invariants in spec file 'gen_tla/paxos_epr_InvCheck_913075'
+Found 12 / 27 candidate invariants satisfied in 12.3s.
+  Generated invariants (27): ['\\A n \\in Node, r \\in Round : <<n,r>> \\in one_b => r \\in one_a', '\\A n \\in Node, r \\in Round : r \\in one_a', '\\A n \\in Node, r \\in Round, i, j \\in Value : (<<n,r,i>> \\in vote /\\ <<r,j>> \\in proposal) => i = j', '\\A n \\in Node, r \\in Round, i, j \\in Value : i = j', '\\A n \\in Node, r \\in Round, mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote => <<n,r>> \\in one_b']...
+  Satisfied invariants (12): ['\\A n \\in Node, r \\in Round : <<n,r>> \\in one_b => r \\in one_a', '\\A n \\in Node, r \\in Round, i, j \\in Value : (<<n,r,i>> \\in vote /\\ <<r,j>> \\in proposal) => i = j', '\\A n \\in Node, r \\in Round, mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote => <<n,r>> \\in one_b', '\\A n \\in Node, r \\in Round, v \\in Value : (<<n,r,None,v>> \\in one_b_max_vote) => (\\A rx \\in Round, vx \\in Value : (r > rx) => <<n,rx,vx>> \\notin vote)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => <<r,v>> \\in proposal', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => \\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => <<r,v>> \\in proposal', '\\A n \\in Node, r1, r2 \\in Round : (<<n,r1>> \\in one_b /\\ r2 < r1) => <<n,r2>> \\in left_rnd', '\\A n1 \\in Node, r \\in Round, i, j \\in Value : (<<n1,r,i>> \\in decision /\\ <<r,j>> \\in proposal) => i = j', '\\A n1, n2 \\in Node, r1, r2 \\in Round, i, j \\in Value : (<<n1,r1,i>> \\in decision /\\ <<n2,r2,j>> \\in decision) => i = j']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A r \in Round, v \in Value : <<r,v>> \in proposal => r \in one_a]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => r \in one_a
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => r \in one_a inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a2,1,v1>>} /\ proposal = {<<0,v2>>} /\ one_b_max_vote = {} /\ vote = {<<a1,0,v1>>,<<a1,0,v2>>,<<a1,1,v1>>,<<a1,1,v2>>,<<a2,1,v1>>,<<a2,1,v2>>,<<a3,0,v1>>,<<a3,0,v2>>,<<a3,1,v2>>} /\ left_rnd = {} /\ one_a = {0,1} /\ one_b = {<<a1,1>>,<<a3,1>>} post=/\ decision' = {<<a2,1,v1>>} /\ proposal' = {<<0,v2>>} /\ one_b_max_vote' = {} /\ vote' = {<<a1,0,v1>>,<<a1,0,v2>>,<<a1,1,v1>>,<<a1,1,v2>>,<<a2,1,v1>>,<<a2,1,v2>>,<<a3,0,v1>>,<<a3,0,v2>>,<<a3,1,v2>>} /\ left_rnd' = {} /\ one_a' = {0,1} /\ one_b' = {<<a1,1>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a2,1,v1>>} /\\ proposal = {<<0,v2>>} /\\ one_b_max_vote = {} /\\ vote = {<<a1,0,v1>>,<<a1,0,v2>>,<<a1,1,v1>>,<<a1,1,v2>>,<<a2,1,v1>>,<<a2,1,v2>>,<<a3,0,v1>>,<<a3,0,v2>>,<<a3,1,v2>>} /\\ left_rnd = {} /\\ one_a = {0,1} /\\ one_b = {<<a1,1>>,<<a3,1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in vote => <<r,v>> \in proposal]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in vote => <<r,v>> \in proposal
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in vote => <<r,v>> \in proposal inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a1,1,v1>>} /\ proposal = {<<0,v1>>,<<0,v2>>} /\ one_b_max_vote = {} /\ vote = {<<a1,0,v1>>,<<a1,0,v2>>,<<a2,0,v1>>,<<a2,0,v2>>,<<a3,0,v1>>,<<a3,0,v2>>} /\ left_rnd = {} /\ one_a = {0,1} /\ one_b = {<<a2,1>>,<<a3,1>>} post=/\ decision' = {<<a1,1,v1>>} /\ proposal' = {<<0,v1>>,<<0,v2>>} /\ one_b_max_vote' = {} /\ vote' = {<<a1,0,v1>>,<<a1,0,v2>>,<<a2,0,v1>>,<<a2,0,v2>>,<<a3,0,v1>>,<<a3,0,v2>>} /\ left_rnd' = {} /\ one_a' = {0,1} /\ one_b' = {<<a2,1>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a1,1,v1>>} /\\ proposal = {<<0,v1>>,<<0,v2>>} /\\ one_b_max_vote = {} /\\ vote = {<<a1,0,v1>>,<<a1,0,v2>>,<<a2,0,v1>>,<<a2,0,v2>>,<<a3,0,v1>>,<<a3,0,v2>>} /\\ left_rnd = {} /\\ one_a = {0,1} /\\ one_b = {<<a2,1>>,<<a3,1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_2
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_2=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => <<r,v>> \in proposal]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_2 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => <<r,v>> \in proposal
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_2 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => <<r,v>> \in proposal inserted=True target=F1[4 clauses; clause 4/4]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a3,1,v1>>} /\ proposal = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote = {} /\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a2,1,v1>>} /\ left_rnd = {<<a2,1>>} /\ one_a = {0,1} /\ one_b = {<<a2,0>>,<<a3,0>>} post=/\ decision' = {<<a3,1,v1>>} /\ proposal' = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote' = {} /\ vote' = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a2,1,v1>>} /\ left_rnd' = {<<a2,1>>} /\ one_a' = {0,1} /\ one_b' = {<<a2,0>>,<<a3,0>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a3,1,v1>>} /\\ proposal = {<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {} /\\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a2,1,v1>>} /\\ left_rnd = {<<a2,1>>} /\\ one_a = {0,1} /\\ one_b = {<<a2,0>>,<<a3,0>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+LLM replay prompt mismatch at completion 1: expected 4e620d4b26457ffa91c58ca75d02b61872da64f2bb5a609c1ba81a04234da85e, got 8f1ddb61bdee58e49c0994c3856570e5c3877db154208be951fa5526cc304600; replaying the recorded response by sequence
+Replayed LLM completion 2/5
+LLM generated 12 complete invariant clauses
+Generated 12 candidate invariant clauses from LLM
+[Generalize] Adding 12 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A n1 \\in Node, r1 \\in Round, i \\in Value, r2 \\in Round, j \\in Value : (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => (<<m,r2>> \\notin one_b \\/ (\\E mr \\in Round, mv \\in Value : <<m,r2,mr,mv>> \\in one_b_max_vote /\\ mr # None)))
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : <<n,r>> \\in left_rnd => (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => <<n,r>> \\notin left_rnd \\/ <<n,r>> \\in one_b
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => <<n,r,v>> \\in vote
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value, r2 \\in Round, i \\in Value : r2 <= mr
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => (<<n,r>> \\in one_b \\/ <<n,r>> \\notin left_rnd)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value, r2 \\in Round, i \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None /\\ <<n,r2,i>> \\in vote /\\ r > r2) => r2 <= mr
+  [SyntaxCheck] PASS: \\A n1 \\in Node, r1 \\in Round, i \\in Value, r2 \\in Round, j \\in Value : (<<n1,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => (<<m,r2>> \\notin one_b \\/ (\\E mr \\in Round, mv \\in Value : <<m,r2,mr,mv>> \\in one_b_max_vote /\\ mr # None)))
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (r > mr)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => <<r,v>> \\in proposal
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r1, r2 \\in Round, i, j \\in Value : j = i
+  [SyntaxCheck] PASS: \\A r1, r2 \\in Round, i, j \\in Value : (r2 > r1 => j = i)
+  [SyntaxCheck] PASS: \\A n \\in Node, r1, r2 \\in Round, i, j \\in Value : (<<n,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => j = i
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (<<n,r>> \\in one_b \\/ <<n,r>> \\notin left_rnd)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r>> \\notin left_rnd \\/ <<n,r>> \\in one_b
+  [SyntaxCheck] PASS: \\A r1, r2 \\in Round, i, j \\in Value : (<<r1,i>> \\in proposal /\\ <<r2,j>> \\in proposal /\\ (\\E n \\in Node, Q \\in Quorum : <<n,r1,i>> \\in decision)) => (r2 > r1 => j = i)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (<<n,r,v>> \\in vote /\\ <<n,r>> \\in left_rnd) => (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<r,v>> \\in proposal
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : <<n,mr,v>> \\in vote
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => <<n,mr,v>> \\in vote
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (r > mr)
+Checking 24 candidate invariants in spec file 'gen_tla/paxos_epr_InvCheck_913075'
+Found 9 / 24 candidate invariants satisfied in 11.81s.
+  Generated invariants (24): ['\\A n \\in Node, r \\in Round : (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)', '\\A n \\in Node, r \\in Round : <<n,r>> \\in left_rnd => (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (r > mr)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => <<n,mr,v>> \\in vote', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (r > mr)']...
+  Satisfied invariants (9): ['\\A n \\in Node, r \\in Round : <<n,r>> \\in left_rnd => (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (r > mr)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => <<n,mr,v>> \\in vote', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value, r2 \\in Round, i \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None /\\ <<n,r2,i>> \\in vote /\\ r > r2) => r2 <= mr', '\\A n \\in Node, r \\in Round, v \\in Value : (<<n,r,v>> \\in vote /\\ <<n,r>> \\in left_rnd) => (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => <<r,v>> \\in proposal', '\\A n \\in Node, r1, r2 \\in Round, i, j \\in Value : (<<n,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => j = i', '\\A n1 \\in Node, r1 \\in Round, i \\in Value, r2 \\in Round, j \\in Value : (<<n1,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => (<<m,r2>> \\notin one_b \\/ (\\E mr \\in Round, mv \\in Value : <<m,r2,mr,mv>> \\in one_b_max_vote /\\ mr # None)))', '\\A r1, r2 \\in Round, i, j \\in Value : (<<r1,i>> \\in proposal /\\ <<r2,j>> \\in proposal /\\ (\\E n \\in Node, Q \\in Quorum : <<n,r1,i>> \\in decision)) => (r2 > r1 => j = i)']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_3
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_3
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_3=\A n \in Node, r \in Round : <<n,r>> \in left_rnd => (\E r2 \in Round : r2 > r /\ <<n,r2>> \in one_b)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_3 clause=\A n \in Node, r \in Round : <<n,r>> \in left_rnd => (\E r2 \in Round : r2 > r /\ <<n,r2>> \in one_b)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_3 clause=\A n \in Node, r \in Round : <<n,r>> \in left_rnd => (\E r2 \in Round : r2 > r /\ <<n,r2>> \in one_b) inserted=True target=F1[5 clauses; clause 5/5]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a3,0,v1>>} /\ proposal = {<<0,v1>>,<<0,v2>>,<<1,v1>>} /\ one_b_max_vote = {} /\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd = {<<a2,0>>} /\ one_a = {0,1} /\ one_b = {<<a2,1>>,<<a3,0>>} post=/\ decision' = {<<a3,0,v1>>} /\ proposal' = {<<0,v1>>,<<0,v2>>,<<1,v1>>} /\ one_b_max_vote' = {} /\ vote' = {<<a1,0,v2>>,<<a1,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd' = {<<a2,0>>} /\ one_a' = {0,1} /\ one_b' = {<<a2,1>>,<<a3,0>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a3,0,v1>>} /\\ proposal = {<<0,v1>>,<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {} /\\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\\ left_rnd = {<<a2,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a2,1>>,<<a3,0>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_4
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_4
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_4
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_4=\A r \in Round, i, j \in Value : (<<r,i>> \in proposal /\ <<r,j>> \in proposal) => i = j]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_4 clause=\A r \in Round, i, j \in Value : (<<r,i>> \in proposal /\ <<r,j>> \in proposal) => i = j
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_4 clause=\A r \in Round, i, j \in Value : (<<r,i>> \in proposal /\ <<r,j>> \in proposal) => i = j inserted=True target=F1[6 clauses; clause 5/6]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a2,1,v1>>} /\ proposal = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote = {} /\ vote = {<<a1,0,v2>>,<<a3,0,v2>>} /\ left_rnd = {} /\ one_a = {0,1} /\ one_b = {<<a1,0>>} post=/\ decision' = {<<a2,1,v1>>} /\ proposal' = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote' = {} /\ vote' = {<<a1,0,v2>>,<<a3,0,v2>>} /\ left_rnd' = {} /\ one_a' = {0,1} /\ one_b' = {<<a1,0>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a2,1,v1>>} /\\ proposal = {<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {} /\\ vote = {<<a1,0,v2>>,<<a3,0,v2>>} /\\ left_rnd = {} /\\ one_a = {0,1} /\\ one_b = {<<a1,0>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_5
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_5
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_5
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_5=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => \E Q \in Quorum : \A m \in Node : m \in Q => <<m,r,v>> \in vote]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_5 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => \E Q \in Quorum : \A m \in Node : m \in Q => <<m,r,v>> \in vote
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_5 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => \E Q \in Quorum : \A m \in Node : m \in Q => <<m,r,v>> \in vote inserted=True target=F1[7 clauses; clause 7/7]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a1,1,v2>>} /\ proposal = {<<0,v1>>,<<1,v2>>} /\ one_b_max_vote = {} /\ vote = {<<a1,0,v1>>,<<a2,0,v1>>,<<a2,1,v2>>,<<a3,0,v1>>,<<a3,1,v2>>} /\ left_rnd = {} /\ one_a = {0,1} /\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,1>>} post=/\ decision' = {<<a1,1,v2>>} /\ proposal' = {<<0,v1>>,<<1,v2>>} /\ one_b_max_vote' = {} /\ vote' = {<<a1,0,v1>>,<<a2,0,v1>>,<<a2,1,v2>>,<<a3,0,v1>>,<<a3,1,v2>>} /\ left_rnd' = {} /\ one_a' = {0,1} /\ one_b' = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a1,1,v2>>} /\\ proposal = {<<0,v1>>,<<1,v2>>} /\\ one_b_max_vote = {} /\\ vote = {<<a1,0,v1>>,<<a2,0,v1>>,<<a2,1,v2>>,<<a3,0,v1>>,<<a3,1,v2>>} /\\ left_rnd = {} /\\ one_a = {0,1} /\\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_6
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_6
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_6
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_6=\A n \in Node, r1, r2 \in Round : (<<n,r1>> \in one_b /\ r2 < r1) => <<n,r2>> \in left_rnd]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_6 clause=\A n \in Node, r1, r2 \in Round : (<<n,r1>> \in one_b /\ r2 < r1) => <<n,r2>> \in left_rnd
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_6 clause=\A n \in Node, r1, r2 \in Round : (<<n,r1>> \in one_b /\ r2 < r1) => <<n,r2>> \in left_rnd inserted=True target=F1[8 clauses; clause 6/8]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a2,0,v1>>} /\ proposal = {<<0,v1>>,<<1,v2>>} /\ one_b_max_vote = {} /\ vote = {<<a1,1,v2>>,<<a2,0,v1>>,<<a3,0,v1>>,<<a3,1,v2>>} /\ left_rnd = {<<a3,0>>} /\ one_a = {0,1} /\ one_b = {<<a3,1>>} post=/\ decision' = {<<a2,0,v1>>} /\ proposal' = {<<0,v1>>,<<1,v2>>} /\ one_b_max_vote' = {} /\ vote' = {<<a1,1,v2>>,<<a2,0,v1>>,<<a3,0,v1>>,<<a3,1,v2>>} /\ left_rnd' = {<<a3,0>>} /\ one_a' = {0,1} /\ one_b' = {<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a2,0,v1>>} /\\ proposal = {<<0,v1>>,<<1,v2>>} /\\ one_b_max_vote = {} /\\ vote = {<<a1,1,v2>>,<<a2,0,v1>>,<<a3,0,v1>>,<<a3,1,v2>>} /\\ left_rnd = {<<a3,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a3,1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_7
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_7
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_7
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_7=\A n \in Node, r1, r2 \in Round, i, j \in Value : (<<n,r1,i>> \in decision /\ <<r2,j>> \in proposal /\ r2 > r1) => j = i]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_7 clause=\A n \in Node, r1, r2 \in Round, i, j \in Value : (<<n,r1,i>> \in decision /\ <<r2,j>> \in proposal /\ r2 > r1) => j = i
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_7 clause=\A n \in Node, r1, r2 \in Round, i, j \in Value : (<<n,r1,i>> \in decision /\ <<r2,j>> \in proposal /\ r2 > r1) => j = i inserted=True target=F1[9 clauses; clause 8/9]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a3,1,v2>>} /\ proposal = {<<0,v1>>,<<1,v2>>} /\ one_b_max_vote = {} /\ vote = {<<a1,1,v2>>,<<a2,0,v1>>,<<a3,0,v1>>,<<a3,1,v2>>} /\ left_rnd = {<<a2,0>>,<<a3,0>>} /\ one_a = {0,1} /\ one_b = {<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>} post=/\ decision' = {<<a3,1,v2>>} /\ proposal' = {<<0,v1>>,<<1,v2>>} /\ one_b_max_vote' = {} /\ vote' = {<<a1,1,v2>>,<<a2,0,v1>>,<<a3,0,v1>>,<<a3,1,v2>>} /\ left_rnd' = {<<a2,0>>,<<a3,0>>} /\ one_a' = {0,1} /\ one_b' = {<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a3,1,v2>>} /\\ proposal = {<<0,v1>>,<<1,v2>>} /\\ one_b_max_vote = {} /\\ vote = {<<a1,1,v2>>,<<a2,0,v1>>,<<a3,0,v1>>,<<a3,1,v2>>} /\\ left_rnd = {<<a2,0>>,<<a3,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+LLM replay prompt mismatch at completion 2: expected 8af415c155f9aff221054b3788188246647df435d8ecc14c0b95012a29a72f8f, got 031b62d3b32fcc731f3c490e9c99655f958c268355880d7ebb2de442eec7102d; replaying the recorded response by sequence
+Replayed LLM completion 3/5
+LLM generated 13 complete invariant clauses
+Generated 13 candidate invariant clauses from LLM
+[Generalize] Adding 13 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : <<n,r>> \\in one_b => (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r>> \\notin left_rnd
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r>> \\notin left_rnd)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (<<n,r,None,v>> \\in one_b_max_vote) => (\\A r2 \\in Round, i \\in Value : <<n,r2,i>> \\in vote => r2 >= r)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : (\\E r2 \\in Round, mr \\in Round \\cup {None}, v \\in Value : r2 > r /\\ <<n,r2,mr,v>> \\in one_b_max_vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\A r2 \\in Round, i \\in Value : <<n,r2,i>> \\in vote => r2 >= r)
+  [SyntaxCheck] PASS: \\A n1 \\in Node, r1 \\in Round, i \\in Value, n2 \\in Node, r2 \\in Round, j \\in Value : (<<n1,r1,i>> \\in decision /\\ <<n2,r2,j>> \\in vote /\\ r2 >= r1) => j = i
+  [SyntaxCheck] PASS: \\A n \\in Node, r1 \\in Round, i \\in Value, r2 \\in Round, j \\in Value : (<<n,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 >= r1) => j = i
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => (\\E mr \\in Round \\cup {None}, mv \\in Value : <<m,r,mr,mv>> \\in one_b_max_vote))
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => (\\E w \\in Value : <<r,w>> \\in proposal)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E i \\in Value : <<r,i>> \\in proposal)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\E i \\in Value : <<r,i>> \\in proposal)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => <<n,r>> \\notin left_rnd
+  [SyntaxCheck] PASS: \\A n \\in Node, r1 \\in Round, i \\in Value, r2 \\in Round, j \\in Value : j = i
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r>> \\notin left_rnd)
+  [SyntaxCheck] PASS: \\A r \\in Round, v \\in Value : (\\E Q \\in Quorum : \\A n \\in Node : n \\in Q => <<n,r>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value, w \\in Value : v = w
+  [SyntaxCheck] PASS: \\A n1 \\in Node, r1 \\in Round, i \\in Value, n2 \\in Node, r2 \\in Round, j \\in Value : j = i
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => (\\E mr \\in Round \\cup {None}, mv \\in Value : <<m,r,mr,mv>> \\in one_b_max_vote))
+  [SyntaxCheck] PASS: \\A r \\in Round, v \\in Value : <<r,v>> \\in proposal => (\\E Q \\in Quorum : \\A n \\in Node : n \\in Q => <<n,r>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : <<n,r>> \\in left_rnd => (\\E r2 \\in Round, mr \\in Round \\cup {None}, v \\in Value : r2 > r /\\ <<n,r2,mr,v>> \\in one_b_max_vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value, w \\in Value : (<<n,r,v>> \\in decision /\\ <<r,w>> \\in proposal) => v = w
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E w \\in Value : <<r,w>> \\in proposal)
+Checking 26 candidate invariants in spec file 'gen_tla/paxos_epr_InvCheck_913075'
+Found 11 / 26 candidate invariants satisfied in 11.5s.
+  Generated invariants (26): ['\\A n \\in Node, r \\in Round : (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)', '\\A n \\in Node, r \\in Round : (\\E r2 \\in Round, mr \\in Round \\cup {None}, v \\in Value : r2 > r /\\ <<n,r2,mr,v>> \\in one_b_max_vote)', '\\A n \\in Node, r \\in Round : <<n,r>> \\in left_rnd => (\\E r2 \\in Round, mr \\in Round \\cup {None}, v \\in Value : r2 > r /\\ <<n,r2,mr,v>> \\in one_b_max_vote)', '\\A n \\in Node, r \\in Round : <<n,r>> \\in one_b => (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)', '\\A n \\in Node, r \\in Round, v \\in Value : (<<n,r,None,v>> \\in one_b_max_vote) => (\\A r2 \\in Round, i \\in Value : <<n,r2,i>> \\in vote => r2 >= r)']...
+  Satisfied invariants (11): ['\\A n \\in Node, r \\in Round : <<n,r>> \\in left_rnd => (\\E r2 \\in Round, mr \\in Round \\cup {None}, v \\in Value : r2 > r /\\ <<n,r2,mr,v>> \\in one_b_max_vote)', '\\A n \\in Node, r \\in Round : <<n,r>> \\in one_b => (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)', '\\A n \\in Node, r \\in Round, v \\in Value : (<<n,r,None,v>> \\in one_b_max_vote) => (\\A r2 \\in Round, i \\in Value : <<n,r2,i>> \\in vote => r2 >= r)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => (\\E mr \\in Round \\cup {None}, mv \\in Value : <<m,r,mr,mv>> \\in one_b_max_vote))', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\E i \\in Value : <<r,i>> \\in proposal)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r>> \\in one_b)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => (\\E w \\in Value : <<r,w>> \\in proposal)', '\\A n \\in Node, r \\in Round, v \\in Value, w \\in Value : (<<n,r,v>> \\in decision /\\ <<r,w>> \\in proposal) => v = w', '\\A n \\in Node, r1 \\in Round, i \\in Value, r2 \\in Round, j \\in Value : (<<n,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 >= r1) => j = i', '\\A n1 \\in Node, r1 \\in Round, i \\in Value, n2 \\in Node, r2 \\in Round, j \\in Value : (<<n1,r1,i>> \\in decision /\\ <<n2,r2,j>> \\in vote /\\ r2 >= r1) => j = i']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_8
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_8
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_8=\A n \in Node, r \in Round : <<n,r>> \in one_b => (\E mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_8 clause=\A n \in Node, r \in Round : <<n,r>> \in one_b => (\E mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_8 clause=\A n \in Node, r \in Round : <<n,r>> \in one_b => (\E mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote) inserted=True target=F1[10 clauses; clause 9/10]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a2,1,v2>>} /\ proposal = {<<0,v1>>,<<1,v2>>} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,1,-1,v1>>,<<a3,0,-1,v1>>,<<a3,1,-1,v1>>} /\ vote = {<<a1,0,v1>>,<<a2,1,v2>>,<<a3,0,v1>>,<<a3,1,v2>>} /\ left_rnd = {<<a1,0>>,<<a3,0>>} /\ one_a = {0,1} /\ one_b = {<<a1,0>>,<<a1,1>>,<<a3,0>>,<<a3,1>>} post=/\ decision' = {<<a2,1,v2>>} /\ proposal' = {<<0,v1>>,<<1,v2>>} /\ one_b_max_vote' = {<<a1,0,-1,v1>>,<<a1,1,-1,v1>>,<<a3,0,-1,v1>>,<<a3,1,-1,v1>>} /\ vote' = {<<a1,0,v1>>,<<a2,1,v2>>,<<a3,0,v1>>,<<a3,1,v2>>} /\ left_rnd' = {<<a1,0>>,<<a3,0>>} /\ one_a' = {0,1} /\ one_b' = {<<a1,0>>,<<a1,1>>,<<a3,0>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a2,1,v2>>} /\\ proposal = {<<0,v1>>,<<1,v2>>} /\\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,1,-1,v1>>,<<a3,0,-1,v1>>,<<a3,1,-1,v1>>} /\\ vote = {<<a1,0,v1>>,<<a2,1,v2>>,<<a3,0,v1>>,<<a3,1,v2>>} /\\ left_rnd = {<<a1,0>>,<<a3,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a1,0>>,<<a1,1>>,<<a3,0>>,<<a3,1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_9
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_9
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_9
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_9=\A n \in Node, r \in Round, v \in Value : (<<n,r,None,v>> \in one_b_max_vote) => (\A r2 \in Round, i \in Value : <<n,r2,i>> \in vote => r2 >= r)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_9 clause=\A n \in Node, r \in Round, v \in Value : (<<n,r,None,v>> \in one_b_max_vote) => (\A r2 \in Round, i \in Value : <<n,r2,i>> \in vote => r2 >= r)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_9 clause=\A n \in Node, r \in Round, v \in Value : (<<n,r,None,v>> \in one_b_max_vote) => (\A r2 \in Round, i \in Value : <<n,r2,i>> \in vote => r2 >= r) inserted=True target=F1[11 clauses; clause 11/11]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a2,1,v1>>} /\ proposal = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,0,0,v2>>,<<a3,1,1,v1>>} /\ vote = {<<a2,0,v2>>,<<a2,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd = {<<a2,0>>,<<a3,0>>} /\ one_a = {0,1} /\ one_b = {<<a2,1>>,<<a3,0>>,<<a3,1>>} post=/\ decision' = {<<a2,1,v1>>} /\ proposal' = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote' = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,0,0,v2>>,<<a3,1,1,v1>>} /\ vote' = {<<a2,0,v2>>,<<a2,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd' = {<<a2,0>>,<<a3,0>>} /\ one_a' = {0,1} /\ one_b' = {<<a2,1>>,<<a3,0>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a2,1,v1>>} /\\ proposal = {<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,0,0,v2>>,<<a3,1,1,v1>>} /\\ vote = {<<a2,0,v2>>,<<a2,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\\ left_rnd = {<<a2,0>>,<<a3,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a2,1>>,<<a3,0>>,<<a3,1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_10
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_10
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_10
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_10=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => (r > mr)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_10 clause=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => (r > mr)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_10 clause=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => (r > mr) inserted=True target=F1[12 clauses; clause 8/12]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a1,1,v1>>} /\ proposal = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v1>>,<<a3,1,0,v2>>} /\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd = {} /\ one_a = {0,1} /\ one_b = {} post=/\ decision' = {<<a1,1,v1>>} /\ proposal' = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote' = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v1>>,<<a3,1,0,v2>>} /\ vote' = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd' = {} /\ one_a' = {0,1} /\ one_b' = {}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a1,1,v1>>} /\\ proposal = {<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v1>>,<<a3,1,0,v2>>} /\\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,0,v2>>,<<a3,1,v1>>} /\\ left_rnd = {} /\\ one_a = {0,1} /\\ one_b = {}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_11
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_11
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_11
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_11=\A r \in Round, v \in Value : <<r,v>> \in proposal => (\E Q \in Quorum : \A n \in Node : n \in Q => <<n,r>> \in one_b)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_11 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => (\E Q \in Quorum : \A n \in Node : n \in Q => <<n,r>> \in one_b)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_11 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => (\E Q \in Quorum : \A n \in Node : n \in Q => <<n,r>> \in one_b) inserted=True target=F1[13 clauses; clause 9/13]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a3,1,v1>>} /\ proposal = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,1,0,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v1>>,<<a3,1,0,v2>>} /\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,1,v1>>} /\ left_rnd = {<<a1,0>>,<<a3,0>>} /\ one_a = {0,1} /\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a3,0>>,<<a3,1>>} post=/\ decision' = {<<a3,1,v1>>} /\ proposal' = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote' = {<<a1,0,-1,v1>>,<<a1,1,0,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v1>>,<<a3,1,0,v2>>} /\ vote' = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,1,v1>>} /\ left_rnd' = {<<a1,0>>,<<a3,0>>} /\ one_a' = {0,1} /\ one_b' = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a3,0>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a3,1,v1>>} /\\ proposal = {<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,1,0,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v1>>,<<a3,1,0,v2>>} /\\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,1,v1>>} /\\ left_rnd = {<<a1,0>>,<<a3,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a3,0>>,<<a3,1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_12
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_12
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_12
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_12=\A n \in Node, r \in Round, mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote => <<n,r>> \in one_b]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_12 clause=\A n \in Node, r \in Round, mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote => <<n,r>> \in one_b
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_12 clause=\A n \in Node, r \in Round, mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote => <<n,r>> \in one_b inserted=True target=F1[14 clauses; clause 10/14]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a3,1,v1>>} /\ proposal = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v1>>} /\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd = {<<a1,0>>,<<a2,0>>,<<a3,0>>} /\ one_a = {0,1} /\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>} post=/\ decision' = {<<a3,1,v1>>} /\ proposal' = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote' = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v1>>} /\ vote' = {<<a1,0,v2>>,<<a1,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd' = {<<a1,0>>,<<a2,0>>,<<a3,0>>} /\ one_a' = {0,1} /\ one_b' = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a3,1,v1>>} /\\ proposal = {<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v1>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v1>>} /\\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\\ left_rnd = {<<a1,0>>,<<a2,0>>,<<a3,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_13
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_13
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_13
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_13=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => <<n,mr,v>> \in vote]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_13 clause=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => <<n,mr,v>> \in vote
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_13 clause=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => <<n,mr,v>> \in vote inserted=True target=F1[15 clauses; clause 12/15]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ decision = {<<a3,1,v1>>} /\ proposal = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v2>>} /\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd = {<<a1,0>>,<<a2,0>>,<<a3,0>>} /\ one_a = {0,1} /\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>} post=/\ decision' = {<<a3,1,v1>>} /\ proposal' = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote' = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v2>>} /\ vote' = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd' = {<<a1,0>>,<<a2,0>>,<<a3,0>>} /\ one_a' = {0,1} /\ one_b' = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ decision = {<<a3,1,v1>>} /\\ proposal = {<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v2>>} /\\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,0,v2>>,<<a3,1,v1>>} /\\ left_rnd = {<<a1,0>>,<<a2,0>>,<<a3,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+LLM replay prompt mismatch at completion 3: expected 453f9efe08a0356739e7b286b5fe361a06bf53e54e369ae916db65a4e19d03c9, got 02c434b8282763e5c08056fe291a395ec09ca0b598200120e753f0faa3f0bf55; replaying the recorded response by sequence
+Replayed LLM completion 4/5
+LLM generated 12 complete invariant clauses
+Generated 12 candidate invariant clauses from LLM
+[Generalize] Adding 12 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A n \\in Node, r1 \\in Round, i \\in Value, r2 \\in Round, j \\in Value : (<<n,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => j = i
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => <<n,r>> \\in one_b
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote \\/ (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)
+  [SyntaxCheck] PASS: \\A r1 \\in Round, r2 \\in Round, i \\in Value, j \\in Value : (<<r1,i>> \\in proposal /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => (\\A Q \\in Quorum : (\\A n \\in Node : n \\in Q => <<n,r2>> \\in one_b) => (\\E n \\in Node : n \\in Q /\\ (<<n,r1>> \\in left_rnd \\/ <<n,r1,i>> \\notin vote)))
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (\\A mr2 \\in Round, i \\in Value : (<<n,mr2,i>> \\in vote /\\ mr2 < r) => mr2 <= mr)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => (\\E mr \\in Round \\cup {None}, mv \\in Value : <<n,r,mr,mv>> \\in one_b_max_vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\A r2 \\in Round, i \\in Value : r2 < r => <<n,r2,i>> \\notin vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => <<n,r>> \\notin left_rnd \\/ (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)
+  [SyntaxCheck] PASS: \\A r1 \\in Round, r2 \\in Round, i \\in Value, j \\in Value : (\\A Q \\in Quorum : (\\A n \\in Node : n \\in Q => <<n,r2>> \\in one_b) => (\\E n \\in Node : n \\in Q /\\ (<<n,r1>> \\in left_rnd \\/ <<n,r1,i>> \\notin vote)))
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : mr < r
+  [SyntaxCheck] FAIL: \\A r \\in Round, v \\in Value, Q \\in Quorum : (<<r,v>> \\in proposal /\\ (\\A n \\in Node : n \\in Q => <<n,r>> \\in one_b)) => (\\A n \\in Node, mr \\in Round, mv \\in Value : (n \\in Q /\\ <<n,r,mr,mv>> \\in one_b_max_vote /\\ mr # None) => (\\E m \\in Node : m \\in Q /\\ <<m,r,mr,v>> \\in one_b_max_vote \\/ (\\E mr2 \\in Round : mr2 > mr /\\ <<m,r,mr2,v>> \\in one_b_max_vote)))
+               -> ***Parse Error***
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E mr \\in Round \\cup {None}, mv \\in Value : <<n,r,mr,mv>> \\in one_b_max_vote)
+  [SyntaxCheck] FAIL: \\A r \\in Round, v \\in Value, Q \\in Quorum : (\\A n \\in Node, mr \\in Round, mv \\in Value : (n \\in Q /\\ <<n,r,mr,mv>> \\in one_b_max_vote /\\ mr # None) => (\\E m \\in Node : m \\in Q /\\ <<m,r,mr,v>> \\in one_b_max_vote \\/ (\\E mr2 \\in Round : mr2 > mr /\\ <<m,r,mr2,v>> \\in one_b_max_vote)))
+               -> ***Parse Error***
+  [SyntaxCheck] PASS: \\A r \\in Round, v \\in Value : <<r,v>> \\in proposal => (\\A Q \\in Quorum : (\\A n \\in Node : n \\in Q => <<n,r>> \\in one_b) => (\\E n \\in Node, mr \\in Round, mv \\in Value : n \\in Q /\\ <<n,r,mr,mv>> \\in one_b_max_vote /\\ mr # None /\\ mv = v) \\/ (\\A n \\in Node : n \\in Q => (\\E mv \\in Value : <<n,r,None,mv>> \\in one_b_max_vote)))
+  [SyntaxCheck] PASS: \\A n \\in Node, r1 \\in Round, i \\in Value, r2 \\in Round, j \\in Value : j = i
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r>> \\notin left_rnd \\/ (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (\\A mr2 \\in Round, i \\in Value : (<<n,mr2,i>> \\in vote /\\ mr2 < r) => mr2 <= mr)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r>> \\in one_b
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => mr < r
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,None,v>> \\in one_b_max_vote => (\\A r2 \\in Round, i \\in Value : r2 < r => <<n,r2,i>> \\notin vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => <<n,r,v>> \\in vote \\/ (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)
+  [SyntaxCheck] PASS: \\A r \\in Round, v \\in Value : (\\A Q \\in Quorum : (\\A n \\in Node : n \\in Q => <<n,r>> \\in one_b) => (\\E n \\in Node, mr \\in Round, mv \\in Value : n \\in Q /\\ <<n,r,mr,mv>> \\in one_b_max_vote /\\ mr # None /\\ mv = v) \\/ (\\A n \\in Node : n \\in Q => (\\E mv \\in Value : <<n,r,None,mv>> \\in one_b_max_vote)))
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)
+  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+Checking 22 candidate invariants in spec file 'gen_tla/paxos_epr_InvCheck_913075'
+Found 10 / 22 candidate invariants satisfied in 11.46s.
+  Generated invariants (22): ['\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (\\A mr2 \\in Round, i \\in Value : (<<n,mr2,i>> \\in vote /\\ mr2 < r) => mr2 <= mr)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => mr < r', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (\\A mr2 \\in Round, i \\in Value : (<<n,mr2,i>> \\in vote /\\ mr2 < r) => mr2 <= mr)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : mr < r', '\\A n \\in Node, r \\in Round, v \\in Value : (\\A r2 \\in Round, i \\in Value : r2 < r => <<n,r2,i>> \\notin vote)']...
+  Satisfied invariants (10): ['\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (\\A mr2 \\in Round, i \\in Value : (<<n,mr2,i>> \\in vote /\\ mr2 < r) => mr2 <= mr)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => mr < r', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (\\A mr2 \\in Round, i \\in Value : (<<n,mr2,i>> \\in vote /\\ mr2 < r) => mr2 <= mr)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,None,v>> \\in one_b_max_vote => (\\A r2 \\in Round, i \\in Value : r2 < r => <<n,r2,i>> \\notin vote)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => <<n,r,v>> \\in vote \\/ (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => <<n,r>> \\notin left_rnd \\/ (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r>> \\notin left_rnd \\/ (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)', '\\A n \\in Node, r1 \\in Round, i \\in Value, r2 \\in Round, j \\in Value : (<<n,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => j = i', '\\A r1 \\in Round, r2 \\in Round, i \\in Value, j \\in Value : (<<r1,i>> \\in proposal /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => (\\A Q \\in Quorum : (\\A n \\in Node : n \\in Q => <<n,r2>> \\in one_b) => (\\E n \\in Node : n \\in Q /\\ (<<n,r1>> \\in left_rnd \\/ <<n,r1,i>> \\notin vote)))']
+LLM rounds found no admissible clause level=1 unsolved=1 rounds=1
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Expanded frontier pool level=1 next_pre=/\ decision = {<<a1,1,v1>>} /\ proposal = {<<0,v2>>,<<1,v1>>} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v2>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>} /\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a2,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\ left_rnd = {<<a1,0>>,<<a2,0>>} /\ one_a = {0,1} /\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,0>>} inserted=True
+Solving obligation frame=1 bucket_size=2 total_pending=2 bucket_sizes={1: 1} pre_states=['/\\ decision = {<<a3,1,v1>>} /\\ proposal = {<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,0,v2>>,<<a2,0,-1,v1>>,<<a2,0,-1,v2>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>,<<a3,0,-1,v2>>,<<a3,1,0,v2>>} /\\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a3,0,v2>>,<<a3,1,v1>>} /\\ left_rnd = {<<a1,0>>,<<a2,0>>,<<a3,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,0>>,<<a3,1>>}', '/\\ decision = {<<a1,1,v1>>} /\\ proposal = {<<0,v2>>,<<1,v1>>} /\\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,1,0,v2>>,<<a2,0,-1,v2>>,<<a2,1,0,v2>>,<<a3,0,-1,v1>>} /\\ vote = {<<a1,0,v2>>,<<a1,1,v1>>,<<a2,0,v2>>,<<a2,1,v1>>,<<a3,0,v2>>,<<a3,1,v1>>} /\\ left_rnd = {<<a1,0>>,<<a2,0>>} /\\ one_a = {0,1} /\\ one_b = {<<a1,0>>,<<a1,1>>,<<a2,0>>,<<a2,1>>,<<a3,0>>}']
+Existing clause pool found no admissible clause level=1 unsolved=2; starting LLM round 1/1
+LLM replay prompt mismatch at completion 4: expected da9eaa83bf0c4f8a07915c5e99691fcbd35829bbde63713a083d52ca8ab09f06, got 840d406ae29c26f570c8b53ccb03b8d924a85c83106ab3f6ec7088575aebf2f3; replaying the recorded response by sequence
+Replayed LLM completion 5/5
+LLM generated 11 complete invariant clauses
+Generated 11 candidate invariant clauses from LLM
+[Generalize] Adding 11 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : <<n,r>> \\in one_b => (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)
+  [SyntaxCheck] PASS: \\A r \\in Round, v \\in Value, Q \\in Quorum : (<<r,v>> \\in proposal /\\ (\\A n \\in Node : n \\in Q => <<n,r>> \\in one_b)) => (\\A n \\in Node, mr \\in Round, w \\in Value : (n \\in Q /\\ <<n,r,mr,w>> \\in one_b_max_vote /\\ mr # None /\\ (\\A m \\in Node, mr2 \\in Round, w2 \\in Value : (m \\in Q /\\ <<m,r,mr2,w2>> \\in one_b_max_vote /\\ mr2 # None) => mr2 <= mr)) => w = v)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,None,v>> \\in one_b_max_vote => (\\A r2 \\in Round, w \\in Value : r2 < r => <<n,r2,w>> \\notin vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round : (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r>> \\notin left_rnd
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round \\cup {None}, v \\in Value : (\\A r2 \\in Round : r2 < r => <<n,r2>> \\in left_rnd)
+  [SyntaxCheck] PASS: \\A r1 \\in Round, r2 \\in Round, i \\in Value, j \\in Value : (\\A Q \\in Quorum : \\E n \\in Node : n \\in Q /\\ <<n,r1>> \\in left_rnd /\\ <<n,r1,i>> \\notin vote)
+  [SyntaxCheck] PASS: \\A r \\in Round, v \\in Value, Q \\in Quorum : (\\A n \\in Node, mr \\in Round, w \\in Value : (n \\in Q /\\ <<n,r,mr,w>> \\in one_b_max_vote /\\ mr # None /\\ (\\A m \\in Node, mr2 \\in Round, w2 \\in Value : (m \\in Q /\\ <<m,r,mr2,w2>> \\in one_b_max_vote /\\ mr2 # None) => mr2 <= mr)) => w = v)
+  [SyntaxCheck] PASS: \\A n \\in Node, r1 \\in Round, r2 \\in Round, i \\in Value, j \\in Value : j = i
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\A r2 \\in Round, w \\in Value : r2 < r => <<n,r2,w>> \\notin vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\A w \\in Value : <<n,r,w>> \\notin vote) \\/ (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote => (\\A r2 \\in Round : r2 < r => <<n,r2>> \\in left_rnd)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\A Q \\in Quorum : \\E m \\in Node : m \\in Q /\\ <<m,r,v>> \\in vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in vote => <<n,r>> \\notin left_rnd
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (<<n,r>> \\in left_rnd) => (\\A w \\in Value : <<n,r,w>> \\notin vote) \\/ (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)
+  [SyntaxCheck] PASS: \\A n \\in Node, r1 \\in Round, r2 \\in Round, i \\in Value, j \\in Value : (<<n,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => j = i
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (\\A r2 \\in Round, w \\in Value : (r2 < r /\\ r2 > mr) => <<n,r2,w>> \\notin vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\A Q \\in Quorum : \\E m \\in Node : m \\in Q /\\ <<m,r,v>> \\in vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (\\A r2 \\in Round, w \\in Value : (r2 < r /\\ r2 > mr) => <<n,r2,w>> \\notin vote)
+  [SyntaxCheck] PASS: \\A r1 \\in Round, r2 \\in Round, i \\in Value, j \\in Value : (<<r1,i>> \\in proposal /\\ <<r2,j>> \\in proposal /\\ r2 > r1 /\\ j # i) => (\\A Q \\in Quorum : \\E n \\in Node : n \\in Q /\\ <<n,r1>> \\in left_rnd /\\ <<n,r1,i>> \\notin vote)
+  [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)
+Checking 22 candidate invariants in spec file 'gen_tla/paxos_epr_InvCheck_913075'
+Found 10 / 22 candidate invariants satisfied in 9.44s.
+  Generated invariants (22): ['\\A n \\in Node, r \\in Round : (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)', '\\A n \\in Node, r \\in Round : <<n,r>> \\in one_b => (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)', '\\A n \\in Node, r \\in Round, mr \\in Round \\cup {None}, v \\in Value : (\\A r2 \\in Round : r2 < r => <<n,r2>> \\in left_rnd)', '\\A n \\in Node, r \\in Round, mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote => (\\A r2 \\in Round : r2 < r => <<n,r2>> \\in left_rnd)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (\\A r2 \\in Round, w \\in Value : (r2 < r /\\ r2 > mr) => <<n,r2,w>> \\notin vote)']...
+  Satisfied invariants (10): ['\\A n \\in Node, r \\in Round : <<n,r>> \\in one_b => (\\E mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote)', '\\A n \\in Node, r \\in Round, mr \\in Round \\cup {None}, v \\in Value : <<n,r,mr,v>> \\in one_b_max_vote => (\\A r2 \\in Round : r2 < r => <<n,r2>> \\in left_rnd)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (\\A r2 \\in Round, w \\in Value : (r2 < r /\\ r2 > mr) => <<n,r2,w>> \\notin vote)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (\\A r2 \\in Round, w \\in Value : (r2 < r /\\ r2 > mr) => <<n,r2,w>> \\notin vote)', '\\A n \\in Node, r \\in Round, v \\in Value : (<<n,r>> \\in left_rnd) => (\\A w \\in Value : <<n,r,w>> \\notin vote) \\/ (\\E r2 \\in Round : r2 > r /\\ <<n,r2>> \\in one_b)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,None,v>> \\in one_b_max_vote => (\\A r2 \\in Round, w \\in Value : r2 < r => <<n,r2,w>> \\notin vote)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\A Q \\in Quorum : \\E m \\in Node : m \\in Q /\\ <<m,r,v>> \\in vote)', '\\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)', '\\A n \\in Node, r1 \\in Round, r2 \\in Round, i \\in Value, j \\in Value : (<<n,r1,i>> \\in decision /\\ <<r2,j>> \\in proposal /\\ r2 > r1) => j = i', '\\A r1 \\in Round, r2 \\in Round, i \\in Value, j \\in Value : (<<r1,i>> \\in proposal /\\ <<r2,j>> \\in proposal /\\ r2 > r1 /\\ j # i) => (\\A Q \\in Quorum : \\E n \\in Node : n \\in Q /\\ <<n,r1>> \\in left_rnd /\\ <<n,r1,i>> \\notin vote)']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_14
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_14
+Selected clause(s) for frame bucket level=1 size=2 clauses=[StrConj_14=\A r1 \in Round, r2 \in Round, i \in Value, j \in Value : (<<r1,i>> \in proposal /\ <<r2,j>> \in proposal /\ r2 > r1 /\ j # i) => (\A Q \in Quorum : \E n \in Node : n \in Q /\ <<n,r1>> \in left_rnd /\ <<n,r1,i>> \notin vote)]
+Selected clause detail level=1 bucket_size=2 clause_name=StrConj_14 clause=\A r1 \in Round, r2 \in Round, i \in Value, j \in Value : (<<r1,i>> \in proposal /\ <<r2,j>> \in proposal /\ r2 > r1 /\ j # i) => (\A Q \in Quorum : \E n \in Node : n \in Q /\ <<n,r1>> \in left_rnd /\ <<n,r1,i>> \notin vote)
+Added clause for frame bucket level=1 size=2 clause_name=StrConj_14 clause=\A r1 \in Round, r2 \in Round, i \in Value, j \in Value : (<<r1,i>> \in proposal /\ <<r2,j>> \in proposal /\ r2 > r1 /\ j # i) => (\A Q \in Quorum : \E n \in Node : n \in Q /\ <<n,r1>> \in left_rnd /\ <<n,r1,i>> \notin vote) inserted=True target=F1[16 clauses; clause 16/16]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=2 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => r \in one_a source=F1[16 clauses; clause 2/16] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] FAIL witness found F[1] clause=StrConj_0
+Clause push failed clause_name=StrConj_0 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => r \in one_a source=F1[16 clauses; clause 2/16] target=F2[1 clauses; clause absent] pre=/\ decision = {} /\ proposal = {} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,-1,v2>>,<<a3,0,-1,v2>>,<<a3,1,-1,v2>>} /\ vote = {} /\ left_rnd = {<<a1,0>>,<<a3,0>>} /\ one_a = {} /\ one_b = {<<a1,0>>,<<a1,1>>,<<a3,0>>,<<a3,1>>} post=/\ decision = {} /\ proposal = {<<1,v1>>} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,-1,v2>>,<<a3,0,-1,v2>>,<<a3,1,-1,v2>>} /\ vote = {} /\ left_rnd = {<<a1,0>>,<<a3,0>>} /\ one_a = {} /\ one_b = {<<a1,0>>,<<a1,1>>,<<a3,0>>,<<a3,1>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_15
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_15
+Using existing clause pool for push failure level=1 clause=StrConj_15
+Local push-failure blocking level=1 clause_name=StrConj_15 clause=\A n \in Node, r \in Round : <<n,r>> \in one_b => r \in one_a inserted=True target=F1[17 clauses; clause 2/17] pre=/\ decision = {} /\ proposal = {} /\ one_b_max_vote = {<<a1,0,-1,v1>>,<<a1,0,-1,v2>>,<<a1,1,-1,v2>>,<<a3,0,-1,v2>>,<<a3,1,-1,v2>>} /\ vote = {} /\ left_rnd = {<<a1,0>>,<<a3,0>>} /\ one_a = {} /\ one_b = {<<a1,0>>,<<a1,1>>,<<a3,0>>,<<a3,1>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_0 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => r \in one_a source=F1[17 clauses; clause 3/17] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => r \in one_a source=F1[17 clauses; clause 3/17] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_15 clause=\A n \in Node, r \in Round : <<n,r>> \in one_b => r \in one_a source=F1[17 clauses; clause 2/17] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_15
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_15
+Clause push succeeded clause_name=StrConj_15 clause=\A n \in Node, r \in Round : <<n,r>> \in one_b => r \in one_a source=F1[17 clauses; clause 2/17] target=F2[3 clauses; clause 2/3]
+Attempting clause push clause_name=StrConj_1 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in vote => <<r,v>> \in proposal source=F1[17 clauses; clause 4/17] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in vote => <<r,v>> \in proposal source=F1[17 clauses; clause 4/17] target=F2[4 clauses; clause 4/4]
+Attempting clause push clause_name=StrConj_2 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => <<r,v>> \in proposal source=F1[17 clauses; clause 5/17] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => <<r,v>> \in proposal source=F1[17 clauses; clause 5/17] target=F2[5 clauses; clause 5/5]
+Attempting clause push clause_name=StrConj_4 clause=\A r \in Round, i, j \in Value : (<<r,i>> \in proposal /\ <<r,j>> \in proposal) => i = j source=F1[17 clauses; clause 6/17] target=F2[5 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_4
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_4
+Clause push succeeded clause_name=StrConj_4 clause=\A r \in Round, i, j \in Value : (<<r,i>> \in proposal /\ <<r,j>> \in proposal) => i = j source=F1[17 clauses; clause 6/17] target=F2[6 clauses; clause 6/6]
+Attempting clause push clause_name=StrConj_6 clause=\A n \in Node, r1, r2 \in Round : (<<n,r1>> \in one_b /\ r2 < r1) => <<n,r2>> \in left_rnd source=F1[17 clauses; clause 7/17] target=F2[6 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_6
+Clause push succeeded clause_name=StrConj_6 clause=\A n \in Node, r1, r2 \in Round : (<<n,r1>> \in one_b /\ r2 < r1) => <<n,r2>> \in left_rnd source=F1[17 clauses; clause 7/17] target=F2[7 clauses; clause 7/7]
+Attempting clause push clause_name=StrConj_3 clause=\A n \in Node, r \in Round : <<n,r>> \in left_rnd => (\E r2 \in Round : r2 > r /\ <<n,r2>> \in one_b) source=F1[17 clauses; clause 8/17] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_3
+Clause push succeeded clause_name=StrConj_3 clause=\A n \in Node, r \in Round : <<n,r>> \in left_rnd => (\E r2 \in Round : r2 > r /\ <<n,r2>> \in one_b) source=F1[17 clauses; clause 8/17] target=F2[8 clauses; clause 8/8]
+Attempting clause push clause_name=StrConj_10 clause=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => (r > mr) source=F1[17 clauses; clause 9/17] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_10
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_10
+Clause push succeeded clause_name=StrConj_10 clause=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => (r > mr) source=F1[17 clauses; clause 9/17] target=F2[9 clauses; clause 9/9]
+Attempting clause push clause_name=StrConj_11 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => (\E Q \in Quorum : \A n \in Node : n \in Q => <<n,r>> \in one_b) source=F1[17 clauses; clause 10/17] target=F2[9 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_11
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_11
+Clause push succeeded clause_name=StrConj_11 clause=\A r \in Round, v \in Value : <<r,v>> \in proposal => (\E Q \in Quorum : \A n \in Node : n \in Q => <<n,r>> \in one_b) source=F1[17 clauses; clause 10/17] target=F2[10 clauses; clause 10/10]
+Attempting clause push clause_name=StrConj_12 clause=\A n \in Node, r \in Round, mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote => <<n,r>> \in one_b source=F1[17 clauses; clause 11/17] target=F2[10 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_12
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_12
+Clause push succeeded clause_name=StrConj_12 clause=\A n \in Node, r \in Round, mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote => <<n,r>> \in one_b source=F1[17 clauses; clause 11/17] target=F2[11 clauses; clause 11/11]
+Attempting clause push clause_name=StrConj_7 clause=\A n \in Node, r1, r2 \in Round, i, j \in Value : (<<n,r1,i>> \in decision /\ <<r2,j>> \in proposal /\ r2 > r1) => j = i source=F1[17 clauses; clause 12/17] target=F2[11 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_7
+Clause push succeeded clause_name=StrConj_7 clause=\A n \in Node, r1, r2 \in Round, i, j \in Value : (<<n,r1,i>> \in decision /\ <<r2,j>> \in proposal /\ r2 > r1) => j = i source=F1[17 clauses; clause 12/17] target=F2[12 clauses; clause 12/12]
+Attempting clause push clause_name=StrConj_13 clause=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => <<n,mr,v>> \in vote source=F1[17 clauses; clause 13/17] target=F2[12 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_13
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_13
+Clause push succeeded clause_name=StrConj_13 clause=\A n \in Node, r \in Round, mr \in Round, v \in Value : (<<n,r,mr,v>> \in one_b_max_vote /\ mr # None) => <<n,mr,v>> \in vote source=F1[17 clauses; clause 13/17] target=F2[13 clauses; clause 13/13]
+Attempting clause push clause_name=StrConj_8 clause=\A n \in Node, r \in Round : <<n,r>> \in one_b => (\E mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote) source=F1[17 clauses; clause 14/17] target=F2[13 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_8
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_8
+Clause push succeeded clause_name=StrConj_8 clause=\A n \in Node, r \in Round : <<n,r>> \in one_b => (\E mr \in Round \cup {None}, v \in Value : <<n,r,mr,v>> \in one_b_max_vote) source=F1[17 clauses; clause 14/17] target=F2[14 clauses; clause 14/14]
+Attempting clause push clause_name=StrConj_5 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => \E Q \in Quorum : \A m \in Node : m \in Q => <<m,r,v>> \in vote source=F1[17 clauses; clause 15/17] target=F2[14 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_5
+Clause push succeeded clause_name=StrConj_5 clause=\A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => \E Q \in Quorum : \A m \in Node : m \in Q => <<m,r,v>> \in vote source=F1[17 clauses; clause 15/17] target=F2[15 clauses; clause 15/15]
+Attempting clause push clause_name=StrConj_9 clause=\A n \in Node, r \in Round, v \in Value : (<<n,r,None,v>> \in one_b_max_vote) => (\A r2 \in Round, i \in Value : <<n,r2,i>> \in vote => r2 >= r) source=F1[17 clauses; clause 16/17] target=F2[15 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_9
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_9
+Clause push succeeded clause_name=StrConj_9 clause=\A n \in Node, r \in Round, v \in Value : (<<n,r,None,v>> \in one_b_max_vote) => (\A r2 \in Round, i \in Value : <<n,r2,i>> \in vote => r2 >= r) source=F1[17 clauses; clause 16/17] target=F2[16 clauses; clause 16/16]
+Attempting clause push clause_name=StrConj_14 clause=\A r1 \in Round, r2 \in Round, i \in Value, j \in Value : (<<r1,i>> \in proposal /\ <<r2,j>> \in proposal /\ r2 > r1 /\ j # i) => (\A Q \in Quorum : \E n \in Node : n \in Q /\ <<n,r1>> \in left_rnd /\ <<n,r1,i>> \notin vote) source=F1[17 clauses; clause 17/17] target=F2[16 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_14
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_14
+Clause push succeeded clause_name=StrConj_14 clause=\A r1 \in Round, r2 \in Round, i \in Value, j \in Value : (<<r1,i>> \in proposal /\ <<r2,j>> \in proposal /\ r2 > r1 /\ j # i) => (\A Q \in Quorum : \E n \in Node : n \in Q /\ <<n,r1>> \in left_rnd /\ <<n,r1,i>> \notin vote) source=F1[17 clauses; clause 17/17] target=F2[17 clauses; clause 17/17]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=10 kept=6 removed_clauses=['StrConj_0', 'StrConj_2', 'StrConj_3', 'StrConj_7', 'StrConj_8', 'StrConj_9', 'StrConj_10', 'StrConj_12', 'StrConj_13', 'StrConj_15']
+LLM replay consumed all 5 recorded completions
+Total time: 340.33s
+Frame push summary: 16 succeeded, 1 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOKRandom
+  /\ Safety
+  /\ \A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in vote => <<r,v>> \in proposal
+  /\ \A r \in Round, i, j \in Value : (<<r,i>> \in proposal /\ <<r,j>> \in proposal) => i = j
+  /\ \A n \in Node, r1, r2 \in Round : (<<n,r1>> \in one_b /\ r2 < r1) => <<n,r2>> \in left_rnd
+  /\ \A r \in Round, v \in Value : <<r,v>> \in proposal => (\E Q \in Quorum : \A n \in Node : n \in Q => <<n,r>> \in one_b)
+  /\ \A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => \E Q \in Quorum : \A m \in Node : m \in Q => <<m,r,v>> \in vote
+  /\ \A r1 \in Round, r2 \in Round, i \in Value, j \in Value : (<<r1,i>> \in proposal /\ <<r2,j>> \in proposal /\ r2 > r1 /\ j # i) => (\A Q \in Quorum : \E n \in Node : n \in Q /\ <<n,r1>> \in left_rnd /\ <<n,r1,i>> \notin vote)
+Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.debug.20260729_105503_217454.json
+TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.tlc.20260729_105503_217454.log

@@ -18,6 +18,12 @@ from typing import Any, Optional, Sequence
 from . import cleanup
 from .config import get_config
 from .core import InductiveInvGen
+from .llm_interface import (
+    LLMExecutionLogError,
+    configure_llm_execution_log,
+    finish_llm_execution_log,
+    read_llm_execution_log_metadata,
+)
 from .tlc_wrapper import (
     TLCError,
     get_tlc_output_capture_path,
@@ -201,6 +207,17 @@ def parse_args(argv: Optional[Sequence[str]] = None):
         default=None,
         help="LLM model name. Defaults to auto-select by provider priority.",
     )
+    llm_log_group = parser.add_mutually_exclusive_group()
+    llm_log_group.add_argument(
+        "--llm-record",
+        metavar="PATH",
+        help="Record each LLM prompt and response to a new replayable JSONL log.",
+    )
+    llm_log_group.add_argument(
+        "--llm-replay",
+        metavar="PATH",
+        help="Replay LLM responses from a recorded JSONL log without API access.",
+    )
     parser.add_argument(
         "--no-cleanup",
         action="store_true",
@@ -256,6 +273,23 @@ def _setup_logging(args) -> None:
     )
     set_tlc_trace_logging(args.trace_tlc)
     logging.info("I3DP started with arguments: %s", args)
+
+
+def _apply_llm_replay_seed(args: argparse.Namespace) -> None:
+    """Use and validate the deterministic seed stored in a replay log."""
+    if not args.llm_replay:
+        return
+    metadata = read_llm_execution_log_metadata(args.llm_replay)
+    replay_seed = metadata.get("seed")
+    if type(replay_seed) is not int:
+        raise LLMExecutionLogError(
+            f"LLM replay log has an invalid seed: {replay_seed!r}"
+        )
+    if args.seed is not None and args.seed != replay_seed:
+        raise LLMExecutionLogError(
+            f"--seed {args.seed} does not match replay log seed {replay_seed}"
+        )
+    args.seed = replay_seed
 
 
 def _new_run_id() -> str:
@@ -501,6 +535,8 @@ def _build_debug_bundle(
             ),
             "tlc_workers": run_settings.tlc_workers,
             "llm_model_name": run_settings.llm_model_name,
+            "llm_record": args.llm_record,
+            "llm_replay": args.llm_replay,
             "status_ui": run_settings.status_ui,
             "use_apalache": run_settings.use_apalache,
             "force_tlc": run_settings.force_tlc,
@@ -796,6 +832,7 @@ def _run_standard_mode(
 
     try:
         invgen.run()
+        finish_llm_execution_log()
     except TLCError as e:
         logging.error("TLC failed: %s", e)
         _log_failed_tlc_output(e)
@@ -830,7 +867,12 @@ def main():
     """Main entry point for I3DP CLI."""
     args = parse_args()
     _setup_logging(args)
-    spec_inputs = _load_spec_inputs(args)
+    try:
+        _apply_llm_replay_seed(args)
+        spec_inputs = _load_spec_inputs(args)
+    except LLMExecutionLogError as error:
+        logging.error("%s", error)
+        sys.exit(2)
     run_settings = RunSettings.from_args(args)
     _validate_run_settings(spec_inputs, run_settings)
     run_settings = _resolve_use_apalache(spec_inputs, run_settings)
@@ -842,6 +884,16 @@ def main():
     if args.cleanup_only:
         cleanup.cleanup(spec_inputs.specdir, specname=spec_inputs.specname)
         return
+    try:
+        configure_llm_execution_log(
+            record_path=args.llm_record,
+            replay_path=args.llm_replay,
+            spec_name=spec_inputs.specname,
+            seed=run_settings.seed,
+        )
+    except LLMExecutionLogError as error:
+        logging.error("%s", error)
+        sys.exit(2)
     run_id = _new_run_id()
     started_at = datetime.now()
     run_log_path, run_log_handler = _start_run_log_capture(spec_inputs, conf, run_id)

@@ -1,9 +1,11 @@
 import os
 import re
 import json
+import hashlib
 import logging
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 from typing import List, Optional, Tuple, Any, Dict
 
 try:
@@ -18,6 +20,236 @@ except ImportError:  # pragma: no cover - exercised in dependency-light test env
 
 if not logging.getLogger().handlers:
     logging.basicConfig(stream=sys.stdout, format="%(message)s", level=logging.INFO)
+
+
+LLM_EXECUTION_LOG_FORMAT = "i3dp-llm-execution-log"
+LLM_EXECUTION_LOG_VERSION = 1
+
+
+class LLMExecutionLogError(RuntimeError):
+    """Raised when an LLM execution log cannot be recorded or replayed safely."""
+
+
+@dataclass
+class _LLMExecutionLogState:
+    mode: str
+    path: Path
+    entries: List[Dict[str, Any]]
+    next_index: int = 0
+
+
+_llm_execution_log_state: Optional[_LLMExecutionLogState] = None
+
+
+def _prompt_sha256(prompt: str) -> str:
+    return hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+
+
+def _read_execution_log_lines(path: Path) -> List[Dict[str, Any]]:
+    try:
+        with path.open(encoding="utf-8") as handle:
+            lines = [line for line in handle if line.strip()]
+    except OSError as e:
+        raise LLMExecutionLogError(
+            f"Could not read LLM execution log {path}: {e}"
+        ) from e
+
+    if not lines:
+        raise LLMExecutionLogError(f"LLM execution log is empty: {path}")
+
+    entries = []
+    for line_number, line in enumerate(lines, 1):
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError as e:
+            raise LLMExecutionLogError(
+                f"Invalid JSON on line {line_number} of LLM execution log {path}: {e}"
+            ) from e
+        if not isinstance(entry, dict):
+            raise LLMExecutionLogError(
+                f"Line {line_number} of LLM execution log {path} is not an object"
+            )
+        entries.append(entry)
+    return entries
+
+
+def read_llm_execution_log_metadata(log_path: str) -> Dict[str, Any]:
+    """Read and validate the metadata entry from an LLM execution log."""
+    path = Path(log_path).expanduser().resolve()
+    entries = _read_execution_log_lines(path)
+    metadata = entries[0]
+    if (
+        metadata.get("type") != "metadata"
+        or metadata.get("format") != LLM_EXECUTION_LOG_FORMAT
+        or metadata.get("version") != LLM_EXECUTION_LOG_VERSION
+    ):
+        raise LLMExecutionLogError(
+            f"Unsupported LLM execution log format or version: {path}"
+        )
+    return metadata
+
+
+def configure_llm_execution_log(
+    *,
+    record_path: Optional[str] = None,
+    replay_path: Optional[str] = None,
+    spec_name: str,
+    seed: int,
+) -> None:
+    """Configure one process-wide LLM recording or replay session."""
+    global _llm_execution_log_state
+
+    if record_path and replay_path:
+        raise LLMExecutionLogError(
+            "LLM recording and replay cannot be enabled at the same time"
+        )
+
+    _llm_execution_log_state = None
+    if not record_path and not replay_path:
+        return
+
+    if replay_path:
+        path = Path(replay_path).expanduser().resolve()
+        entries = _read_execution_log_lines(path)
+        metadata = read_llm_execution_log_metadata(str(path))
+        recorded_spec = metadata.get("spec_name")
+        recorded_seed = metadata.get("seed")
+        if recorded_spec != spec_name:
+            raise LLMExecutionLogError(
+                f"LLM replay log is for spec {recorded_spec!r}, not {spec_name!r}"
+            )
+        if recorded_seed != seed:
+            raise LLMExecutionLogError(
+                f"LLM replay log uses seed {recorded_seed!r}, not {seed!r}"
+            )
+
+        completions = entries[1:]
+        for index, entry in enumerate(completions):
+            if (
+                entry.get("type") != "completion"
+                or entry.get("sequence") != index
+                or not isinstance(entry.get("model"), str)
+                or not isinstance(entry.get("prompt"), str)
+                or not isinstance(entry.get("response"), str)
+                or entry.get("prompt_sha256")
+                != _prompt_sha256(entry.get("prompt", ""))
+            ):
+                raise LLMExecutionLogError(
+                    f"Invalid completion entry {index} in LLM replay log {path}"
+                )
+        _llm_execution_log_state = _LLMExecutionLogState(
+            mode="replay",
+            path=path,
+            entries=completions,
+        )
+        logging.info(
+            "Replaying %d recorded LLM completions from %s",
+            len(completions),
+            path,
+        )
+        return
+
+    path = Path(record_path or "").expanduser().resolve()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("x", encoding="utf-8") as handle:
+            handle.write(
+                json.dumps(
+                    {
+                        "type": "metadata",
+                        "format": LLM_EXECUTION_LOG_FORMAT,
+                        "version": LLM_EXECUTION_LOG_VERSION,
+                        "spec_name": spec_name,
+                        "seed": seed,
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+    except FileExistsError as e:
+        raise LLMExecutionLogError(
+            f"Refusing to overwrite existing LLM execution log: {path}"
+        ) from e
+    except OSError as e:
+        raise LLMExecutionLogError(
+            f"Could not create LLM execution log {path}: {e}"
+        ) from e
+
+    _llm_execution_log_state = _LLMExecutionLogState(
+        mode="record",
+        path=path,
+        entries=[],
+    )
+    logging.info("Recording LLM completions to %s", path)
+
+
+def finish_llm_execution_log() -> None:
+    """Verify that replay consumed the complete recorded execution."""
+    state = _llm_execution_log_state
+    if state is None or state.mode != "replay":
+        return
+    remaining = len(state.entries) - state.next_index
+    if remaining:
+        raise LLMExecutionLogError(
+            f"LLM replay finished with {remaining} unused completion(s) in {state.path}"
+        )
+    logging.info(
+        "LLM replay consumed all %d recorded completions", len(state.entries)
+    )
+
+
+def _replay_llm_completion(prompt: str) -> Optional[str]:
+    state = _llm_execution_log_state
+    if state is None or state.mode != "replay":
+        return None
+    if state.next_index >= len(state.entries):
+        raise LLMExecutionLogError(
+            f"LLM replay requested completion {state.next_index}, but {state.path} "
+            f"contains only {len(state.entries)} completion(s)"
+        )
+
+    entry = state.entries[state.next_index]
+    expected_digest = entry["prompt_sha256"]
+    actual_digest = _prompt_sha256(prompt)
+    if actual_digest != expected_digest:
+        logging.warning(
+            "LLM replay prompt mismatch at completion %d: expected %s, got %s; "
+            "replaying the recorded response by sequence",
+            state.next_index,
+            expected_digest,
+            actual_digest,
+        )
+    state.next_index += 1
+    logging.info(
+        "Replayed LLM completion %d/%d",
+        state.next_index,
+        len(state.entries),
+    )
+    return entry["response"]
+
+
+def _record_llm_completion(model: str, prompt: str, response: str) -> None:
+    state = _llm_execution_log_state
+    if state is None or state.mode != "record":
+        return
+
+    entry = {
+        "type": "completion",
+        "sequence": state.next_index,
+        "model": model,
+        "prompt_sha256": _prompt_sha256(prompt),
+        "prompt": prompt,
+        "response": response,
+    }
+    try:
+        with state.path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            handle.flush()
+    except OSError as e:
+        raise LLMExecutionLogError(
+            f"Could not append to LLM execution log {state.path}: {e}"
+        ) from e
+    state.next_index += 1
 
 
 def _normalize_ws(s: str) -> str:
@@ -665,13 +897,22 @@ Each entry comes with one violating reachable-state counterexample, with POST as
 
 def _call_llm(model_name: Optional[str], prompt: str) -> Optional[str]:
     """Call LLM and return the response text."""
+    state = _llm_execution_log_state
+    if state is not None and state.mode == "replay":
+        return _replay_llm_completion(prompt)
+
     if model_name:
         resolved_model, client = _resolve_model(model_name)
         if client is None or resolved_model is None:
             return None
         try:
-            return _request_llm_completion(client, resolved_model, prompt)
+            text = _request_llm_completion(client, resolved_model, prompt)
+            if text is not None:
+                _record_llm_completion(resolved_model, prompt, text)
+            return text
         except Exception as e:
+            if isinstance(e, LLMExecutionLogError):
+                raise
             logging.error("LLM API error for model %s: %s", resolved_model, e)
             return None
 
@@ -688,9 +929,12 @@ def _call_llm(model_name: Optional[str], prompt: str) -> Optional[str]:
         try:
             text = _request_llm_completion(client, resolved_model, prompt)
         except Exception as e:
+            if isinstance(e, LLMExecutionLogError):
+                raise
             logging.error("LLM API error for model %s: %s", resolved_model, e)
             continue
         if text is not None:
+            _record_llm_completion(resolved_model, prompt, text)
             return text
         logging.error(
             "Model %s returned no text; trying next provider.", resolved_model

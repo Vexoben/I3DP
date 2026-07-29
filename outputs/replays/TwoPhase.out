@@ -1,0 +1,333 @@
+I3DP started with arguments: Namespace(spec='benchmarks/TwoPhase/TwoPhase', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/TwoPhase.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 4 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/TwoPhase.recovered.jsonl
+Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/TwoPhase/results/TwoPhase.run.20260729_103054_283369.log
+TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/TwoPhase/results/TwoPhase.tlc.20260729_103054_283369.log
+Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/TwoPhase/results/TwoPhase.debug.20260729_103054_283369.json
+Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/TwoPhase/TwoPhase --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/TwoPhase.recovered.jsonl --status-ui off --all_tlc --seed 674158 --debug --trace-tlc --no-cleanup
+Cleaning artifacts from the previous run.
+Cleanup completed. Deleted 0 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ msgs = {} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\ tmState = "committed" /\ tmPrepared = {} post=/\ msgs' = {} /\ rmState' = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\ tmState' = "committed" /\ tmPrepared' = {}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ msgs = {} /\\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\\ tmState = "committed" /\\ tmPrepared = {}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 2 unique quantifier templates from spec
+LLM replay prompt mismatch at completion 0: expected 13373138b6d2be665d68007db8807394e03c0c2c0d5a51683b745778f3653bbd, got 4070169787b191b27d80a5bfeb0bbd540aae71391434161300cb3884eea3fb05; replaying the recorded response by sequence
+Replayed LLM completion 1/4
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 7 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: tmState = "committed" => [type |-> "Commit", rm |-> "NoRM"] \\in msgs
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "committed" => tmState = "committed"
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "committed" => [type |-> "Commit", rm |-> "NoRM"] \\in msgs
+  [SyntaxCheck] PASS: \\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs
+  [SyntaxCheck] PASS: ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs /\\ [type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : tmState = "init"
+  [SyntaxCheck] PASS: tmState = "committed" => tmPrepared = RM
+  [SyntaxCheck] PASS: \\A rm \\in RM : rm \\in tmPrepared => [type |-> "Prepared", rm |-> rm] \\in msgs
+  [SyntaxCheck] PASS: \\A rm \\in RM : [type |-> "Commit", rm |-> "NoRM"] \\in msgs
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "working" => tmState = "init"
+  [SyntaxCheck] PASS: \\A rm \\in RM : rm \\in tmPrepared => rmState[rm] # "working"
+  [SyntaxCheck] PASS: \\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs => rmState[rm] # "working"
+  [SyntaxCheck] PASS: tmState = "init" => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs) /\\ ~([type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] # "working"
+  [SyntaxCheck] PASS: \\A rm \\in RM : tmState = "committed"
+  [SyntaxCheck] PASS: tmState = "committed" => \\A rm \\in RM : rmState[rm] # "working"
+  [SyntaxCheck] PASS: tmState = "committed" => \\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs
+  [SyntaxCheck] PASS: tmState = "aborted" => \\A rm \\in RM : rmState[rm] # "committed"
+  [SyntaxCheck] PASS: \\A i, j \\in RM : rmState[j] # "working"
+  [SyntaxCheck] PASS: \\A i, j \\in RM : rmState[i] = "committed" => rmState[j] # "working"
+Checking 20 candidate invariants in spec file 'gen_tla/TwoPhase_InvCheck_674158'
+Found 13 / 20 candidate invariants satisfied in 4.77s.
+  Generated invariants (20): ['\\A i, j \\in RM : rmState[i] = "committed" => rmState[j] # "working"', '\\A i, j \\in RM : rmState[j] # "working"', '\\A rm \\in RM : [type |-> "Commit", rm |-> "NoRM"] \\in msgs', '\\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs', '\\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs => rmState[rm] # "working"']...
+  Satisfied invariants (13): ['\\A i, j \\in RM : rmState[i] = "committed" => rmState[j] # "working"', '\\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs => rmState[rm] # "working"', '\\A rm \\in RM : rm \\in tmPrepared => [type |-> "Prepared", rm |-> rm] \\in msgs', '\\A rm \\in RM : rm \\in tmPrepared => rmState[rm] # "working"', '\\A rm \\in RM : rmState[rm] = "committed" => [type |-> "Commit", rm |-> "NoRM"] \\in msgs', '\\A rm \\in RM : rmState[rm] = "committed" => tmState = "committed"', 'tmState = "aborted" => \\A rm \\in RM : rmState[rm] # "committed"', 'tmState = "committed" => [type |-> "Commit", rm |-> "NoRM"] \\in msgs', 'tmState = "committed" => \\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs', 'tmState = "committed" => \\A rm \\in RM : rmState[rm] # "working"']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=tmState = "committed" => tmPrepared = RM]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=tmState = "committed" => tmPrepared = RM
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=tmState = "committed" => tmPrepared = RM inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ msgs = {[type |-> "Prepared", rm |-> rm1]} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\ tmState = "committed" /\ tmPrepared = {rm1, rm2, rm3} post=/\ msgs' = {[type |-> "Prepared", rm |-> rm1]} /\ rmState' = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\ tmState' = "committed" /\ tmPrepared' = {rm1, rm2, rm3}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ msgs = {[type |-> "Prepared", rm |-> rm1]} /\\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\\ tmState = "committed" /\\ tmPrepared = {rm1, rm2, rm3}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A rm \in RM : rm \in tmPrepared => rmState[rm] # "working"]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A rm \in RM : rm \in tmPrepared => rmState[rm] # "working"
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A rm \in RM : rm \in tmPrepared => rmState[rm] # "working" inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ msgs = {} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\ tmState = "aborted" /\ tmPrepared = {} post=/\ msgs' = {} /\ rmState' = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\ tmState' = "aborted" /\ tmPrepared' = {}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ msgs = {} /\\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\\ tmState = "aborted" /\\ tmPrepared = {}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_2
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_2=tmState = "aborted" => \A rm \in RM : rmState[rm] # "committed"]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_2 clause=tmState = "aborted" => \A rm \in RM : rmState[rm] # "committed"
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_2 clause=tmState = "aborted" => \A rm \in RM : rmState[rm] # "committed" inserted=True target=F1[4 clauses; clause 4/4]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ msgs = {[rm |-> "NoRM", type |-> "Commit"]} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\ tmState = "init" /\ tmPrepared = {} post=/\ msgs' = {[rm |-> "NoRM", type |-> "Commit"]} /\ rmState' = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\ tmState' = "init" /\ tmPrepared' = {}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ msgs = {[rm |-> "NoRM", type |-> "Commit"]} /\\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "committed") /\\ tmState = "init" /\\ tmPrepared = {}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_3
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_3
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_3
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_3=\A rm \in RM : rmState[rm] = "committed" => tmState = "committed"]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_3 clause=\A rm \in RM : rmState[rm] = "committed" => tmState = "committed"
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_3 clause=\A rm \in RM : rmState[rm] = "committed" => tmState = "committed" inserted=True target=F1[5 clauses; clause 5/5]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ msgs = {[rm |-> "NoRM", type |-> "Commit"]} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "aborted") /\ tmState = "aborted" /\ tmPrepared = {} post=/\ msgs' = {[rm |-> "NoRM", type |-> "Commit"]} /\ rmState' = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "aborted") /\ tmState' = "aborted" /\ tmPrepared' = {}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ msgs = {[rm |-> "NoRM", type |-> "Commit"]} /\\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "aborted") /\\ tmState = "aborted" /\\ tmPrepared = {}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+LLM replay prompt mismatch at completion 1: expected 95e0a15cd633aecbdf61115396eca31b812ac25f1a60d7b3e7a4553d91f65610, got 17ac67e7d442f806f6c41fd444e2cdf8cc068cb7d948feb68354c5e03ff740e5; replaying the recorded response by sequence
+Replayed LLM completion 2/4
+LLM generated 15 complete invariant clauses
+Generated 15 candidate invariant clauses from LLM
+[Generalize] Adding 4 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: [type |-> "Commit", rm |-> "NoRM"] \\in msgs => tmState = "committed"
+  [SyntaxCheck] PASS: [type |-> "Commit", rm |-> "NoRM"] \\in msgs => \\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs
+  [SyntaxCheck] PASS: \\A rm \\in RM : \\A i \\in RM : [type |-> "Prepared", rm |-> i] \\in msgs
+  [SyntaxCheck] PASS: (\\E rm \\in RM : rmState[rm] = "aborted") => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : rm \\notin tmPrepared
+  [SyntaxCheck] PASS: \\A rm \\in RM : tmPrepared = RM
+  [SyntaxCheck] PASS: [type |-> "Commit", rm |-> "NoRM"] \\in msgs => \\A rm \\in RM : rmState[rm] # "working"
+  [SyntaxCheck] PASS: tmState = "committed" => ~([type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: [type |-> "Commit", rm |-> "NoRM"] \\in msgs => tmPrepared = RM
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "working" => rm \\notin tmPrepared
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] \\in {"prepared", "committed", "aborted"}
+  [SyntaxCheck] PASS: [type |-> "Commit", rm |-> "NoRM"] \\in msgs => \\A rm \\in RM : rmState[rm] # "aborted"
+  [SyntaxCheck] PASS: tmState = "aborted" => \\A rm \\in RM : rmState[rm] \\in {"working", "prepared", "aborted"}
+  [SyntaxCheck] PASS: tmState = "aborted" => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: [type |-> "Abort", rm |-> "NoRM"] \\in msgs => tmState = "aborted"
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "committed" => tmPrepared = RM
+  [SyntaxCheck] PASS: tmState # "init" => ([type |-> "Commit", rm |-> "NoRM"] \\in msgs \\/ [type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : rm \\in tmPrepared => rmState[rm] \\in {"prepared", "committed", "aborted"}
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "committed" => \\A i \\in RM : [type |-> "Prepared", rm |-> i] \\in msgs
+Checking 19 candidate invariants in spec file 'gen_tla/TwoPhase_InvCheck_674158'
+Found 15 / 19 candidate invariants satisfied in 2.94s.
+  Generated invariants (19): ['(\\E rm \\in RM : rmState[rm] = "aborted") => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)', '[type |-> "Abort", rm |-> "NoRM"] \\in msgs => tmState = "aborted"', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => \\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => \\A rm \\in RM : rmState[rm] # "aborted"', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => \\A rm \\in RM : rmState[rm] # "working"']...
+  Satisfied invariants (15): ['(\\E rm \\in RM : rmState[rm] = "aborted") => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)', '[type |-> "Abort", rm |-> "NoRM"] \\in msgs => tmState = "aborted"', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => \\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => \\A rm \\in RM : rmState[rm] # "aborted"', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => \\A rm \\in RM : rmState[rm] # "working"', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => tmPrepared = RM', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => tmState = "committed"', '\\A rm \\in RM : rm \\in tmPrepared => rmState[rm] \\in {"prepared", "committed", "aborted"}', '\\A rm \\in RM : rmState[rm] = "committed" => \\A i \\in RM : [type |-> "Prepared", rm |-> i] \\in msgs', '\\A rm \\in RM : rmState[rm] = "committed" => tmPrepared = RM']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_4
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_4
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_4=[type |-> "Commit", rm |-> "NoRM"] \in msgs => tmPrepared = RM]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_4 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => tmPrepared = RM
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_4 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => tmPrepared = RM inserted=True target=F1[6 clauses; clause 4/6]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ msgs = {[rm |-> rm1, type |-> "Prepared"], [rm |-> "NoRM", type |-> "Abort"]} /\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "committed") /\ tmState = "committed" /\ tmPrepared = {rm1, rm2, rm3} post=/\ msgs' = {[rm |-> rm1, type |-> "Prepared"], [rm |-> "NoRM", type |-> "Abort"]} /\ rmState' = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "committed") /\ tmState' = "committed" /\ tmPrepared' = {rm1, rm2, rm3}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ msgs = {[rm |-> rm1, type |-> "Prepared"], [rm |-> "NoRM", type |-> "Abort"]} /\\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "committed") /\\ tmState = "committed" /\\ tmPrepared = {rm1, rm2, rm3}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_5
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_5
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_5
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_5=[type |-> "Abort", rm |-> "NoRM"] \in msgs => tmState = "aborted"]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_5 clause=[type |-> "Abort", rm |-> "NoRM"] \in msgs => tmState = "aborted"
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_5 clause=[type |-> "Abort", rm |-> "NoRM"] \in msgs => tmState = "aborted" inserted=True target=F1[7 clauses; clause 6/7]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ msgs = {[rm |-> "NoRM", type |-> "Commit"]} /\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "aborted") /\ tmState = "committed" /\ tmPrepared = {rm1, rm2, rm3} post=/\ msgs' = {[rm |-> "NoRM", type |-> "Commit"]} /\ rmState' = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "aborted") /\ tmState' = "committed" /\ tmPrepared' = {rm1, rm2, rm3}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ msgs = {[rm |-> "NoRM", type |-> "Commit"]} /\\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "aborted") /\\ tmState = "committed" /\\ tmPrepared = {rm1, rm2, rm3}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_6
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_6
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_6
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_6=\A rm \in RM : rm \in tmPrepared => [type |-> "Prepared", rm |-> rm] \in msgs]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_6 clause=\A rm \in RM : rm \in tmPrepared => [type |-> "Prepared", rm |-> rm] \in msgs
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_6 clause=\A rm \in RM : rm \in tmPrepared => [type |-> "Prepared", rm |-> rm] \in msgs inserted=True target=F1[8 clauses; clause 8/8]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ msgs = { [rm |-> rm1, type |-> "Prepared"],   [rm |-> rm2, type |-> "Prepared"],   [rm |-> rm3, type |-> "Prepared"],   [rm |-> "NoRM", type |-> "Commit"] } /\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "aborted") /\ tmState = "committed" /\ tmPrepared = {rm1, rm2, rm3} post=/\ msgs' = { [rm |-> rm1, type |-> "Prepared"], [rm |-> rm2, type |-> "Prepared"], [rm |-> rm3, type |-> "Prepared"], [rm |-> "NoRM", type |-> "Commit"] } /\ rmState' = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "aborted") /\ tmState' = "committed" /\ tmPrepared' = {rm1, rm2, rm3}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ msgs = { [rm |-> rm1, type |-> "Prepared"],   [rm |-> rm2, type |-> "Prepared"],   [rm |-> rm3, type |-> "Prepared"],   [rm |-> "NoRM", type |-> "Commit"] } /\\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "aborted") /\\ tmState = "committed" /\\ tmPrepared = {rm1, rm2, rm3}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_7
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_7
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_7
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_7=[type |-> "Commit", rm |-> "NoRM"] \in msgs => \A rm \in RM : rmState[rm] # "aborted"]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_7 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => \A rm \in RM : rmState[rm] # "aborted"
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_7 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => \A rm \in RM : rmState[rm] # "aborted" inserted=True target=F1[9 clauses; clause 9/9]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_0 clause=tmState = "committed" => tmPrepared = RM source=F1[9 clauses; clause 2/9] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=tmState = "committed" => tmPrepared = RM source=F1[9 clauses; clause 2/9] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_1 clause=\A rm \in RM : rm \in tmPrepared => rmState[rm] # "working" source=F1[9 clauses; clause 3/9] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] FAIL witness found F[1] clause=StrConj_1
+Clause push failed clause_name=StrConj_1 clause=\A rm \in RM : rm \in tmPrepared => rmState[rm] # "working" source=F1[9 clauses; clause 3/9] target=F2[2 clauses; clause absent] pre=/\ msgs = {[rm |-> rm1, type |-> "Prepared"]} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "working") /\ tmState = "init" /\ tmPrepared = {} post=/\ msgs = {[rm |-> rm1, type |-> "Prepared"]} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "working") /\ tmState = "init" /\ tmPrepared = {rm1}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_8
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_8
+Using existing clause pool for push failure level=1 clause=StrConj_8
+Local push-failure blocking level=1 clause_name=StrConj_8 clause=\A rm \in RM : [type |-> "Prepared", rm |-> rm] \in msgs => rmState[rm] # "working" inserted=True target=F1[10 clauses; clause 9/10] pre=/\ msgs = {[rm |-> rm1, type |-> "Prepared"]} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "working") /\ tmState = "init" /\ tmPrepared = {}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_1 clause=\A rm \in RM : rm \in tmPrepared => rmState[rm] # "working" source=F1[10 clauses; clause 3/10] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A rm \in RM : rm \in tmPrepared => rmState[rm] # "working" source=F1[10 clauses; clause 3/10] target=F2[3 clauses; clause 3/3]
+Attempting clause push clause_name=StrConj_4 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => tmPrepared = RM source=F1[10 clauses; clause 4/10] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_4
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_4
+Clause push succeeded clause_name=StrConj_4 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => tmPrepared = RM source=F1[10 clauses; clause 4/10] target=F2[4 clauses; clause 4/4]
+Attempting clause push clause_name=StrConj_2 clause=tmState = "aborted" => \A rm \in RM : rmState[rm] # "committed" source=F1[10 clauses; clause 5/10] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] FAIL witness found F[1] clause=StrConj_2
+Clause push failed clause_name=StrConj_2 clause=tmState = "aborted" => \A rm \in RM : rmState[rm] # "committed" source=F1[10 clauses; clause 5/10] target=F2[4 clauses; clause absent] pre=/\ msgs = { [rm |-> rm1, type |-> "Prepared"],   [rm |-> rm2, type |-> "Prepared"],   [rm |-> rm3, type |-> "Prepared"],   [rm |-> "NoRM", type |-> "Commit"] } /\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "prepared") /\ tmState = "aborted" /\ tmPrepared = {rm1, rm2, rm3} post=/\ msgs = { [rm |-> rm1, type |-> "Prepared"],   [rm |-> rm2, type |-> "Prepared"],   [rm |-> rm3, type |-> "Prepared"],   [rm |-> "NoRM", type |-> "Commit"] } /\ rmState = (rm1 :> "committed" @@ rm2 :> "prepared" @@ rm3 :> "prepared") /\ tmState = "aborted" /\ tmPrepared = {rm1, rm2, rm3}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_9
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_9
+Using existing clause pool for push failure level=1 clause=StrConj_9
+Local push-failure blocking level=1 clause_name=StrConj_9 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => tmState = "committed" inserted=True target=F1[11 clauses; clause 8/11] pre=/\ msgs = { [rm |-> rm1, type |-> "Prepared"],   [rm |-> rm2, type |-> "Prepared"],   [rm |-> rm3, type |-> "Prepared"],   [rm |-> "NoRM", type |-> "Commit"] } /\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "prepared") /\ tmState = "aborted" /\ tmPrepared = {rm1, rm2, rm3}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_2 clause=tmState = "aborted" => \A rm \in RM : rmState[rm] # "committed" source=F1[11 clauses; clause 5/11] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=tmState = "aborted" => \A rm \in RM : rmState[rm] # "committed" source=F1[11 clauses; clause 5/11] target=F2[5 clauses; clause 5/5]
+Attempting clause push clause_name=StrConj_5 clause=[type |-> "Abort", rm |-> "NoRM"] \in msgs => tmState = "aborted" source=F1[11 clauses; clause 6/11] target=F2[5 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_5
+Clause push succeeded clause_name=StrConj_5 clause=[type |-> "Abort", rm |-> "NoRM"] \in msgs => tmState = "aborted" source=F1[11 clauses; clause 6/11] target=F2[6 clauses; clause 6/6]
+Attempting clause push clause_name=StrConj_3 clause=\A rm \in RM : rmState[rm] = "committed" => tmState = "committed" source=F1[11 clauses; clause 7/11] target=F2[6 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_3
+Clause push succeeded clause_name=StrConj_3 clause=\A rm \in RM : rmState[rm] = "committed" => tmState = "committed" source=F1[11 clauses; clause 7/11] target=F2[7 clauses; clause 7/7]
+Attempting clause push clause_name=StrConj_9 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => tmState = "committed" source=F1[11 clauses; clause 8/11] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_9
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_9
+Clause push succeeded clause_name=StrConj_9 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => tmState = "committed" source=F1[11 clauses; clause 8/11] target=F2[8 clauses; clause 8/8]
+Attempting clause push clause_name=StrConj_6 clause=\A rm \in RM : rm \in tmPrepared => [type |-> "Prepared", rm |-> rm] \in msgs source=F1[11 clauses; clause 9/11] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_6
+Clause push succeeded clause_name=StrConj_6 clause=\A rm \in RM : rm \in tmPrepared => [type |-> "Prepared", rm |-> rm] \in msgs source=F1[11 clauses; clause 9/11] target=F2[9 clauses; clause 9/9]
+Attempting clause push clause_name=StrConj_8 clause=\A rm \in RM : [type |-> "Prepared", rm |-> rm] \in msgs => rmState[rm] # "working" source=F1[11 clauses; clause 10/11] target=F2[9 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_8
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_8
+Clause push succeeded clause_name=StrConj_8 clause=\A rm \in RM : [type |-> "Prepared", rm |-> rm] \in msgs => rmState[rm] # "working" source=F1[11 clauses; clause 10/11] target=F2[10 clauses; clause 10/10]
+Attempting clause push clause_name=StrConj_7 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => \A rm \in RM : rmState[rm] # "aborted" source=F1[11 clauses; clause 11/11] target=F2[10 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] FAIL witness found F[1] clause=StrConj_7
+Clause push failed clause_name=StrConj_7 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => \A rm \in RM : rmState[rm] # "aborted" source=F1[11 clauses; clause 11/11] target=F2[10 clauses; clause absent] pre=/\ msgs = { [rm |-> rm1, type |-> "Prepared"],   [rm |-> rm2, type |-> "Prepared"],   [rm |-> rm3, type |-> "Prepared"] } /\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "aborted") /\ tmState = "init" /\ tmPrepared = {rm1, rm2, rm3} post=/\ msgs = { [rm |-> rm1, type |-> "Prepared"],   [rm |-> rm2, type |-> "Prepared"],   [rm |-> rm3, type |-> "Prepared"],   [rm |-> "NoRM", type |-> "Commit"] } /\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "aborted") /\ tmState = "committed" /\ tmPrepared = {rm1, rm2, rm3}
+Existing clause pool found no admissible local blocker for push failure level=1; starting LLM round
+LLM replay prompt mismatch at completion 2: expected 13032b1d9785e2c33d5611ba7b19361be130d0b846e1c1e5f684c4ee424a54b7, got ae4bba9eb87522d624318e28c3a7617a04c74205fa1c7d794663e24a1ac14b4d; replaying the recorded response by sequence
+Replayed LLM completion 3/4
+LLM generated 15 complete invariant clauses
+Generated 15 candidate invariant clauses from LLM
+[Generalize] Adding 8 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "aborted" => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] \\in {"prepared", "committed"}
+  [SyntaxCheck] PASS: \\A rm \\in RM : ~([type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: tmState = "committed" => \\A rm \\in RM : rmState[rm] \\in {"prepared", "committed"}
+  [SyntaxCheck] PASS: tmState = "init" => ~([type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs /\\ [type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "aborted" => rm \\notin tmPrepared
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "aborted" => tmPrepared # RM
+  [SyntaxCheck] PASS: \\A rm \\in RM : ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : tmPrepared # RM
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "aborted" /\\ tmState = "init" => rm \\notin tmPrepared
+  [SyntaxCheck] PASS: tmPrepared = RM => \\A rm \\in RM : rmState[rm] # "aborted"
+  [SyntaxCheck] PASS: tmState = "init" => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : rm \\in tmPrepared => rmState[rm] \\in {"prepared", "committed"}
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "working" => tmState # "committed"
+  [SyntaxCheck] PASS: \\A rm \\in RM : tmState # "committed"
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "aborted" => tmState # "committed"
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "committed" => ~([type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : rm \\notin tmPrepared
+  [SyntaxCheck] PASS: tmState \\in {"init", "aborted"} => \\A rm \\in RM : rmState[rm] # "committed"
+  [SyntaxCheck] PASS: tmState = "init" => \\A rm \\in RM : rm \\in tmPrepared => rmState[rm] = "prepared"
+Checking 21 candidate invariants in spec file 'gen_tla/TwoPhase_InvCheck_674158'
+Found 11 / 21 candidate invariants satisfied in 5.93s.
+  Generated invariants (21): ['\\A rm \\in RM : rm \\in tmPrepared => rmState[rm] \\in {"prepared", "committed"}', '\\A rm \\in RM : rm \\notin tmPrepared', '\\A rm \\in RM : rmState[rm] = "aborted" /\\ tmState = "init" => rm \\notin tmPrepared', '\\A rm \\in RM : rmState[rm] = "aborted" => rm \\notin tmPrepared', '\\A rm \\in RM : rmState[rm] = "aborted" => tmPrepared # RM']...
+  Satisfied invariants (11): ['\\A rm \\in RM : rmState[rm] = "aborted" /\\ tmState = "init" => rm \\notin tmPrepared', '\\A rm \\in RM : rmState[rm] = "aborted" => tmState # "committed"', '\\A rm \\in RM : rmState[rm] = "aborted" => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)', '\\A rm \\in RM : rmState[rm] = "committed" => ~([type |-> "Abort", rm |-> "NoRM"] \\in msgs)', '\\A rm \\in RM : rmState[rm] = "working" => tmState # "committed"', 'tmState = "committed" => \\A rm \\in RM : rmState[rm] \\in {"prepared", "committed"}', 'tmState = "init" => \\A rm \\in RM : rm \\in tmPrepared => rmState[rm] = "prepared"', 'tmState = "init" => ~([type |-> "Abort", rm |-> "NoRM"] \\in msgs)', 'tmState = "init" => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)', 'tmState \\in {"init", "aborted"} => \\A rm \\in RM : rmState[rm] # "committed"']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_10
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_10
+Local push-failure blocking level=1 clause_name=StrConj_10 clause=tmState = "init" => \A rm \in RM : rm \in tmPrepared => rmState[rm] = "prepared" inserted=True target=F1[12 clauses; clause 10/12] pre=/\ msgs = { [rm |-> rm1, type |-> "Prepared"],   [rm |-> rm2, type |-> "Prepared"],   [rm |-> rm3, type |-> "Prepared"] } /\ rmState = (rm1 :> "prepared" @@ rm2 :> "prepared" @@ rm3 :> "aborted") /\ tmState = "init" /\ tmPrepared = {rm1, rm2, rm3}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_7 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => \A rm \in RM : rmState[rm] # "aborted" source=F1[12 clauses; clause 12/12] target=F2[10 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_7
+Clause push succeeded clause_name=StrConj_7 clause=[type |-> "Commit", rm |-> "NoRM"] \in msgs => \A rm \in RM : rmState[rm] # "aborted" source=F1[12 clauses; clause 12/12] target=F2[11 clauses; clause 11/11]
+Attempting clause push clause_name=StrConj_10 clause=tmState = "init" => \A rm \in RM : rm \in tmPrepared => rmState[rm] = "prepared" source=F1[12 clauses; clause 10/12] target=F2[11 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_10
+[IC3 push] FAIL witness found F[1] clause=StrConj_10
+Clause push failed clause_name=StrConj_10 clause=tmState = "init" => \A rm \in RM : rm \in tmPrepared => rmState[rm] = "prepared" source=F1[12 clauses; clause 10/12] target=F2[11 clauses; clause absent] pre=/\ msgs = {[rm |-> rm3, type |-> "Prepared"]} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "aborted") /\ tmState = "init" /\ tmPrepared = {} post=/\ msgs = {[rm |-> rm3, type |-> "Prepared"]} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "aborted") /\ tmState = "init" /\ tmPrepared = {rm3}
+Existing clause pool found no admissible local blocker for push failure level=1; starting LLM round
+LLM replay prompt mismatch at completion 3: expected ca126daf7f6ee347c0f238fb72f9a00661a1bb5d475df66e0df85b2354cf3710, got 981019d90fc083276cb1a7e490793fa49ee782b8a2fd81d3f095fdb3d4ef4029; replaying the recorded response by sequence
+Replayed LLM completion 4/4
+LLM generated 13 complete invariant clauses
+Generated 13 candidate invariant clauses from LLM
+[Generalize] Adding 10 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A rm \\in RM : (tmState = "init" /\\ [type |-> "Prepared", rm |-> rm] \\in msgs) => rmState[rm] = "prepared"
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "committed" => [type |-> "Commit", rm |-> "NoRM"] \\in msgs
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "aborted" => ([type |-> "Prepared", rm |-> rm] \\in msgs => tmState # "init")
+  [SyntaxCheck] PASS: \\A rm \\in RM : (rmState[rm] = "aborted" /\\ tmState = "init") => ~([type |-> "Prepared", rm |-> rm] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : [type |-> "Commit", rm |-> "NoRM"] \\in msgs
+  [SyntaxCheck] PASS: tmState = "init" => (\\A m \\in msgs : m.type = "Prepared")
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] \\in {"prepared", "committed"} \\/ tmState = "aborted"
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "aborted" => ([type |-> "Prepared", rm |-> rm] \\in msgs => [type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : (\\A r \\in RM : [type |-> "Prepared", rm |-> r] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs => rmState[rm] # "working"
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] # "working"
+  [SyntaxCheck] PASS: \\A rm \\in RM : ([type |-> "Prepared", rm |-> rm] \\in msgs => [type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : ~([type |-> "Prepared", rm |-> rm] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : (rmState[rm] \\in {"prepared", "committed"} \\/ [type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: [type |-> "Abort", rm |-> "NoRM"] \\in msgs => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs => (rmState[rm] \\in {"prepared", "committed"} \\/ [type |-> "Abort", rm |-> "NoRM"] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "working" => ~([type |-> "Prepared", rm |-> rm] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : ([type |-> "Prepared", rm |-> rm] \\in msgs => tmState # "init")
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "committed" => (\\A r \\in RM : [type |-> "Prepared", rm |-> r] \\in msgs)
+  [SyntaxCheck] PASS: [type |-> "Commit", rm |-> "NoRM"] \\in msgs => (\\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs)
+  [SyntaxCheck] PASS: \\A rm \\in RM : rmState[rm] = "prepared"
+  [SyntaxCheck] PASS: \\A rm \\in RM : rm \\in tmPrepared => rmState[rm] \\in {"prepared", "committed"} \\/ tmState = "aborted"
+Checking 22 candidate invariants in spec file 'gen_tla/TwoPhase_InvCheck_674158'
+Found 13 / 22 candidate invariants satisfied in 4.69s.
+  Generated invariants (22): ['[type |-> "Abort", rm |-> "NoRM"] \\in msgs => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => (\\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs)', '\\A rm \\in RM : ([type |-> "Prepared", rm |-> rm] \\in msgs => [type |-> "Abort", rm |-> "NoRM"] \\in msgs)', '\\A rm \\in RM : ([type |-> "Prepared", rm |-> rm] \\in msgs => tmState # "init")', '\\A rm \\in RM : (\\A r \\in RM : [type |-> "Prepared", rm |-> r] \\in msgs)']...
+  Satisfied invariants (13): ['[type |-> "Abort", rm |-> "NoRM"] \\in msgs => ~([type |-> "Commit", rm |-> "NoRM"] \\in msgs)', '[type |-> "Commit", rm |-> "NoRM"] \\in msgs => (\\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs)', '\\A rm \\in RM : (rmState[rm] = "aborted" /\\ tmState = "init") => ~([type |-> "Prepared", rm |-> rm] \\in msgs)', '\\A rm \\in RM : (tmState = "init" /\\ [type |-> "Prepared", rm |-> rm] \\in msgs) => rmState[rm] = "prepared"', '\\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs => (rmState[rm] \\in {"prepared", "committed"} \\/ [type |-> "Abort", rm |-> "NoRM"] \\in msgs)', '\\A rm \\in RM : [type |-> "Prepared", rm |-> rm] \\in msgs => rmState[rm] # "working"', '\\A rm \\in RM : rm \\in tmPrepared => rmState[rm] \\in {"prepared", "committed"} \\/ tmState = "aborted"', '\\A rm \\in RM : rmState[rm] = "aborted" => ([type |-> "Prepared", rm |-> rm] \\in msgs => [type |-> "Abort", rm |-> "NoRM"] \\in msgs)', '\\A rm \\in RM : rmState[rm] = "aborted" => ([type |-> "Prepared", rm |-> rm] \\in msgs => tmState # "init")', '\\A rm \\in RM : rmState[rm] = "committed" => (\\A r \\in RM : [type |-> "Prepared", rm |-> r] \\in msgs)']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_11
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_11
+Local push-failure blocking level=1 clause_name=StrConj_11 clause=\A rm \in RM : rmState[rm] = "aborted" => ([type |-> "Prepared", rm |-> rm] \in msgs => tmState # "init") inserted=True target=F1[13 clauses; clause 13/13] pre=/\ msgs = {[rm |-> rm3, type |-> "Prepared"]} /\ rmState = (rm1 :> "working" @@ rm2 :> "working" @@ rm3 :> "aborted") /\ tmState = "init" /\ tmPrepared = {}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_10 clause=tmState = "init" => \A rm \in RM : rm \in tmPrepared => rmState[rm] = "prepared" source=F1[13 clauses; clause 10/13] target=F2[11 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_10
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_10
+Clause push succeeded clause_name=StrConj_10 clause=tmState = "init" => \A rm \in RM : rm \in tmPrepared => rmState[rm] = "prepared" source=F1[13 clauses; clause 10/13] target=F2[12 clauses; clause 10/12]
+Attempting clause push clause_name=StrConj_11 clause=\A rm \in RM : rmState[rm] = "aborted" => ([type |-> "Prepared", rm |-> rm] \in msgs => tmState # "init") source=F1[13 clauses; clause 13/13] target=F2[12 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_11
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_11
+Clause push succeeded clause_name=StrConj_11 clause=\A rm \in RM : rmState[rm] = "aborted" => ([type |-> "Prepared", rm |-> rm] \in msgs => tmState # "init") source=F1[13 clauses; clause 13/13] target=F2[13 clauses; clause 13/13]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=4 kept=8 removed_clauses=['StrConj_1', 'StrConj_2', 'StrConj_4', 'StrConj_10']
+LLM replay consumed all 4 recorded completions
+Total time: 92.48s
+Frame push summary: 12 succeeded, 4 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ tmState = "committed" => tmPrepared = RM
+  /\ [type |-> "Abort", rm |-> "NoRM"] \in msgs => tmState = "aborted"
+  /\ \A rm \in RM : rmState[rm] = "committed" => tmState = "committed"
+  /\ [type |-> "Commit", rm |-> "NoRM"] \in msgs => tmState = "committed"
+  /\ \A rm \in RM : rm \in tmPrepared => [type |-> "Prepared", rm |-> rm] \in msgs
+  /\ \A rm \in RM : [type |-> "Prepared", rm |-> rm] \in msgs => rmState[rm] # "working"
+  /\ [type |-> "Commit", rm |-> "NoRM"] \in msgs => \A rm \in RM : rmState[rm] # "aborted"
+  /\ \A rm \in RM : rmState[rm] = "aborted" => ([type |-> "Prepared", rm |-> rm] \in msgs => tmState # "init")
+Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/TwoPhase/results/TwoPhase.debug.20260729_103054_283369.json
+TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/TwoPhase/results/TwoPhase.tlc.20260729_103054_283369.log

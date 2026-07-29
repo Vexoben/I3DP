@@ -1,0 +1,219 @@
+I3DP started with arguments: Namespace(spec='benchmarks/learning_switch/learning_switch', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/learning_switch.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
+Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
+Replaying 4 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/learning_switch.recovered.jsonl
+Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch/results/learning_switch.run.20260729_104803_149771.log
+TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch/results/learning_switch.tlc.20260729_104803_149771.log
+Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch/results/learning_switch.debug.20260729_104803_149771.json
+Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch/learning_switch --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/learning_switch.recovered.jsonl --status-ui off --seed 820049 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
+Cleaning artifacts from the previous run.
+Cleanup completed. Deleted 0 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<n2,n3,n3,n1>>,<<n3,n2,n1,n2>>,<<n3,n2,n3,n1>>,<<n3,n2,n3,n2>>} /\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n1>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<n2,n3,n3,n1>>,<<n3,n2,n1,n2>>,<<n3,n2,n3,n1>>,<<n3,n2,n3,n2>>} /\ table' = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n1>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<n2,n3,n3,n1>>,<<n3,n2,n1,n2>>,<<n3,n2,n3,n1>>,<<n3,n2,n3,n2>>} /\\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n1>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 6 unique quantifier templates from spec
+LLM replay prompt mismatch at completion 0: expected 218fa553e6c4fac2602ca791fbf38fa00a8c3353074870481a93a8114d7d394f, got e72eb6982d3539e8bed9fe74fd03968b8090aa0bb15a3ef2ce3d80fc705a5402; replaying the recorded response by sequence
+Replayed LLM completion 1/4
+LLM generated 14 complete invariant clauses
+Generated 14 candidate invariant clauses from LLM
+[Generalize] Adding 13 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,x,y>> \\in table => <<t,y,y>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,sw0,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => <<ps,ps,sw0>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y, z \\in Node : (<<t,x,y>> \\in table /\\ <<t,x,z>> \\in table) => (<<t,y,z>> \\in table \\/ <<t,z,y>> \\in table)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => ps \\in Node
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # sw1) => <<ps,sw0,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,sw0,sw0>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => <<t,t,x>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : ps \\in Node
+  [SyntaxCheck] PASS: \\A t, x, y, z \\in Node : (<<t,y,z>> \\in table \\/ <<t,z,y>> \\in table)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,ps,sw0>> \\in table
+  [SyntaxCheck] PASS: \\A t, x \\in Node : <<t,x,x>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,t,x>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y, z \\in Node : <<t,x,z>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,sw0,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : x = y
+  [SyntaxCheck] PASS: \\A t, x, y, z \\in Node : (<<t,x,y>> \\in table /\\ <<t,y,z>> \\in table) => <<t,x,z>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => <<t,t,y>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,ps,sw0>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,sw0,sw0>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<pd,sw1,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,y,y>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<pd,sw1,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,t,y>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ <<t,y,x>> \\in table) => x = y
+Checking 25 candidate invariants in spec file 'gen_tla/learning_switch_InvCheck_820049'
+Found 12 / 25 candidate invariants satisfied in 10.45s.
+  Generated invariants (25): ['\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => <<ps,ps,sw0>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # sw1) => <<ps,sw0,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : <<pd,sw1,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<pd,sw1,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,ps,sw0>> \\in table']...
+  Satisfied invariants (12): ['\\A ps, pd, sw0, sw1 \\in Node : <<pd,sw1,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<pd,sw1,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,sw0,sw0>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => ps \\in Node', '\\A ps, pd, sw0, sw1 \\in Node : <<ps,sw0,sw0>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : ps \\in Node', '\\A t, x \\in Node : <<t,x,x>> \\in table', '\\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ <<t,y,x>> \\in table) => x = y', '\\A t, x, y \\in Node : <<t,x,y>> \\in table => <<t,y,y>> \\in table', '\\A t, x, y \\in Node : <<t,y,y>> \\in table']...
+LLM rounds found no admissible clause level=1 unsolved=1 rounds=1
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Expanded frontier pool level=1 next_pre=/\ pending = {<<n1,n1,n1,n1>>,<<n2,n1,n2,n3>>,<<n2,n2,n2,n1>>,<<n2,n2,n2,n3>>,<<n3,n2,n1,n1>>,<<n3,n2,n2,n1>>,<<n3,n2,n3,n1>>,<<n3,n3,n1,n2>>,<<n3,n3,n3,n3>>} /\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n3>>,<<n2,n2,n1>>,<<n2,n2,n2>>,<<n2,n2,n3>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>} inserted=True
+Solving obligation frame=1 bucket_size=2 total_pending=2 bucket_sizes={1: 1} pre_states=['/\\ pending = {<<n2,n3,n3,n1>>,<<n3,n2,n1,n2>>,<<n3,n2,n3,n1>>,<<n3,n2,n3,n2>>} /\\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n2,n2>>,<<n2,n3,n1>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n3>>}', '/\\ pending = {<<n1,n1,n1,n1>>,<<n2,n1,n2,n3>>,<<n2,n2,n2,n1>>,<<n2,n2,n2,n3>>,<<n3,n2,n1,n1>>,<<n3,n2,n2,n1>>,<<n3,n2,n3,n1>>,<<n3,n3,n1,n2>>,<<n3,n3,n3,n3>>} /\\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n3>>,<<n2,n2,n1>>,<<n2,n2,n2>>,<<n2,n2,n3>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n2,n3>>,<<n3,n3,n3>>}']
+Existing clause pool found no admissible clause level=1 unsolved=2; starting LLM round 1/1
+LLM replay prompt mismatch at completion 1: expected 6b6c94feb4d2f6d57a2075724c50b346c154ec54dbc2b18c60ae1ebb0a0b027d, got 148e13e2f5529b79e91c9366ed5915131a7a912e5000ec6081ea3530ae55825c; replaying the recorded response by sequence
+Replayed LLM completion 2/4
+LLM generated 12 complete invariant clauses
+Generated 12 candidate invariant clauses from LLM
+[Generalize] Adding 12 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,sw0,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,x,y>> \\in table => (<<t,y,x>> \\in table \\/ <<t,t,x>> \\in table \\/ t = x)
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => (<<t,t,y>> \\in table \\/ <<t,y,t>> \\in table \\/ t = y \\/ t = x)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,sw1,sw0>> \\in table \\/ <<ps,sw0,sw1>> \\in table)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw1) => <<ps,sw0,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (\\E w \\in Node : <<t,t,w>> \\in table /\\ w # t)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => <<ps,sw0,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => (<<ps,ps,sw0>> \\in table \\/ <<ps,sw0,ps>> \\in table)
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,t,y>> \\in table \\/ <<t,y,t>> \\in table \\/ t = y \\/ t = x)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => (<<ps,ps,sw1>> \\in table \\/ <<ps,sw1,ps>> \\in table)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,sw0,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,sw1,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # sw1) => (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ <<ps,w,sw1>> \\in table)
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => (\\E w \\in Node : <<t,t,w>> \\in table /\\ w # t)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ <<ps,w,sw1>> \\in table)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,sw1,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,sw0,sw1>> \\in table \\/ sw0 = sw1)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,ps,sw0>> \\in table \\/ <<ps,sw0,ps>> \\in table)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => (<<ps,sw1,sw0>> \\in table \\/ <<ps,sw0,sw1>> \\in table)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => (<<ps,sw0,sw1>> \\in table \\/ sw0 = sw1)
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,y,x>> \\in table \\/ <<t,t,x>> \\in table \\/ t = x)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,ps,sw1>> \\in table \\/ <<ps,sw1,ps>> \\in table)
+Checking 22 candidate invariants in spec file 'gen_tla/learning_switch_InvCheck_820049'
+Found 4 / 22 candidate invariants satisfied in 11.98s.
+  Generated invariants (22): ['\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => <<ps,sw0,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw1) => <<ps,sw0,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # sw1) => (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ <<ps,w,sw1>> \\in table)', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,ps,sw0>> \\in table \\/ <<ps,sw0,ps>> \\in table)', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,ps,sw1>> \\in table \\/ <<ps,sw1,ps>> \\in table)']...
+  Satisfied invariants (4): ['\\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => (<<ps,ps,sw0>> \\in table \\/ <<ps,sw0,ps>> \\in table)', '\\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,sw1,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : <<ps,sw1,sw1>> \\in table', '\\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => (<<t,t,y>> \\in table \\/ <<t,y,t>> \\in table \\/ t = y \\/ t = x)']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=2 clauses=[StrConj_0=\A ps, pd, sw0, sw1 \in Node : <<ps,pd,sw0,sw1>> \in pending => (<<ps,ps,sw0>> \in table \/ <<ps,sw0,ps>> \in table)]
+Selected clause detail level=1 bucket_size=2 clause_name=StrConj_0 clause=\A ps, pd, sw0, sw1 \in Node : <<ps,pd,sw0,sw1>> \in pending => (<<ps,ps,sw0>> \in table \/ <<ps,sw0,ps>> \in table)
+Added clause for frame bucket level=1 size=2 clause_name=StrConj_0 clause=\A ps, pd, sw0, sw1 \in Node : <<ps,pd,sw0,sw1>> \in pending => (<<ps,ps,sw0>> \in table \/ <<ps,sw0,ps>> \in table) inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=2 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<n1,n2,n1,n1>>,<<n2,n1,n3,n2>>,<<n2,n1,n3,n3>>,<<n2,n2,n3,n1>>,<<n2,n2,n3,n2>>,<<n2,n3,n1,n3>>} /\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n2,n3>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n2>>,<<n3,n2,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<n1,n2,n1,n1>>,<<n2,n1,n3,n2>>,<<n2,n1,n3,n3>>,<<n2,n2,n3,n1>>,<<n2,n2,n3,n2>>,<<n2,n3,n1,n3>>} /\ table' = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n2,n3>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n2>>,<<n3,n2,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<n1,n2,n1,n1>>,<<n2,n1,n3,n2>>,<<n2,n1,n3,n3>>,<<n2,n2,n3,n1>>,<<n2,n2,n3,n2>>,<<n2,n3,n1,n3>>} /\\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n2,n3>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n1,n2>>,<<n3,n2,n2>>,<<n3,n3,n3>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => (<<t,t,y>> \in table \/ <<t,y,t>> \in table \/ t = y \/ t = x)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => (<<t,t,y>> \in table \/ <<t,y,t>> \in table \/ t = y \/ t = x)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => (<<t,t,y>> \in table \/ <<t,y,t>> \in table \/ t = y \/ t = x) inserted=True target=F1[3 clauses; clause 3/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ pending = {<<n1,n3,n1,n3>>,<<n2,n1,n1,n2>>,<<n2,n1,n1,n3>>,<<n2,n1,n3,n1>>,<<n2,n1,n3,n2>>,<<n2,n1,n3,n3>>,<<n2,n2,n1,n2>>,<<n2,n2,n1,n3>>,<<n2,n2,n2,n2>>,<<n2,n2,n3,n1>>,<<n2,n2,n3,n2>>,<<n2,n2,n3,n3>>,<<n2,n3,n1,n1>>,<<n2,n3,n2,n3>>,<<n2,n3,n3,n1>>,<<n2,n3,n3,n2>>,<<n2,n3,n3,n3>>,<<n3,n1,n2,n2>>,<<n3,n1,n2,n3>>,<<n3,n1,n3,n3>>,<<n3,n2,n1,n3>>,<<n3,n2,n2,n1>>,<<n3,n3,n2,n1>>} /\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n2,n3>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n1>>,<<n3,n2,n2>>,<<n3,n3,n1>>,<<n3,n3,n2>>,<<n3,n3,n3>>} post=/\ pending' = {<<n1,n3,n1,n3>>,<<n2,n1,n1,n2>>,<<n2,n1,n1,n3>>,<<n2,n1,n3,n1>>,<<n2,n1,n3,n2>>,<<n2,n1,n3,n3>>,<<n2,n2,n1,n2>>,<<n2,n2,n1,n3>>,<<n2,n2,n2,n2>>,<<n2,n2,n3,n1>>,<<n2,n2,n3,n2>>,<<n2,n2,n3,n3>>,<<n2,n3,n1,n1>>,<<n2,n3,n2,n3>>,<<n2,n3,n3,n1>>,<<n2,n3,n3,n2>>,<<n2,n3,n3,n3>>,<<n3,n1,n2,n2>>,<<n3,n1,n2,n3>>,<<n3,n1,n3,n3>>,<<n3,n2,n1,n3>>,<<n3,n2,n2,n1>>,<<n3,n3,n2,n1>>} /\ table' = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n2,n3>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n1>>,<<n3,n2,n2>>,<<n3,n3,n1>>,<<n3,n3,n2>>,<<n3,n3,n3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ pending = {<<n1,n3,n1,n3>>,<<n2,n1,n1,n2>>,<<n2,n1,n1,n3>>,<<n2,n1,n3,n1>>,<<n2,n1,n3,n2>>,<<n2,n1,n3,n3>>,<<n2,n2,n1,n2>>,<<n2,n2,n1,n3>>,<<n2,n2,n2,n2>>,<<n2,n2,n3,n1>>,<<n2,n2,n3,n2>>,<<n2,n2,n3,n3>>,<<n2,n3,n1,n1>>,<<n2,n3,n2,n3>>,<<n2,n3,n3,n1>>,<<n2,n3,n3,n2>>,<<n2,n3,n3,n3>>,<<n3,n1,n2,n2>>,<<n3,n1,n2,n3>>,<<n3,n1,n3,n3>>,<<n3,n2,n1,n3>>,<<n3,n2,n2,n1>>,<<n3,n3,n2,n1>>} /\\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n2,n3>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n1>>,<<n3,n2,n2>>,<<n3,n3,n1>>,<<n3,n3,n2>>,<<n3,n3,n3>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+LLM replay prompt mismatch at completion 2: expected 09249fb5d1421fd5d1b46fb69f5862bd5050ff79b9857f7e95c9f13f574f241a, got f77fb2a25a14f912c30d89f246de83794083f17c6c917336e1e3b90ad148d46b; replaying the recorded response by sequence
+Replayed LLM completion 3/4
+LLM generated 12 complete invariant clauses
+Generated 12 candidate invariant clauses from LLM
+[Generalize] Adding 12 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => (<<ps,sw0,sw1>> \\in table \\/ sw0 = ps)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => (sw0 = ps \\/ (\\E w \\in Node : <<ps,ps,w>> \\in table /\\ w # ps))
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,t,x>> \\in table \\/ t = x
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => <<t,t,x>> \\in table \\/ t = x
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y /\\ t # x) => <<t,t,x>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (\\E w \\in Node : <<ps,ps,w>> \\in table /\\ w # ps /\\ <<ps,w,sw0>> \\in table)
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,t,y>> \\in table \\/ t = x \\/ t = y)
+  [SyntaxCheck] PASS: \\A t, x \\in Node : (<<t,t,x>> \\in table \\/ t = x)
+  [SyntaxCheck] PASS: \\A t, x, y, z \\in Node : (<<t,x,y>> \\in table /\\ <<t,x,z>> \\in table /\\ y # z) => (<<t,t,x>> \\in table \\/ t = x)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,ps,sw0>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,ps,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,t,x>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw1) => <<ps,ps,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => (<<t,t,y>> \\in table \\/ t = x \\/ t = y)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,ps,sw0>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ t # x /\\ x # y) => <<t,t,y>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # ps) => <<ps,ps,sw0>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => (\\E w \\in Node : <<ps,ps,w>> \\in table /\\ w # ps /\\ <<ps,w,sw0>> \\in table)
+  [SyntaxCheck] PASS: \\A t, x \\in Node : (\\E y \\in Node : <<t,x,y>> \\in table /\\ x # y) => (<<t,t,x>> \\in table \\/ t = x)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,sw0,sw1>> \\in table \\/ sw0 = ps)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (sw0 = ps \\/ (\\E w \\in Node : <<ps,ps,w>> \\in table /\\ w # ps))
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,t,y>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y, z \\in Node : (<<t,t,x>> \\in table \\/ t = x)
+Checking 23 candidate invariants in spec file 'gen_tla/learning_switch_InvCheck_820049'
+Found 0 / 23 candidate invariants satisfied in 13.74s.
+  Generated invariants (23): ['\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => (\\E w \\in Node : <<ps,ps,w>> \\in table /\\ w # ps /\\ <<ps,w,sw0>> \\in table)', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw1) => <<ps,ps,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # ps) => <<ps,ps,sw0>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,sw0,sw1>> \\in table \\/ sw0 = ps)', '\\A ps, pd, sw0, sw1 \\in Node : (\\E w \\in Node : <<ps,ps,w>> \\in table /\\ w # ps /\\ <<ps,w,sw0>> \\in table)']...
+  Satisfied invariants (0): []
+LLM rounds found no admissible clause level=1 unsolved=1 rounds=1
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Expanded frontier pool level=1 next_pre=/\ pending = {<<n1,n1,n3,n1>>,<<n1,n1,n3,n2>>,<<n1,n1,n3,n3>>,<<n1,n2,n1,n3>>,<<n1,n2,n3,n1>>,<<n1,n2,n3,n2>>,<<n1,n2,n3,n3>>,<<n1,n3,n1,n2>>,<<n1,n3,n3,n1>>,<<n1,n3,n3,n2>>,<<n1,n3,n3,n3>>,<<n2,n1,n1,n1>>,<<n2,n1,n1,n2>>,<<n2,n1,n2,n1>>,<<n2,n2,n1,n2>>,<<n2,n3,n1,n1>>,<<n2,n3,n1,n2>>,<<n2,n3,n2,n1>>,<<n3,n1,n1,n1>>,<<n3,n1,n1,n2>>,<<n3,n1,n1,n3>>,<<n3,n1,n3,n1>>,<<n3,n1,n3,n2>>,<<n3,n1,n3,n3>>,<<n3,n2,n1,n1>>,<<n3,n2,n1,n2>>,<<n3,n2,n1,n3>>,<<n3,n2,n3,n2>>,<<n3,n3,n1,n1>>,<<n3,n3,n1,n2>>,<<n3,n3,n1,n3>>,<<n3,n3,n3,n2>>,<<n3,n3,n3,n3>>} /\ table = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n1>>,<<n3,n3,n3>>} inserted=True
+Solving obligation frame=1 bucket_size=2 total_pending=2 bucket_sizes={1: 1} pre_states=['/\\ pending = {<<n1,n3,n1,n3>>,<<n2,n1,n1,n2>>,<<n2,n1,n1,n3>>,<<n2,n1,n3,n1>>,<<n2,n1,n3,n2>>,<<n2,n1,n3,n3>>,<<n2,n2,n1,n2>>,<<n2,n2,n1,n3>>,<<n2,n2,n2,n2>>,<<n2,n2,n3,n1>>,<<n2,n2,n3,n2>>,<<n2,n2,n3,n3>>,<<n2,n3,n1,n1>>,<<n2,n3,n2,n3>>,<<n2,n3,n3,n1>>,<<n2,n3,n3,n2>>,<<n2,n3,n3,n3>>,<<n3,n1,n2,n2>>,<<n3,n1,n2,n3>>,<<n3,n1,n3,n3>>,<<n3,n2,n1,n3>>,<<n3,n2,n2,n1>>,<<n3,n3,n2,n1>>} /\\ table = {<<n1,n1,n1>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n1,n3>>,<<n2,n2,n2>>,<<n2,n2,n3>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n1>>,<<n3,n2,n2>>,<<n3,n3,n1>>,<<n3,n3,n2>>,<<n3,n3,n3>>}', '/\\ pending = {<<n1,n1,n3,n1>>,<<n1,n1,n3,n2>>,<<n1,n1,n3,n3>>,<<n1,n2,n1,n3>>,<<n1,n2,n3,n1>>,<<n1,n2,n3,n2>>,<<n1,n2,n3,n3>>,<<n1,n3,n1,n2>>,<<n1,n3,n3,n1>>,<<n1,n3,n3,n2>>,<<n1,n3,n3,n3>>,<<n2,n1,n1,n1>>,<<n2,n1,n1,n2>>,<<n2,n1,n2,n1>>,<<n2,n2,n1,n2>>,<<n2,n3,n1,n1>>,<<n2,n3,n1,n2>>,<<n2,n3,n2,n1>>,<<n3,n1,n1,n1>>,<<n3,n1,n1,n2>>,<<n3,n1,n1,n3>>,<<n3,n1,n3,n1>>,<<n3,n1,n3,n2>>,<<n3,n1,n3,n3>>,<<n3,n2,n1,n1>>,<<n3,n2,n1,n2>>,<<n3,n2,n1,n3>>,<<n3,n2,n3,n2>>,<<n3,n3,n1,n1>>,<<n3,n3,n1,n2>>,<<n3,n3,n1,n3>>,<<n3,n3,n3,n2>>,<<n3,n3,n3,n3>>} /\\ table = {<<n1,n1,n1>>,<<n1,n1,n3>>,<<n1,n2,n2>>,<<n1,n3,n3>>,<<n2,n1,n1>>,<<n2,n1,n2>>,<<n2,n2,n2>>,<<n2,n3,n3>>,<<n3,n1,n1>>,<<n3,n2,n2>>,<<n3,n3,n1>>,<<n3,n3,n3>>}']
+Existing clause pool found no admissible clause level=1 unsolved=2; starting LLM round 1/1
+LLM replay prompt mismatch at completion 3: expected 8d907795ef6cde8cf90d0dfc3cd59134d19ef70bea2107679162a889d257ff51, got bdafe786fe4647737609c687e4e67d9b0da894087b3e118958b393641227adfa; replaying the recorded response by sequence
+Replayed LLM completion 4/4
+LLM generated 12 complete invariant clauses
+Generated 12 candidate invariant clauses from LLM
+[Generalize] Adding 12 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw1 # ps) => (\\E w \\in Node : <<ps,sw1,w>> \\in table /\\ w # sw1)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (\\A z \\in Node : <<ps,sw1,z>> \\in table => (<<ps,sw0,z>> \\in table \\/ <<ps,z,sw0>> \\in table))
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,y,x>> \\notin table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,t,x>> \\notin table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # sw1) => <<ps,sw0,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ w # sw0)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (\\E w \\in Node : <<ps,sw1,w>> \\in table /\\ w # sw1)
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : <<t,y,t>> \\in table \\/ y = t
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (\\E z \\in Node : <<t,y,z>> \\in table /\\ z # y)
+  [SyntaxCheck] PASS: \\A t, x \\in Node : x # t => (\\A y, z \\in Node : (<<t,x,y>> \\in table /\\ <<t,x,z>> \\in table) => y = z) \\/ <<t,x,x>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => <<t,y,t>> \\in table \\/ y = t
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => <<ps,sw0,ps>> \\in table \\/ (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ w # sw0 /\\ <<ps,w,ps>> \\in table)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,sw0,ps>> \\in table \\/ (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ w # sw0 /\\ <<ps,w,ps>> \\in table)
+  [SyntaxCheck] PASS: \\A t, x, y, z \\in Node : (<<t,x,y>> \\in table /\\ <<t,x,z>> \\in table /\\ x # y /\\ x # z) => y = z
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,sw0,sw1>> \\in table
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,pd,sw0,sw1>> \\in pending => <<ps,sw0,sw1>> \\in table \\/ sw0 = sw1
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => <<t,y,x>> \\notin table
+  [SyntaxCheck] PASS: \\A t, x \\in Node : (\\A y, z \\in Node : (<<t,x,y>> \\in table /\\ <<t,x,z>> \\in table) => y = z) \\/ <<t,x,x>> \\in table
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y /\\ t # x) => <<t,t,x>> \\notin table
+  [SyntaxCheck] PASS: \\A t, x, y, z \\in Node : y = z
+  [SyntaxCheck] PASS: \\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y /\\ y # t) => (\\E z \\in Node : <<t,y,z>> \\in table /\\ z # y)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # sw1) => (\\A z \\in Node : <<ps,sw1,z>> \\in table => (<<ps,sw0,z>> \\in table \\/ <<ps,z,sw0>> \\in table))
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ w # sw0)
+  [SyntaxCheck] PASS: \\A ps, pd, sw0, sw1 \\in Node : <<ps,sw0,sw1>> \\in table \\/ sw0 = sw1
+Checking 24 candidate invariants in spec file 'gen_tla/learning_switch_InvCheck_820049'
+Found 8 / 24 candidate invariants satisfied in 11.03s.
+  Generated invariants (24): ['\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ w # sw0)', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => <<ps,sw0,ps>> \\in table \\/ (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ w # sw0 /\\ <<ps,w,ps>> \\in table)', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # sw1) => (\\A z \\in Node : <<ps,sw1,z>> \\in table => (<<ps,sw0,z>> \\in table \\/ <<ps,z,sw0>> \\in table))', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw0 # sw1) => <<ps,sw0,sw1>> \\in table', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ sw1 # ps) => (\\E w \\in Node : <<ps,sw1,w>> \\in table /\\ w # sw1)']...
+  Satisfied invariants (8): ['\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ w # sw0)', '\\A ps, pd, sw0, sw1 \\in Node : (<<ps,pd,sw0,sw1>> \\in pending /\\ ps # sw0) => <<ps,sw0,ps>> \\in table \\/ (\\E w \\in Node : <<ps,sw0,w>> \\in table /\\ w # sw0 /\\ <<ps,w,ps>> \\in table)', '\\A t, x \\in Node : (\\A y, z \\in Node : (<<t,x,y>> \\in table /\\ <<t,x,z>> \\in table) => y = z) \\/ <<t,x,x>> \\in table', '\\A t, x \\in Node : x # t => (\\A y, z \\in Node : (<<t,x,y>> \\in table /\\ <<t,x,z>> \\in table) => y = z) \\/ <<t,x,x>> \\in table', '\\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y /\\ t # x) => <<t,t,x>> \\notin table', '\\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y /\\ y # t) => (\\E z \\in Node : <<t,y,z>> \\in table /\\ z # y)', '\\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => <<t,y,t>> \\in table \\/ y = t', '\\A t, x, y \\in Node : (<<t,x,y>> \\in table /\\ x # y) => <<t,y,x>> \\notin table']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Selected clause(s) for frame bucket level=1 size=2 clauses=[StrConj_2=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => <<t,y,t>> \in table \/ y = t]
+Selected clause detail level=1 bucket_size=2 clause_name=StrConj_2 clause=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => <<t,y,t>> \in table \/ y = t
+Added clause for frame bucket level=1 size=2 clause_name=StrConj_2 clause=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => <<t,y,t>> \in table \/ y = t inserted=True target=F1[4 clauses; clause 2/4]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=2 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_2 clause=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => <<t,y,t>> \in table \/ y = t source=F1[4 clauses; clause 2/4] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => <<t,y,t>> \in table \/ y = t source=F1[4 clauses; clause 2/4] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_0 clause=\A ps, pd, sw0, sw1 \in Node : <<ps,pd,sw0,sw1>> \in pending => (<<ps,ps,sw0>> \in table \/ <<ps,sw0,ps>> \in table) source=F1[4 clauses; clause 3/4] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A ps, pd, sw0, sw1 \in Node : <<ps,pd,sw0,sw1>> \in pending => (<<ps,ps,sw0>> \in table \/ <<ps,sw0,ps>> \in table) source=F1[4 clauses; clause 3/4] target=F2[3 clauses; clause 3/3]
+Attempting clause push clause_name=StrConj_1 clause=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => (<<t,t,y>> \in table \/ <<t,y,t>> \in table \/ t = y \/ t = x) source=F1[4 clauses; clause 4/4] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => (<<t,t,y>> \in table \/ <<t,y,t>> \in table \/ t = y \/ t = x) source=F1[4 clauses; clause 4/4] target=F2[4 clauses; clause 4/4]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=1 kept=2 removed_clauses=['StrConj_1']
+LLM replay consumed all 4 recorded completions
+Total time: 135.54s
+Frame push summary: 3 succeeded, 0 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOKRandom
+  /\ Safety
+  /\ \A t, x, y \in Node : (<<t,x,y>> \in table /\ x # y) => <<t,y,t>> \in table \/ y = t
+  /\ \A ps, pd, sw0, sw1 \in Node : <<ps,pd,sw0,sw1>> \in pending => (<<ps,ps,sw0>> \in table \/ <<ps,sw0,ps>> \in table)
+Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch/results/learning_switch.debug.20260729_104803_149771.json
+TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch/results/learning_switch.tlc.20260729_104803_149771.log

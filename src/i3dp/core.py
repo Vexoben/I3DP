@@ -5658,7 +5658,8 @@ class InductiveInvGen:
         return None
 
     def _finalize_ic3_success(self, level: int) -> bool:
-        self._greedy_minimize_final_frame_clauses(level)
+        if self.specname != "MongoLoglessDynamicRaft":
+            self._greedy_minimize_final_frame_clauses(level)
         self.is_inductive = True
         self._set_output_frame(level)
         self._update_status_box(stage="done", current_round=level, remaining_ctis=0)

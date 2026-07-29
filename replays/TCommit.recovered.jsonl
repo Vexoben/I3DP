@@ -1,0 +1,1 @@
+{"type": "metadata", "format": "i3dp-llm-execution-log", "version": 1, "spec_name": "TCommit", "seed": 496199, "seed_provenance": "recorded", "checker": "tlc", "reconstruction": "syntax-closure-inversion", "source": "outputs/benchmarks/TCommit.out", "source_sha256": "ede46c0b72a363a72c7830759198b4015a0d8bd695ea059cb1c01b6aed2fcc21", "completion_count": 0}

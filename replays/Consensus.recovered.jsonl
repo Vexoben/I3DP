@@ -1,0 +1,1 @@
+{"type": "metadata", "format": "i3dp-llm-execution-log", "version": 1, "spec_name": "Consensus", "seed": 188059, "seed_provenance": "recorded", "checker": "tlc", "reconstruction": "syntax-closure-inversion", "source": "outputs/benchmarks/Consensus.out", "source_sha256": "8cc8059ffdbdc10ad197a9b4306796382ef421baa15a642773c962215525b33c", "completion_count": 0}

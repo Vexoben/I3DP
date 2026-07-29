@@ -5,7 +5,7 @@
 **Automatic Inductive Invariant Inference for TLA+ Protocols**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB.svg)](https://www.python.org/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Java 11+](https://img.shields.io/badge/Java-11%2B-ED8B00.svg)](https://www.java.com/)
 
 </div>
@@ -23,6 +23,7 @@ I3DP targets safety verification of TLA+ specifications. It generates candidate 
 The artifact was developed and evaluated on the following setup:
 
 - **OS:** macOS 26.5
+- **Python:** 3.11.14
 - **Hardware:** MacBook Pro with Apple M4 Pro (12 cores: 8 performance + 4 efficiency), 48 GB memory
 
 No deliberate malicious or destructive operations are performed by any component of this artifact.
@@ -35,8 +36,11 @@ No deliberate malicious or destructive operations are performed by any component
 | `i3dp_cli.py` | Main CLI wrapper used for benchmark runs |
 | `benchmarks/` | Benchmark specifications, configs, and proof files |
 | `outputs/` | Saved benchmark outputs |
+| `replays/` | Recovered LLM replay logs for all 29 benchmarks |
 | `run_benchmarks.py` | Batch runner for the benchmark suite |
+| `replay_all.py` | Offline replay runner for the complete benchmark suite |
 | `evaluate_benchmarks.py` | Result summarization script |
+| `evaluate_replays.py` | Replay result summarization script |
 | `checkproofs.py` | TLAPS proof-checking report generator |
 | `lib/tla2tools-checkall.jar` | Bundled TLC jar |
 | `LICENSE` | MIT license for this release |
@@ -44,9 +48,9 @@ No deliberate malicious or destructive operations are performed by any component
 ## Prerequisites
 
 - **Java** 11 or newer, available on `PATH`, or pointed to by `JAVA_EXE`
-- **Python** 3.8 or newer
+- **Python** 3.10 or newer
 - **Apalache** — artifacts were evaluated with Apalache 0.52.1; we expect later versions (up to at least v0.58.2) to work without issues. Download from [apalache-mc releases](https://github.com/informalsystems/apalache/releases), ensure `apalache-mc` is on `PATH`, or set `APALACHE_EXE=/path/to/apalache-mc`
-- **LLM API key** — obtain an [OpenRouter API key](https://openrouter.ai/) and set `OPENROUTER_API_KEY`; I3DP uses this to generate candidate invariants via LLM
+- **LLM API key** — required only for live runs; obtain an [OpenRouter API key](https://openrouter.ai/) and set `OPENROUTER_API_KEY` to generate candidate invariants via LLM
 - **TLAPS** (optional, for proof checking) — install from [TLAPS releases](https://github.com/tlaplus/tlapm/releases); required only if running `checkproofs.py`
 
 The repository ships with a modified TLC jar at `lib/tla2tools-checkall.jar`, sourced from the [Endive repository](https://github.com/will62794/endive). This jar extends the standard `tla2tools.jar` with a `checkall` mode that batch-checks all candidate invariants against reachable states in a single TLC run, significantly reducing per-iteration overhead. To override it, set `TLA2TOOLS_JAR=/path/to/tla2tools.jar`.
@@ -88,6 +92,46 @@ python run_benchmarks.py TwoPhase
 </details>
 
 If the run succeeds, the log includes an `IndAuto ==` block together with clause counts and timing statistics.
+
+## Replaying Without LLM API Calls
+
+We extracted the LLM responses from the saved run logs and stored them in `replays/`. These files cover all 29 benchmarks and allow the runs to be replayed without LLM API calls.
+
+Run a quick API-free check:
+
+```bash
+python replay_all.py Consensus
+```
+
+Replay the complete benchmark suite:
+
+```bash
+python replay_all.py
+```
+
+The runner processes the benchmarks sequentially and writes each console log to `outputs/replays/<benchmark>.out`.
+
+The Mongo replay is expected to take approximately 1–2 hours.
+
+A successful single replay reports that every recorded completion was consumed and an inductive invariant was found:
+
+```text
+LLM replay consumed all ... recorded completions
+Inductive invariant found!
+[PASS] MongoLoglessDynamicRaft
+```
+
+A successful complete replay ends with:
+
+```text
+Replay summary: 29/29 passed
+```
+
+Evaluate the saved replay outputs:
+
+```bash
+python evaluate_replays.py
+```
 
 ## Reproducing the Batch Evaluation
 
@@ -135,6 +179,8 @@ No original benchmark specifications were modified beyond what is required for c
 | Table 1 (I3DP column) | `python run_benchmarks.py` | Per-benchmark `.out` files under `outputs/benchmarks/` |
 | Table 1 (LLM-var ablation) | `python run_benchmarks.py --llm_model google/gemini-3-flash-preview` | Same as above; back up `outputs/` before switching models |
 | Table 1 (paper-style summary) | `python evaluate_benchmarks.py` | Printed table with Time and Inv columns |
+| Table 1 (offline replay) | `python replay_all.py` | Per-benchmark replay logs under `outputs/replays/` |
+| Table 1 (replay summary) | `python evaluate_replays.py` | Replay table and pass/fail summary |
 | TLAPS unbounded proofs (Section 5.3) | `python checkproofs.py` | Proof-checking report for all `*_IndProofs.tla` files |
 
 ## Expected Resource Usage
@@ -162,4 +208,3 @@ Approximate resource usage per benchmark:
 **Total suite:** expect 2.5–3.5 hours wall-clock for a full sequential run. Disk usage per benchmark is typically under 200 MB for intermediate artifacts.
 
 Timeout is 600 s per benchmark by default; `paxos_epr` and `MongoLoglessDynamicRaft` are given 2 hours each.
-

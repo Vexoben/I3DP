@@ -62,6 +62,11 @@ def _extract_spec_arg(argv: Sequence[str]) -> Optional[str]:
     return None
 
 
+def _has_option(argv: Sequence[str], option: str) -> bool:
+    """Return whether an option is present in separate or --option=value form."""
+    return any(token == option or token.startswith(f"{option}=") for token in argv)
+
+
 def _resolve_output_file(argv: Sequence[str]) -> Optional[Path]:
     """Return the benchmark output file for the requested spec."""
     spec = _extract_spec_arg(argv)
@@ -193,7 +198,10 @@ def _run_with_output_capture(argv: Sequence[str]) -> int:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     """Run the CLI wrapper and return an exit status."""
-    if not os.getenv("OPENROUTER_API_KEY"):
+    resolved_argv = list(sys.argv[1:] if argv is None else argv)
+    if not os.getenv("OPENROUTER_API_KEY") and not _has_option(
+        resolved_argv, "--llm-replay"
+    ):
         print(
             "ERROR: OPENROUTER_API_KEY is not set.\n"
             "Obtain an API key from https://openrouter.ai/keys and run:\n"
@@ -201,7 +209,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             "Or add it to your shell profile (~/.zshrc, ~/.bashrc, etc.)."
         )
         return 1
-    resolved_argv = list(sys.argv[1:] if argv is None else argv)
     return _run_with_output_capture(resolved_argv)
 
 

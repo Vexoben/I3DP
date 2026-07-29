@@ -4,6 +4,7 @@ import re
 from collections.abc import Sequence
 
 from .llm_interface import (
+    LLMExecutionLogError,
     generate_separator_with_llm,
     build_quantifier_templates,
     extract_quantifiers_from_text,
@@ -99,6 +100,8 @@ def generate_invs_with_llm(
         )
         logging.info(f"LLM generated {len(llm_clauses)} complete invariant clauses")
 
+    except LLMExecutionLogError:
+        raise
     except Exception as e:
         logging.warning(f"Failed to generate clauses with LLM: {e}")
         return {"raw_invs": set(), "pred_invs": []}

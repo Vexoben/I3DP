@@ -1,0 +1,239 @@
+I3DP started with arguments: Namespace(spec='benchmarks/client_server_db_ae/client_server_db_ae', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/client_server_db_ae.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
+Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
+Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/client_server_db_ae.recovered.jsonl
+Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_db_ae/results/client_server_db_ae.run.20260729_104506_044758.log
+TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_db_ae/results/client_server_db_ae.tlc.20260729_104506_044758.log
+Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_db_ae/results/client_server_db_ae.debug.20260729_104506_044758.json
+Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_db_ae/client_server_db_ae --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/client_server_db_ae.recovered.jsonl --status-ui off --seed 615727 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
+Cleaning artifacts from the previous run.
+Cleanup completed. Deleted 0 items.
+IC3 frontier start level=1
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ response_sent = {<<n2,p3>>} /\ match = {<<r1,p2>>,<<r2,p1>>,<<r3,p2>>,<<r3,p3>>} /\ t = {<<i2,n1>>} /\ request_sent = {<<n2,r1>>,<<n3,r3>>} /\ db_response_sent = {<<i2,p3>>} /\ response_received = {} /\ db_request_sent = {<<i1,r2>>,<<i2,r1>>} post=/\ response_sent' = {<<n2,p3>>} /\ match' = {<<r1,p2>>,<<r2,p1>>,<<r3,p2>>,<<r3,p3>>} /\ t' = {<<i2,n1>>} /\ request_sent' = {<<n2,r1>>,<<n3,r3>>} /\ db_response_sent' = {<<i2,p3>>} /\ response_received' = {} /\ db_request_sent' = {<<i1,r2>>,<<i2,r1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ response_sent = {<<n2,p3>>} /\\ match = {<<r1,p2>>,<<r2,p1>>,<<r3,p2>>,<<r3,p3>>} /\\ t = {<<i2,n1>>} /\\ request_sent = {<<n2,r1>>,<<n3,r3>>} /\\ db_response_sent = {<<i2,p3>>} /\\ response_received = {} /\\ db_request_sent = {<<i1,r2>>,<<i2,r1>>}']
+Existing clause pool found no admissible clause level=1 unsolved=1; starting LLM round 1/1
+Extracted 10 unique quantifier templates from spec
+LLM replay prompt mismatch at completion 0: expected 2048f3c8e1497e5b21e8e63764584c436e205db4ab1fed8c0fa7816afc268587, got 4559d77d498e50e93ffe57aa83dde7d5d307ca9ae97255b9f55eb917dbaa74ff; replaying the recorded response by sequence
+Replayed LLM completion 1/1
+LLM generated 12 complete invariant clauses
+Generated 12 candidate invariant clauses from LLM
+[Generalize] Adding 12 antecedent-stripped forms before syntax check
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId : (\\E r \\in Request : <<i,r>> \\in db_request_sent) => (\\E n \\in Node : <<i,n>> \\in t)
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => <<n,p>> \\in response_sent
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, p \\in Response : \\E r \\in Request : <<i,r>> \\in db_request_sent /\\ <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId : (\\E n \\in Node : <<i,n>> \\in t) => (\\E r \\in Request : <<i,r>> \\in db_request_sent)
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, j \\in Request, k \\in Request : j = k
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E i \\in DbRequestId : <<i,p>> \\in db_response_sent /\\ <<i,n>> \\in t
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, r \\in Request : \\E n \\in Node : <<n,r>> \\in request_sent /\\ <<i,n>> \\in t
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, p \\in Response : <<i,p>> \\in db_response_sent => \\E r \\in Request : <<i,r>> \\in db_request_sent
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, p \\in Response : \\E r \\in Request : <<i,r>> \\in db_request_sent
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : \\E i \\in DbRequestId : <<i,p>> \\in db_response_sent /\\ <<i,n>> \\in t
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, r \\in Request : <<i,r>> \\in db_request_sent => \\E n \\in Node : <<n,r>> \\in request_sent /\\ <<i,n>> \\in t
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, j \\in Node, k \\in Node : (<<i,j>> \\in t /\\ <<i,k>> \\in t) => j = k
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E i \\in DbRequestId, r \\in Request : <<i,n>> \\in t /\\ <<i,r>> \\in db_request_sent /\\ <<r,p>> \\in match /\\ <<n,r>> \\in request_sent
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : \\E i \\in DbRequestId, r \\in Request : <<i,n>> \\in t /\\ <<i,r>> \\in db_request_sent /\\ <<r,p>> \\in match /\\ <<n,r>> \\in request_sent
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId : (\\E n \\in Node : <<i,n>> \\in t)
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E r \\in Request : <<n,r>> \\in request_sent /\\ <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : \\E r \\in Request : <<n,r>> \\in request_sent /\\ <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, p \\in Response : \\E r \\in Request : <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, p \\in Response : <<i,p>> \\in db_response_sent => \\E r \\in Request : <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, j \\in Request, k \\in Request : (<<i,j>> \\in db_request_sent /\\ <<i,k>> \\in db_request_sent) => j = k
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, p \\in Response : <<i,p>> \\in db_response_sent => \\E r \\in Request : <<i,r>> \\in db_request_sent /\\ <<r,p>> \\in match
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId : (\\E r \\in Request : <<i,r>> \\in db_request_sent)
+  [SyntaxCheck] PASS: \\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent
+  [SyntaxCheck] PASS: \\A i \\in DbRequestId, j \\in Node, k \\in Node : j = k
+Checking 24 candidate invariants in spec file 'gen_tla/client_server_db_ae_InvCheck_615727'
+Found 12 / 24 candidate invariants satisfied in 34.87s.
+  Generated invariants (24): ['\\A i \\in DbRequestId : (\\E n \\in Node : <<i,n>> \\in t)', '\\A i \\in DbRequestId : (\\E n \\in Node : <<i,n>> \\in t) => (\\E r \\in Request : <<i,r>> \\in db_request_sent)', '\\A i \\in DbRequestId : (\\E r \\in Request : <<i,r>> \\in db_request_sent)', '\\A i \\in DbRequestId : (\\E r \\in Request : <<i,r>> \\in db_request_sent) => (\\E n \\in Node : <<i,n>> \\in t)', '\\A i \\in DbRequestId, j \\in Node, k \\in Node : (<<i,j>> \\in t /\\ <<i,k>> \\in t) => j = k']...
+  Satisfied invariants (12): ['\\A i \\in DbRequestId : (\\E n \\in Node : <<i,n>> \\in t) => (\\E r \\in Request : <<i,r>> \\in db_request_sent)', '\\A i \\in DbRequestId : (\\E r \\in Request : <<i,r>> \\in db_request_sent) => (\\E n \\in Node : <<i,n>> \\in t)', '\\A i \\in DbRequestId, j \\in Node, k \\in Node : (<<i,j>> \\in t /\\ <<i,k>> \\in t) => j = k', '\\A i \\in DbRequestId, j \\in Request, k \\in Request : (<<i,j>> \\in db_request_sent /\\ <<i,k>> \\in db_request_sent) => j = k', '\\A i \\in DbRequestId, p \\in Response : <<i,p>> \\in db_response_sent => \\E r \\in Request : <<i,r>> \\in db_request_sent', '\\A i \\in DbRequestId, p \\in Response : <<i,p>> \\in db_response_sent => \\E r \\in Request : <<i,r>> \\in db_request_sent /\\ <<r,p>> \\in match', '\\A i \\in DbRequestId, p \\in Response : <<i,p>> \\in db_response_sent => \\E r \\in Request : <<r,p>> \\in match', '\\A i \\in DbRequestId, r \\in Request : <<i,r>> \\in db_request_sent => \\E n \\in Node : <<n,r>> \\in request_sent /\\ <<i,n>> \\in t', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_received => <<n,p>> \\in response_sent', '\\A n \\in Node, p \\in Response : <<n,p>> \\in response_sent => \\E i \\in DbRequestId : <<i,p>> \\in db_response_sent /\\ <<i,n>> \\in t']...
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_0
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_0
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_0=\A i \in DbRequestId : (\E r \in Request : <<i,r>> \in db_request_sent) => (\E n \in Node : <<i,n>> \in t)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_0 clause=\A i \in DbRequestId : (\E r \in Request : <<i,r>> \in db_request_sent) => (\E n \in Node : <<i,n>> \in t)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_0 clause=\A i \in DbRequestId : (\E r \in Request : <<i,r>> \in db_request_sent) => (\E n \in Node : <<i,n>> \in t) inserted=True target=F1[2 clauses; clause 2/2]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ response_sent = {<<n1,p3>>,<<n3,p3>>} /\ match = {<<r1,p1>>,<<r1,p3>>,<<r2,p2>>,<<r3,p2>>} /\ t = {<<i1,n1>>,<<i2,n3>>} /\ request_sent = {<<n1,r2>>} /\ db_response_sent = {<<i2,p1>>} /\ response_received = {} /\ db_request_sent = {<<i1,r1>>} post=/\ response_sent' = {<<n1,p3>>,<<n3,p3>>} /\ match' = {<<r1,p1>>,<<r1,p3>>,<<r2,p2>>,<<r3,p2>>} /\ t' = {<<i1,n1>>,<<i2,n3>>} /\ request_sent' = {<<n1,r2>>} /\ db_response_sent' = {<<i2,p1>>} /\ response_received' = {} /\ db_request_sent' = {<<i1,r1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ response_sent = {<<n1,p3>>,<<n3,p3>>} /\\ match = {<<r1,p1>>,<<r1,p3>>,<<r2,p2>>,<<r3,p2>>} /\\ t = {<<i1,n1>>,<<i2,n3>>} /\\ request_sent = {<<n1,r2>>} /\\ db_response_sent = {<<i2,p1>>} /\\ response_received = {} /\\ db_request_sent = {<<i1,r1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_1
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_1
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_1
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_1=\A i \in DbRequestId : (\E n \in Node : <<i,n>> \in t) => (\E r \in Request : <<i,r>> \in db_request_sent)]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_1 clause=\A i \in DbRequestId : (\E n \in Node : <<i,n>> \in t) => (\E r \in Request : <<i,r>> \in db_request_sent)
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_1 clause=\A i \in DbRequestId : (\E n \in Node : <<i,n>> \in t) => (\E r \in Request : <<i,r>> \in db_request_sent) inserted=True target=F1[3 clauses; clause 2/3]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ response_sent = {<<n2,p2>>} /\ match = {<<r2,p3>>} /\ t = {<<i1,n1>>,<<i1,n3>>} /\ request_sent = {<<n1,r1>>,<<n1,r3>>,<<n2,r1>>,<<n3,r1>>} /\ db_response_sent = {} /\ response_received = {} /\ db_request_sent = {<<i1,r1>>} post=/\ response_sent' = {<<n2,p2>>} /\ match' = {<<r2,p3>>} /\ t' = {<<i1,n1>>,<<i1,n3>>} /\ request_sent' = {<<n1,r1>>,<<n1,r3>>,<<n2,r1>>,<<n3,r1>>} /\ db_response_sent' = {} /\ response_received' = {} /\ db_request_sent' = {<<i1,r1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ response_sent = {<<n2,p2>>} /\\ match = {<<r2,p3>>} /\\ t = {<<i1,n1>>,<<i1,n3>>} /\\ request_sent = {<<n1,r1>>,<<n1,r3>>,<<n2,r1>>,<<n3,r1>>} /\\ db_response_sent = {} /\\ response_received = {} /\\ db_request_sent = {<<i1,r1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_2
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_2
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_2
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_2=\A i \in DbRequestId, j \in Node, k \in Node : (<<i,j>> \in t /\ <<i,k>> \in t) => j = k]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_2 clause=\A i \in DbRequestId, j \in Node, k \in Node : (<<i,j>> \in t /\ <<i,k>> \in t) => j = k
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_2 clause=\A i \in DbRequestId, j \in Node, k \in Node : (<<i,j>> \in t /\ <<i,k>> \in t) => j = k inserted=True target=F1[4 clauses; clause 2/4]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ response_sent = {<<n1,p3>>} /\ match = {<<r1,p1>>,<<r1,p2>>,<<r2,p1>>,<<r3,p1>>} /\ t = {<<i1,n1>>,<<i2,n1>>} /\ request_sent = {<<n1,r3>>} /\ db_response_sent = {<<i2,p3>>} /\ response_received = {} /\ db_request_sent = {<<i1,r1>>,<<i1,r2>>,<<i2,r1>>,<<i2,r2>>,<<i2,r3>>} post=/\ response_sent' = {<<n1,p3>>} /\ match' = {<<r1,p1>>,<<r1,p2>>,<<r2,p1>>,<<r3,p1>>} /\ t' = {<<i1,n1>>,<<i2,n1>>} /\ request_sent' = {<<n1,r3>>} /\ db_response_sent' = {<<i2,p3>>} /\ response_received' = {} /\ db_request_sent' = {<<i1,r1>>,<<i1,r2>>,<<i2,r1>>,<<i2,r2>>,<<i2,r3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ response_sent = {<<n1,p3>>} /\\ match = {<<r1,p1>>,<<r1,p2>>,<<r2,p1>>,<<r3,p1>>} /\\ t = {<<i1,n1>>,<<i2,n1>>} /\\ request_sent = {<<n1,r3>>} /\\ db_response_sent = {<<i2,p3>>} /\\ response_received = {} /\\ db_request_sent = {<<i1,r1>>,<<i1,r2>>,<<i2,r1>>,<<i2,r2>>,<<i2,r3>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_3
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_3
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_3
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_3=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<r,p>> \in match]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_3 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<r,p>> \in match
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_3 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<r,p>> \in match inserted=True target=F1[5 clauses; clause 5/5]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ response_sent = {<<n3,p2>>} /\ match = {<<r2,p2>>,<<r2,p3>>} /\ t = {<<i1,n1>>} /\ request_sent = {<<n1,r2>>,<<n2,r2>>,<<n3,r3>>} /\ db_response_sent = {<<i1,p2>>} /\ response_received = {} /\ db_request_sent = {<<i1,r1>>,<<i1,r2>>} post=/\ response_sent' = {<<n3,p2>>} /\ match' = {<<r2,p2>>,<<r2,p3>>} /\ t' = {<<i1,n1>>} /\ request_sent' = {<<n1,r2>>,<<n2,r2>>,<<n3,r3>>} /\ db_response_sent' = {<<i1,p2>>} /\ response_received' = {} /\ db_request_sent' = {<<i1,r1>>,<<i1,r2>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ response_sent = {<<n3,p2>>} /\\ match = {<<r2,p2>>,<<r2,p3>>} /\\ t = {<<i1,n1>>} /\\ request_sent = {<<n1,r2>>,<<n2,r2>>,<<n3,r3>>} /\\ db_response_sent = {<<i1,p2>>} /\\ response_received = {} /\\ db_request_sent = {<<i1,r1>>,<<i1,r2>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_4
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_4
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_4
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_4=\A i \in DbRequestId, j \in Request, k \in Request : (<<i,j>> \in db_request_sent /\ <<i,k>> \in db_request_sent) => j = k]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_4 clause=\A i \in DbRequestId, j \in Request, k \in Request : (<<i,j>> \in db_request_sent /\ <<i,k>> \in db_request_sent) => j = k
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_4 clause=\A i \in DbRequestId, j \in Request, k \in Request : (<<i,j>> \in db_request_sent /\ <<i,k>> \in db_request_sent) => j = k inserted=True target=F1[6 clauses; clause 6/6]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ response_sent = {<<n2,p1>>} /\ match = {<<r2,p3>>} /\ t = {<<i1,n3>>,<<i2,n2>>} /\ request_sent = {<<n1,r1>>,<<n2,r1>>,<<n2,r2>>,<<n3,r2>>,<<n3,r3>>} /\ db_response_sent = {} /\ response_received = {<<n3,p3>>} /\ db_request_sent = {<<i1,r3>>,<<i2,r3>>} post=/\ response_sent' = {<<n2,p1>>} /\ match' = {<<r2,p3>>} /\ t' = {<<i1,n3>>,<<i2,n2>>} /\ request_sent' = {<<n1,r1>>,<<n2,r1>>,<<n2,r2>>,<<n3,r2>>,<<n3,r3>>} /\ db_response_sent' = {} /\ response_received' = {<<n3,p3>>} /\ db_request_sent' = {<<i1,r3>>,<<i2,r3>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ response_sent = {<<n2,p1>>} /\\ match = {<<r2,p3>>} /\\ t = {<<i1,n3>>,<<i2,n2>>} /\\ request_sent = {<<n1,r1>>,<<n2,r1>>,<<n2,r2>>,<<n3,r2>>,<<n3,r3>>} /\\ db_response_sent = {} /\\ response_received = {<<n3,p3>>} /\\ db_request_sent = {<<i1,r3>>,<<i2,r3>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_5
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_5
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_5
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_5=\A n \in Node, p \in Response : <<n,p>> \in response_received => <<n,p>> \in response_sent]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_5 clause=\A n \in Node, p \in Response : <<n,p>> \in response_received => <<n,p>> \in response_sent
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_5 clause=\A n \in Node, p \in Response : <<n,p>> \in response_received => <<n,p>> \in response_sent inserted=True target=F1[7 clauses; clause 3/7]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ response_sent = {<<n3,p2>>} /\ match = {<<r1,p1>>,<<r3,p1>>,<<r3,p3>>} /\ t = {<<i1,n3>>} /\ request_sent = {<<n1,r2>>,<<n2,r2>>,<<n2,r3>>,<<n3,r1>>} /\ db_response_sent = {<<i2,p3>>} /\ response_received = {} /\ db_request_sent = {<<i1,r2>>} post=/\ response_sent' = {<<n3,p2>>} /\ match' = {<<r1,p1>>,<<r3,p1>>,<<r3,p3>>} /\ t' = {<<i1,n3>>} /\ request_sent' = {<<n1,r2>>,<<n2,r2>>,<<n2,r3>>,<<n3,r1>>} /\ db_response_sent' = {<<i2,p3>>} /\ response_received' = {} /\ db_request_sent' = {<<i1,r2>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ response_sent = {<<n3,p2>>} /\\ match = {<<r1,p1>>,<<r3,p1>>,<<r3,p3>>} /\\ t = {<<i1,n3>>} /\\ request_sent = {<<n1,r2>>,<<n2,r2>>,<<n2,r3>>,<<n3,r1>>} /\\ db_response_sent = {<<i2,p3>>} /\\ response_received = {} /\\ db_request_sent = {<<i1,r2>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_6
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_6
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_6
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_6=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<i,r>> \in db_request_sent]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_6 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<i,r>> \in db_request_sent
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_6 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<i,r>> \in db_request_sent inserted=True target=F1[8 clauses; clause 7/8]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced witness pre=/\ response_sent = {<<n1,p2>>,<<n2,p2>>,<<n3,p1>>} /\ match = {<<r1,p1>>,<<r3,p1>>,<<r3,p2>>,<<r3,p3>>} /\ t = {<<i1,n1>>} /\ request_sent = {<<n1,r3>>,<<n3,r1>>} /\ db_response_sent = {} /\ response_received = {<<n1,p2>>,<<n3,p1>>} /\ db_request_sent = {<<i1,r1>>} post=/\ response_sent' = {<<n1,p2>>,<<n2,p2>>,<<n3,p1>>} /\ match' = {<<r1,p1>>,<<r3,p1>>,<<r3,p2>>,<<r3,p3>>} /\ t' = {<<i1,n1>>} /\ request_sent' = {<<n1,r3>>,<<n3,r1>>} /\ db_response_sent' = {} /\ response_received' = {<<n1,p2>>,<<n3,p1>>} /\ db_request_sent' = {<<i1,r1>>}
+[IC3 pred]  F[0] /\ Next => ~state?  level=1
+Predecessor Apalache query finished level=1 surviving_witnesses=0
+Solving obligation frame=1 bucket_size=1 total_pending=1 bucket_sizes={} pre_states=['/\\ response_sent = {<<n1,p2>>,<<n2,p2>>,<<n3,p1>>} /\\ match = {<<r1,p1>>,<<r3,p1>>,<<r3,p2>>,<<r3,p3>>} /\\ t = {<<i1,n1>>} /\\ request_sent = {<<n1,r3>>,<<n3,r1>>} /\\ db_response_sent = {} /\\ response_received = {<<n1,p2>>,<<n3,p1>>} /\\ db_request_sent = {<<i1,r1>>}']
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_7
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_7
+Using existing clause pool for obligation level=1 unsolved=1 clause=StrConj_7
+Selected clause(s) for frame bucket level=1 size=1 clauses=[StrConj_7=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match]
+Selected clause detail level=1 bucket_size=1 clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match
+Added clause for frame bucket level=1 size=1 clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match inserted=True target=F1[9 clauses; clause 9/9]
+Solved obligations from frame bucket level=1 clauses_added=1 obligations_blocked=1 remaining_same_frame=0 total_pending=0
+[IC3 frontier]  F[1] /\ Next => Safety?
+Frontier level=1 produced no witness
+Attempting clause push clause_name=StrConj_2 clause=\A i \in DbRequestId, j \in Node, k \in Node : (<<i,j>> \in t /\ <<i,k>> \in t) => j = k source=F1[9 clauses; clause 2/9] target=F2[1 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_2
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_2
+Clause push succeeded clause_name=StrConj_2 clause=\A i \in DbRequestId, j \in Node, k \in Node : (<<i,j>> \in t /\ <<i,k>> \in t) => j = k source=F1[9 clauses; clause 2/9] target=F2[2 clauses; clause 2/2]
+Attempting clause push clause_name=StrConj_5 clause=\A n \in Node, p \in Response : <<n,p>> \in response_received => <<n,p>> \in response_sent source=F1[9 clauses; clause 3/9] target=F2[2 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_5
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_5
+Clause push succeeded clause_name=StrConj_5 clause=\A n \in Node, p \in Response : <<n,p>> \in response_received => <<n,p>> \in response_sent source=F1[9 clauses; clause 3/9] target=F2[3 clauses; clause 3/3]
+Attempting clause push clause_name=StrConj_1 clause=\A i \in DbRequestId : (\E n \in Node : <<i,n>> \in t) => (\E r \in Request : <<i,r>> \in db_request_sent) source=F1[9 clauses; clause 4/9] target=F2[3 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_1
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_1
+Clause push succeeded clause_name=StrConj_1 clause=\A i \in DbRequestId : (\E n \in Node : <<i,n>> \in t) => (\E r \in Request : <<i,r>> \in db_request_sent) source=F1[9 clauses; clause 4/9] target=F2[4 clauses; clause 4/4]
+Attempting clause push clause_name=StrConj_0 clause=\A i \in DbRequestId : (\E r \in Request : <<i,r>> \in db_request_sent) => (\E n \in Node : <<i,n>> \in t) source=F1[9 clauses; clause 5/9] target=F2[4 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_0
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_0
+Clause push succeeded clause_name=StrConj_0 clause=\A i \in DbRequestId : (\E r \in Request : <<i,r>> \in db_request_sent) => (\E n \in Node : <<i,n>> \in t) source=F1[9 clauses; clause 5/9] target=F2[5 clauses; clause 5/5]
+Attempting clause push clause_name=StrConj_3 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<r,p>> \in match source=F1[9 clauses; clause 6/9] target=F2[5 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_3
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_3
+Clause push succeeded clause_name=StrConj_3 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<r,p>> \in match source=F1[9 clauses; clause 6/9] target=F2[6 clauses; clause 6/6]
+Attempting clause push clause_name=StrConj_6 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<i,r>> \in db_request_sent source=F1[9 clauses; clause 7/9] target=F2[6 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_6
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_6
+Clause push succeeded clause_name=StrConj_6 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<i,r>> \in db_request_sent source=F1[9 clauses; clause 7/9] target=F2[7 clauses; clause 7/7]
+Attempting clause push clause_name=StrConj_4 clause=\A i \in DbRequestId, j \in Request, k \in Request : (<<i,j>> \in db_request_sent /\ <<i,k>> \in db_request_sent) => j = k source=F1[9 clauses; clause 8/9] target=F2[7 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_4
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_4
+Clause push succeeded clause_name=StrConj_4 clause=\A i \in DbRequestId, j \in Request, k \in Request : (<<i,j>> \in db_request_sent /\ <<i,k>> \in db_request_sent) => j = k source=F1[9 clauses; clause 8/9] target=F2[8 clauses; clause 8/8]
+Attempting clause push clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match source=F1[9 clauses; clause 9/9] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] FAIL witness found F[1] clause=StrConj_7
+Clause push failed clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match source=F1[9 clauses; clause 9/9] target=F2[8 clauses; clause absent] pre=/\ response_sent = {<<n2,p2>>} /\ match = {<<r1,p1>>,<<r1,p3>>,<<r3,p2>>} /\ t = {<<i1,n3>>} /\ request_sent = {<<n1,r2>>,<<n2,r3>>,<<n3,r2>>,<<n3,r3>>} /\ db_response_sent = {<<i1,p1>>,<<i1,p3>>} /\ response_received = {} /\ db_request_sent = {<<i1,r2>>} post=/\ response_sent = {<<n2,p2>>,<<n3,p1>>} /\ match = {<<r1,p1>>,<<r1,p3>>,<<r3,p2>>} /\ t = {<<i1,n3>>} /\ request_sent = {<<n1,r2>>,<<n2,r3>>,<<n3,r2>>,<<n3,r3>>} /\ db_response_sent = {<<i1,p1>>,<<i1,p3>>} /\ response_received = {} /\ db_request_sent = {<<i1,r2>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_8
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_8
+Using existing clause pool for push failure level=1 clause=StrConj_8
+Local push-failure blocking level=1 clause_name=StrConj_8 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E i \in DbRequestId : <<i,p>> \in db_response_sent /\ <<i,n>> \in t inserted=True target=F1[10 clauses; clause 10/10] pre=/\ response_sent = {<<n2,p2>>} /\ match = {<<r1,p1>>,<<r1,p3>>,<<r3,p2>>} /\ t = {<<i1,n3>>} /\ request_sent = {<<n1,r2>>,<<n2,r3>>,<<n3,r2>>,<<n3,r3>>} /\ db_response_sent = {<<i1,p1>>,<<i1,p3>>} /\ response_received = {} /\ db_request_sent = {<<i1,r2>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match source=F1[10 clauses; clause 9/10] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] FAIL witness found F[1] clause=StrConj_7
+Clause push failed clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match source=F1[10 clauses; clause 9/10] target=F2[8 clauses; clause absent] pre=/\ response_sent = {<<n3,p1>>,<<n3,p2>>} /\ match = {<<r3,p1>>,<<r3,p2>>} /\ t = {<<i1,n3>>,<<i2,n1>>} /\ request_sent = {<<n2,r1>>,<<n2,r3>>,<<n3,r3>>} /\ db_response_sent = {<<i1,p1>>,<<i1,p2>>,<<i2,p2>>} /\ response_received = {<<n3,p2>>} /\ db_request_sent = {<<i1,r3>>,<<i2,r1>>} post=/\ response_sent = {<<n1,p2>>,<<n3,p1>>,<<n3,p2>>} /\ match = {<<r3,p1>>,<<r3,p2>>} /\ t = {<<i1,n3>>,<<i2,n1>>} /\ request_sent = {<<n2,r1>>,<<n2,r3>>,<<n3,r3>>} /\ db_response_sent = {<<i1,p1>>,<<i1,p2>>,<<i2,p2>>} /\ response_received = {<<n3,p2>>} /\ db_request_sent = {<<i1,r3>>,<<i2,r1>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_9
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_9
+Using existing clause pool for push failure level=1 clause=StrConj_9
+Local push-failure blocking level=1 clause_name=StrConj_9 clause=\A i \in DbRequestId, r \in Request : <<i,r>> \in db_request_sent => \E n \in Node : <<n,r>> \in request_sent /\ <<i,n>> \in t inserted=True target=F1[11 clauses; clause 10/11] pre=/\ response_sent = {<<n3,p1>>,<<n3,p2>>} /\ match = {<<r3,p1>>,<<r3,p2>>} /\ t = {<<i1,n3>>,<<i2,n1>>} /\ request_sent = {<<n2,r1>>,<<n2,r3>>,<<n3,r3>>} /\ db_response_sent = {<<i1,p1>>,<<i1,p2>>,<<i2,p2>>} /\ response_received = {<<n3,p2>>} /\ db_request_sent = {<<i1,r3>>,<<i2,r1>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match source=F1[11 clauses; clause 9/11] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] FAIL witness found F[1] clause=StrConj_7
+Clause push failed clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match source=F1[11 clauses; clause 9/11] target=F2[8 clauses; clause absent] pre=/\ response_sent = {<<n3,p2>>} /\ match = {<<r1,p1>>,<<r1,p2>>,<<r2,p1>>,<<r2,p2>>,<<r3,p1>>} /\ t = {<<i1,n2>>,<<i2,n3>>} /\ request_sent = {<<n2,r3>>,<<n3,r2>>} /\ db_response_sent = {<<i1,p2>>,<<i2,p2>>} /\ response_received = {} /\ db_request_sent = {<<i1,r3>>,<<i2,r2>>} post=/\ response_sent = {<<n2,p2>>,<<n3,p2>>} /\ match = {<<r1,p1>>,<<r1,p2>>,<<r2,p1>>,<<r2,p2>>,<<r3,p1>>} /\ t = {<<i1,n2>>,<<i2,n3>>} /\ request_sent = {<<n2,r3>>,<<n3,r2>>} /\ db_response_sent = {<<i1,p2>>,<<i2,p2>>} /\ response_received = {} /\ db_request_sent = {<<i1,r3>>,<<i2,r2>>}
+[IC3 admit] CHECK F[0] /\ Next => clause' clause=StrConj_10
+[IC3 admit] PASS clause is admissible F[0] clause=StrConj_10
+Using existing clause pool for push failure level=1 clause=StrConj_10
+Local push-failure blocking level=1 clause_name=StrConj_10 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<i,r>> \in db_request_sent /\ <<r,p>> \in match inserted=True target=F1[12 clauses; clause 12/12] pre=/\ response_sent = {<<n3,p2>>} /\ match = {<<r1,p1>>,<<r1,p2>>,<<r2,p1>>,<<r2,p2>>,<<r3,p1>>} /\ t = {<<i1,n2>>,<<i2,n3>>} /\ request_sent = {<<n2,r3>>,<<n3,r2>>} /\ db_response_sent = {<<i1,p2>>,<<i2,p2>>} /\ response_received = {} /\ db_request_sent = {<<i1,r3>>,<<i2,r2>>}
+Restarting clause push scan level=1 after source frame changed
+Attempting clause push clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match source=F1[12 clauses; clause 9/12] target=F2[8 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_7
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_7
+Clause push succeeded clause_name=StrConj_7 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E r \in Request : <<n,r>> \in request_sent /\ <<r,p>> \in match source=F1[12 clauses; clause 9/12] target=F2[9 clauses; clause 9/9]
+Attempting clause push clause_name=StrConj_9 clause=\A i \in DbRequestId, r \in Request : <<i,r>> \in db_request_sent => \E n \in Node : <<n,r>> \in request_sent /\ <<i,n>> \in t source=F1[12 clauses; clause 10/12] target=F2[9 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_9
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_9
+Clause push succeeded clause_name=StrConj_9 clause=\A i \in DbRequestId, r \in Request : <<i,r>> \in db_request_sent => \E n \in Node : <<n,r>> \in request_sent /\ <<i,n>> \in t source=F1[12 clauses; clause 10/12] target=F2[10 clauses; clause 10/10]
+Attempting clause push clause_name=StrConj_8 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E i \in DbRequestId : <<i,p>> \in db_response_sent /\ <<i,n>> \in t source=F1[12 clauses; clause 11/12] target=F2[10 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_8
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_8
+Clause push succeeded clause_name=StrConj_8 clause=\A n \in Node, p \in Response : <<n,p>> \in response_sent => \E i \in DbRequestId : <<i,p>> \in db_response_sent /\ <<i,n>> \in t source=F1[12 clauses; clause 11/12] target=F2[11 clauses; clause 11/11]
+Attempting clause push clause_name=StrConj_10 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<i,r>> \in db_request_sent /\ <<r,p>> \in match source=F1[12 clauses; clause 12/12] target=F2[11 clauses; clause absent]
+[IC3 push] CHECK F[1] /\ Next => clause' clause=StrConj_10
+[IC3 push] PASS clause is pushable F[1] clause=StrConj_10
+Clause push succeeded clause_name=StrConj_10 clause=\A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<i,r>> \in db_request_sent /\ <<r,p>> \in match source=F1[12 clauses; clause 12/12] target=F2[12 clauses; clause 12/12]
+Detected early IC3 fixpoint during clause pushing level=1
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+[IC3 final]  Inv /\ Next => Inv?  (exact consecution check)
+Final clause minimization removed=7 kept=4 removed_clauses=['StrConj_0', 'StrConj_1', 'StrConj_3', 'StrConj_4', 'StrConj_5', 'StrConj_6', 'StrConj_7']
+LLM replay consumed all 1 recorded completions
+Total time: 176.81s
+Frame push summary: 11 succeeded, 3 failed.
+Inductive invariant found!
+IndAuto ==
+  /\ TypeOK
+  /\ Safety
+  /\ \A i \in DbRequestId, j \in Node, k \in Node : (<<i,j>> \in t /\ <<i,k>> \in t) => j = k
+  /\ \A i \in DbRequestId, r \in Request : <<i,r>> \in db_request_sent => \E n \in Node : <<n,r>> \in request_sent /\ <<i,n>> \in t
+  /\ \A n \in Node, p \in Response : <<n,p>> \in response_sent => \E i \in DbRequestId : <<i,p>> \in db_response_sent /\ <<i,n>> \in t
+  /\ \A i \in DbRequestId, p \in Response : <<i,p>> \in db_response_sent => \E r \in Request : <<i,r>> \in db_request_sent /\ <<r,p>> \in match
+Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_db_ae/results/client_server_db_ae.debug.20260729_104506_044758.json
+TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_db_ae/results/client_server_db_ae.tlc.20260729_104506_044758.log
