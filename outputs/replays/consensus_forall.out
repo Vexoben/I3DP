@@ -1,10 +1,10 @@
-I3DP started with arguments: Namespace(spec='benchmarks/consensus_forall/consensus_forall', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/consensus_forall.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
+I3DP started with arguments: Namespace(spec='benchmarks/consensus_forall/consensus_forall', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/consensus_forall.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
 Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/consensus_forall.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_forall/results/consensus_forall.run.20260729_103658_457644.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_forall/results/consensus_forall.tlc.20260729_103658_457644.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_forall/results/consensus_forall.debug.20260729_103658_457644.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_forall/consensus_forall --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/consensus_forall.recovered.jsonl --status-ui off --seed 527904 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
+Replaying 1 recorded LLM completions from ./replays/consensus_forall.recovered.jsonl
+Run log is being written to ./benchmarks/consensus_forall/results/consensus_forall.run.20260729_103658_457644.log
+TLC transcript is being written to ./benchmarks/consensus_forall/results/consensus_forall.tlc.20260729_103658_457644.log
+Debug bundle saved to ./benchmarks/consensus_forall/results/consensus_forall.debug.20260729_103658_457644.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/consensus_forall/consensus_forall --llm-replay ./replays/consensus_forall.recovered.jsonl --status-ui off --seed 527904 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -49,7 +49,7 @@ Generated 15 candidate invariant clauses from LLM
   [SyntaxCheck] PASS: \\A i, j \\in Node : <<i,j>> \\in votes => voted[j]
   [SyntaxCheck] PASS: \\A i \\in Node : \\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes
   [SyntaxCheck] PASS: \\A i, j1, j2 \\in Node : (<<j1,i>> \\in votes /\\ <<j2,i>> \\in votes) => j1 = j2
-  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+  Failed invariants appended to: ./syntax_error.log
 Checking 27 candidate invariants in spec file 'gen_tla/consensus_forall_InvCheck_527904'
 Found 14 / 27 candidate invariants satisfied in 195.93s.
   Generated invariants (27): ['\\A i \\in Node : (\\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes)', '\\A i \\in Node : \\A v \\in Value : <<i,v>> \\in decided => leader[i]', '\\A i \\in Node : \\A vx \\in Value : <<i,vx>> \\in decided => (\\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes)', '\\A i \\in Node : \\E Q \\in Quorum : \\A v \\in Q : <<i,v>> \\in votes', '\\A i \\in Node : \\E Q \\in Quorum : \\A v \\in Q : <<v,i>> \\in vote_msg']...
@@ -202,5 +202,5 @@ IndAuto ==
   /\ \A i \in Node : \A v \in Value : <<i,v>> \in decided => leader[i]
   /\ \A i \in Node : leader[i] => \E Q \in Quorum : \A v \in Q : <<i,v>> \in votes
   /\ \A i, j1, j2 \in Node : (<<i,j1>> \in vote_msg /\ <<i,j2>> \in vote_msg) => j1 = j2
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_forall/results/consensus_forall.debug.20260729_103658_457644.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_forall/results/consensus_forall.tlc.20260729_103658_457644.log
+Debug bundle updated with final status at ./benchmarks/consensus_forall/results/consensus_forall.debug.20260729_103658_457644.json
+TLC transcript saved to ./benchmarks/consensus_forall/results/consensus_forall.tlc.20260729_103658_457644.log

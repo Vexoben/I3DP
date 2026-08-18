@@ -1,10 +1,10 @@
-I3DP started with arguments: Namespace(spec='benchmarks/learning_switch_i4/learning_switch_i4', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/learning_switch_i4.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
+I3DP started with arguments: Namespace(spec='benchmarks/learning_switch_i4/learning_switch_i4', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/learning_switch_i4.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
 Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
-Replaying 3 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/learning_switch_i4.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch_i4/results/learning_switch_i4.run.20260729_105019_010207.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch_i4/results/learning_switch_i4.tlc.20260729_105019_010207.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch_i4/results/learning_switch_i4.debug.20260729_105019_010207.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch_i4/learning_switch_i4 --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/learning_switch_i4.recovered.jsonl --status-ui off --seed 1775095228 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
+Replaying 3 recorded LLM completions from ./replays/learning_switch_i4.recovered.jsonl
+Run log is being written to ./benchmarks/learning_switch_i4/results/learning_switch_i4.run.20260729_105019_010207.log
+TLC transcript is being written to ./benchmarks/learning_switch_i4/results/learning_switch_i4.tlc.20260729_105019_010207.log
+Debug bundle saved to ./benchmarks/learning_switch_i4/results/learning_switch_i4.debug.20260729_105019_010207.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/learning_switch_i4/learning_switch_i4 --llm-replay ./replays/learning_switch_i4.recovered.jsonl --status-ui off --seed 1775095228 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -319,5 +319,5 @@ IndAuto ==
   /\ \A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # y) => (<<x, y>> \in link)
   /\ \A p \in Packet, x, y \in Node : (<<p, x, y>> \in pending /\ x # src[p]) => (<<src[p], x>> \in route_dom)
   /\ \A n, x, y \in Node : (<<n, x, y>> \in route_tc /\ x # y) => (<<x, y>> \in link \/ \E z \in Node : (<<n, x, z>> \in route_tc /\ z # x /\ z # y /\ <<n, z, y>> \in route_tc))
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch_i4/results/learning_switch_i4.debug.20260729_105019_010207.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/learning_switch_i4/results/learning_switch_i4.tlc.20260729_105019_010207.log
+Debug bundle updated with final status at ./benchmarks/learning_switch_i4/results/learning_switch_i4.debug.20260729_105019_010207.json
+TLC transcript saved to ./benchmarks/learning_switch_i4/results/learning_switch_i4.tlc.20260729_105019_010207.log

@@ -22,8 +22,14 @@ I3DP targets safety verification of TLA+ specifications. It generates candidate 
 
 The artifact was developed and evaluated on the following setup:
 
-- **OS:** macOS 26.5
+- **OS:** macOS 26.5.2 (arm64)
 - **Python:** 3.11.14
+- **pip:** 26.0.1
+- **setuptools:** 82.0.0
+- **Python packages:** `openai==2.21.0`, `filelock==3.23.0`
+- **Java:** OpenJDK 25.0.2
+- **Apalache:** 0.52.1
+- **TLAPS:** 1.6.0-pre (`fd3988f`)
 - **Hardware:** MacBook Pro with Apple M4 Pro (12 cores: 8 performance + 4 efficiency), 48 GB memory
 
 No deliberate malicious or destructive operations are performed by any component of this artifact.
@@ -42,18 +48,39 @@ No deliberate malicious or destructive operations are performed by any component
 | `evaluate_benchmarks.py` | Result summarization script |
 | `evaluate_replays.py` | Replay result summarization script |
 | `checkproofs.py` | TLAPS proof-checking report generator |
+| `scripts/setup_artifact.py` | Native installer for pinned evaluation dependencies |
 | `lib/tla2tools-checkall.jar` | Bundled TLC jar |
 | `LICENSE` | MIT license for this release |
 
 ## Prerequisites
 
-- **Java** 11 or newer, available on `PATH`, or pointed to by `JAVA_EXE`
+- **Java** 11 or newer, available on `PATH`, or pointed to by `JAVA_EXE`; paper results used OpenJDK 25.0.2
 - **Python** 3.10 or newer
-- **Apalache** — artifacts were evaluated with Apalache 0.52.1; we expect later versions (up to at least v0.58.2) to work without issues. Download from [apalache-mc releases](https://github.com/informalsystems/apalache/releases), ensure `apalache-mc` is on `PATH`, or set `APALACHE_EXE=/path/to/apalache-mc`
+- **Apalache 0.52.1** — download this exact version from [apalache-mc releases](https://github.com/apalache-mc/apalache/releases/tag/v0.52.1), ensure `apalache-mc` is on `PATH`, or set `APALACHE_EXE=/path/to/apalache-mc`
 - **LLM API key** — required only for live runs; obtain an [OpenRouter API key](https://openrouter.ai/) and set `OPENROUTER_API_KEY` to generate candidate invariants via LLM
-- **TLAPS** (optional, for proof checking) — install from [TLAPS releases](https://github.com/tlaplus/tlapm/releases); required only if running `checkproofs.py`
+- **TLAPS 1.6.0-pre (`fd3988f`)** (optional, for proof checking) — install from [TLAPS releases](https://github.com/tlaplus/tlapm/releases); required only if running `checkproofs.py`
+
+Runtime dependencies and development tools are pinned in `setup.py`; build dependencies are pinned in `pyproject.toml`. `requirements.txt` mirrors the runtime pins for tools that consume requirements files directly.
 
 The repository ships with a modified TLC jar at `lib/tla2tools-checkall.jar`, sourced from the [Endive repository](https://github.com/will62794/endive). This jar extends the standard `tla2tools.jar` with a `checkall` mode that batch-checks all candidate invariants against reachable states in a single TLC run, significantly reducing per-iteration overhead. To override it, set `TLA2TOOLS_JAR=/path/to/tla2tools.jar`.
+
+### Automated native setup
+
+On macOS arm64 and Linux x86-64, the setup script installs checksum-verified JDK 25.0.2 and Apalache 0.52.1 under `.artifact-tools/`, creates `.venv/`, and installs the pinned Python dependencies. It does not modify system directories:
+
+```bash
+python scripts/setup_artifact.py
+source .artifact-tools/env.sh
+```
+
+To include TLAPS for proof checking, add `--with-proofs`. The TLAPS archive is large (approximately 0.9–1.1 GB):
+
+```bash
+python scripts/setup_artifact.py --with-proofs
+source .artifact-tools/env.sh
+```
+
+Run the script with Python 3.10 or newer; the virtual environment uses that same interpreter. Repeated setup runs reuse installed tools that have already passed checksum validation. Users on other platforms should follow the manual prerequisites above.
 
 > [!TIP]
 > If your system Python is externally managed and rejects `pip install -e .`, use a virtual environment or a Conda environment.
@@ -68,7 +95,7 @@ The repository ships with a modified TLC jar at `lib/tla2tools-checkall.jar`, so
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -U pip
+python -m pip install pip==26.0.1
 pip install -e .
 export OPENROUTER_API_KEY="sk-or-v1-..."
 ```
@@ -76,7 +103,8 @@ export OPENROUTER_API_KEY="sk-or-v1-..."
 For a minimal end-to-end run, start with a small benchmark such as `TwoPhase`:
 
 ```bash
-python run_benchmarks.py TwoPhase
+python run_benchmarks.py TwoPhase \
+  --output-dir outputs/reproduced/minimal
 ```
 
 `run_benchmarks.py` accepts either a benchmark alias such as `TwoPhase`, a benchmark directory such as `benchmarks/TwoPhase`, or a full spec stem such as `benchmarks/TwoPhase/TwoPhase`.
@@ -84,7 +112,7 @@ python run_benchmarks.py TwoPhase
 <details>
 <summary><b>Typical outputs for one run</b></summary>
 
-- Terminal output mirrored to `outputs/benchmarks/TwoPhase.out`
+- Terminal output mirrored to `outputs/reproduced/minimal/benchmarks/TwoPhase.out`
 - Generated intermediate files under `benchmarks/TwoPhase/gen_tla/`
 - Reachable-state and auxiliary data under `benchmarks/TwoPhase/states/` and `benchmarks/TwoPhase/tmp/`
 - Per-run logs and debug bundles under `benchmarks/TwoPhase/results/`
@@ -92,6 +120,8 @@ python run_benchmarks.py TwoPhase
 </details>
 
 If the run succeeds, the log includes an `IndAuto ==` block together with clause counts and timing statistics.
+
+To extend this example with a new protocol, copy a small benchmark directory such as `benchmarks/TwoPhase`, rename its `.tla` and `.config.json` files, and update the configuration fields (`preds`, `safety`, `constants`, `quant_inv`, `model_consts`, and `typeok`). The new benchmark can then be passed to `run_benchmarks.py` by directory or specification stem.
 
 ## Replaying Without LLM API Calls
 
@@ -138,13 +168,16 @@ python evaluate_replays.py
 Run the default baseline suite:
 
 ```bash
-python run_benchmarks.py
+python run_benchmarks.py \
+  --run_all \
+  --output-dir outputs/reproduced/baseline
 ```
 
 Run selected benchmarks only:
 
 ```bash
-python run_benchmarks.py TwoPhase Simple
+python run_benchmarks.py TwoPhase Simple \
+  --output-dir outputs/reproduced/selected
 ```
 
 Runs are sequential by design.
@@ -152,7 +185,10 @@ Runs are sequential by design.
 To switch the LLM model (e.g., for the weaker-model ablation in the paper):
 
 ```bash
-python run_benchmarks.py --llm_model google/gemini-3-flash-preview
+python run_benchmarks.py \
+  --run_all \
+  --llm_model google/gemini-3-flash-preview \
+  --output-dir outputs/reproduced/gemini-flash
 ```
 
 The default is `anthropic/claude-opus-4.6`.
@@ -160,25 +196,35 @@ The default is `anthropic/claude-opus-4.6`.
 Summarize saved outputs:
 
 ```bash
-python evaluate_benchmarks.py
+python evaluate_benchmarks.py --output-dir outputs/reproduced/baseline
 ```
 
-This reads `outputs/` and converts run logs into compact summaries suitable for inspection or paper-oriented reporting.
+This reads the selected output directory and converts run logs into compact summaries suitable for inspection or paper-oriented reporting.
+
+Evaluate the weaker-model ablation separately:
+
+```bash
+python evaluate_benchmarks.py \
+  --output-dir outputs/reproduced/gemini-flash \
+  --primary-label Gemini-Flash
+```
+
+The dedicated output directories keep new baseline and ablation runs separate from each other and from the saved release outputs. The `--run_all` flag is required here because the release includes successful reference outputs that the runner otherwise skips to support interrupted-run recovery.
 
 ## Benchmark Provenance
 
 - 28 of the 29 benchmarks originate from the [Endive benchmark collection](https://github.com/will62794/endive).
-- `paxos_epr` was sourced from the [IC3PO repository](https://github.com/avanhatt/IC3PO) and adapted to TLA+.
+- `paxos_epr` is the remaining benchmark distributed with this artifact.
 
-No original benchmark specifications were modified beyond what is required for correct TLC model checking (e.g., model-value declarations, symmetry-set annotations).
+The Endive-derived benchmark specifications were not modified beyond what is required for correct TLC model checking (e.g., model-value declarations, symmetry-set annotations).
 
 ## Experiment-to-Paper Mapping
 
 | Paper Table / Figure | Artifact Command | Output |
 |:---------------------|:-----------------|:-------|
-| Table 1 (I3DP column) | `python run_benchmarks.py` | Per-benchmark `.out` files under `outputs/benchmarks/` |
-| Table 1 (LLM-var ablation) | `python run_benchmarks.py --llm_model google/gemini-3-flash-preview` | Same as above; back up `outputs/` before switching models |
-| Table 1 (paper-style summary) | `python evaluate_benchmarks.py` | Printed table with Time and Inv columns |
+| Table 1 (I3DP column) | `python run_benchmarks.py --run_all --output-dir outputs/reproduced/baseline` | Per-benchmark `.out` files under `outputs/reproduced/baseline/benchmarks/` |
+| Table 1 (LLM-var ablation) | `python run_benchmarks.py --run_all --llm_model google/gemini-3-flash-preview --output-dir outputs/reproduced/gemini-flash` | Per-benchmark `.out` files under `outputs/reproduced/gemini-flash/benchmarks/` |
+| Table 1 (paper-style summary) | `python evaluate_benchmarks.py --output-dir outputs/reproduced/baseline` | Printed table with Time and Inv columns |
 | Table 1 (offline replay) | `python replay_all.py` | Per-benchmark replay logs under `outputs/replays/` |
 | Table 1 (replay summary) | `python evaluate_replays.py` | Replay table and pass/fail summary |
 | TLAPS unbounded proofs (Section 5.3) | `python checkproofs.py` | Proof-checking report for all `*_IndProofs.tla` files |
@@ -206,5 +252,7 @@ Approximate resource usage per benchmark:
 | MongoLoglessDynamicRaft | ~4,525 s | | |
 
 **Total suite:** expect 2.5–3.5 hours wall-clock for a full sequential run. Disk usage per benchmark is typically under 200 MB for intermediate artifacts.
+
+Apalache uses a 4–12 GB Java heap by default, depending on available memory; use `--apalache-heap-gb` to set a lower explicit limit. Offline replay makes no LLM API calls and incurs no API charges. Live runs use the configured OpenRouter model and may incur provider charges, which vary with the model and current provider pricing.
 
 Timeout is 600 s per benchmark by default; `paxos_epr` and `MongoLoglessDynamicRaft` are given 2 hours each.

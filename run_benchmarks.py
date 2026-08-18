@@ -21,7 +21,17 @@ from typing import List, Optional
 # Configuration
 TIMEOUT_SECONDS: Optional[int] = 600
 BASE_DIR = Path(__file__).parent
-OUTPUT_DIR = BASE_DIR / "outputs"
+
+
+def resolve_output_dir(path: str | Path) -> Path:
+    """Resolve an output root relative to the project directory."""
+    output_dir = Path(path).expanduser()
+    if not output_dir.is_absolute():
+        output_dir = BASE_DIR / output_dir
+    return output_dir.resolve()
+
+
+OUTPUT_DIR = resolve_output_dir(os.environ.get("I3DP_OUTPUT_DIR", "outputs"))
 I3DP_CLI = BASE_DIR / "i3dp_cli.py"
 MONGODB_BENCHMARK = "benchmarks/MongoLoglessDynamicRaft/MongoLoglessDynamicRaft"
 
@@ -454,6 +464,7 @@ def run_benchmark(
         stderr_buffer: list[str] = []
         env = dict(os.environ)
         _strip_macos_malloc_stack_logging_env(env)
+        env["I3DP_OUTPUT_DIR"] = str(OUTPUT_DIR)
         env["PYTHONUNBUFFERED"] = "1"
 
         process = subprocess.Popen(
@@ -671,6 +682,14 @@ def shuffle_benchmarks(candidates: List[str], seed: int) -> List[str]:
     return ordered
 
 
+def configure_output_dir(path: str | Path) -> Path:
+    """Set and return the output root for this benchmark invocation."""
+    global OUTPUT_DIR
+
+    OUTPUT_DIR = resolve_output_dir(path)
+    return OUTPUT_DIR
+
+
 def main():
     """Run all benchmarks and report results."""
     import argparse
@@ -691,6 +710,11 @@ def main():
         "--run_all",
         action="store_true",
         help="Run all benchmarks even if already successful",
+    )
+    parser.add_argument(
+        "--output-dir",
+        default="outputs",
+        help="Output root for benchmark logs (default: outputs).",
     )
     parser.add_argument(
         "-j",
@@ -733,6 +757,7 @@ def main():
         help="Use TLC instead of Apalache for all benchmarks.",
     )
     args = parser.parse_args()
+    configure_output_dir(args.output_dir)
     if args.parallel != 1:
         parser.error("TLC benchmark runs must be sequential; set --parallel to 1.")
     if not os.getenv("OPENROUTER_API_KEY") and args.llm_replay is None:

@@ -191,6 +191,8 @@ def _run_with_output_capture(argv: Sequence[str]) -> int:
             _write_return_code(output_handle, original_stdout, output_lock, exit_code)
             sys.stdout = original_stdout
             sys.stderr = original_stderr
+            stdout_tee.close()
+            stderr_tee.close()
 
     update_success_output_backup(_extract_spec_arg(argv), output_file.read_text())
     return exit_code

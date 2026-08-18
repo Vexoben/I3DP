@@ -71,7 +71,7 @@ def generate_invs_with_llm(
         cti_list = list(ctis)
     else:
         cti_list = sorted(ctis)
-    combined_bad_states = "\n---\n".join([str(cti) for cti in cti_list[:5]])
+    combined_bad_states = "\n---\n".join(str(cti) for cti in cti_list)
 
     spec_path = os.path.join(spec_dir, f"{spec_name}.tla")
     try:

@@ -1,10 +1,10 @@
-I3DP started with arguments: Namespace(spec='benchmarks/paxos_epr/paxos_epr', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/paxos_epr.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
+I3DP started with arguments: Namespace(spec='benchmarks/paxos_epr/paxos_epr', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/paxos_epr.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
 Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
-Replaying 5 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/paxos_epr.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.run.20260729_105503_217454.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.tlc.20260729_105503_217454.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.debug.20260729_105503_217454.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/paxos_epr --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/paxos_epr.recovered.jsonl --status-ui off --seed 913075 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
+Replaying 5 recorded LLM completions from ./replays/paxos_epr.recovered.jsonl
+Run log is being written to ./benchmarks/paxos_epr/results/paxos_epr.run.20260729_105503_217454.log
+TLC transcript is being written to ./benchmarks/paxos_epr/results/paxos_epr.tlc.20260729_105503_217454.log
+Debug bundle saved to ./benchmarks/paxos_epr/results/paxos_epr.debug.20260729_105503_217454.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/paxos_epr/paxos_epr --llm-replay ./replays/paxos_epr.recovered.jsonl --status-ui off --seed 913075 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -318,7 +318,7 @@ Generated 12 candidate invariant clauses from LLM
   [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : <<n,r,v>> \\in decision => <<n,r,v>> \\in vote \\/ (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)
   [SyntaxCheck] PASS: \\A r \\in Round, v \\in Value : (\\A Q \\in Quorum : (\\A n \\in Node : n \\in Q => <<n,r>> \\in one_b) => (\\E n \\in Node, mr \\in Round, mv \\in Value : n \\in Q /\\ <<n,r,mr,mv>> \\in one_b_max_vote /\\ mr # None /\\ mv = v) \\/ (\\A n \\in Node : n \\in Q => (\\E mv \\in Value : <<n,r,None,mv>> \\in one_b_max_vote)))
   [SyntaxCheck] PASS: \\A n \\in Node, r \\in Round, v \\in Value : (\\E Q \\in Quorum : \\A m \\in Node : m \\in Q => <<m,r,v>> \\in vote)
-  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+  Failed invariants appended to: ./syntax_error.log
 Checking 22 candidate invariants in spec file 'gen_tla/paxos_epr_InvCheck_913075'
 Found 10 / 22 candidate invariants satisfied in 11.46s.
   Generated invariants (22): ['\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => (\\A mr2 \\in Round, i \\in Value : (<<n,mr2,i>> \\in vote /\\ mr2 < r) => mr2 <= mr)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (<<n,r,mr,v>> \\in one_b_max_vote /\\ mr # None) => mr < r', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : (\\A mr2 \\in Round, i \\in Value : (<<n,mr2,i>> \\in vote /\\ mr2 < r) => mr2 <= mr)', '\\A n \\in Node, r \\in Round, mr \\in Round, v \\in Value : mr < r', '\\A n \\in Node, r \\in Round, v \\in Value : (\\A r2 \\in Round, i \\in Value : r2 < r => <<n,r2,i>> \\notin vote)']...
@@ -472,5 +472,5 @@ IndAuto ==
   /\ \A r \in Round, v \in Value : <<r,v>> \in proposal => (\E Q \in Quorum : \A n \in Node : n \in Q => <<n,r>> \in one_b)
   /\ \A n \in Node, r \in Round, v \in Value : <<n,r,v>> \in decision => \E Q \in Quorum : \A m \in Node : m \in Q => <<m,r,v>> \in vote
   /\ \A r1 \in Round, r2 \in Round, i \in Value, j \in Value : (<<r1,i>> \in proposal /\ <<r2,j>> \in proposal /\ r2 > r1 /\ j # i) => (\A Q \in Quorum : \E n \in Node : n \in Q /\ <<n,r1>> \in left_rnd /\ <<n,r1,i>> \notin vote)
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.debug.20260729_105503_217454.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/paxos_epr/results/paxos_epr.tlc.20260729_105503_217454.log
+Debug bundle updated with final status at ./benchmarks/paxos_epr/results/paxos_epr.debug.20260729_105503_217454.json
+TLC transcript saved to ./benchmarks/paxos_epr/results/paxos_epr.tlc.20260729_105503_217454.log

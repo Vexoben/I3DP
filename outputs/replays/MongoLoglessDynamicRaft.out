@@ -1,13 +1,13 @@
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.run.20260728_230410_038305.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.tlc.20260728_230410_038305.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.debug.20260728_230410_038305.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/MongoLoglessDynamicRaft --llm-replay replays/MongoLoglessDynamicRaft.recovered.jsonl --status-ui off --seed 509814 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
+Run log is being written to ./benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.run.20260728_230410_038305.log
+TLC transcript is being written to ./benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.tlc.20260728_230410_038305.log
+Debug bundle saved to ./benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.debug.20260728_230410_038305.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/MongoLoglessDynamicRaft/MongoLoglessDynamicRaft --llm-replay replays/MongoLoglessDynamicRaft.recovered.jsonl --status-ui off --seed 509814 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
-Deleted 167 items from /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/gen_tla
-Deleted 58 items from /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/states
-Deleted 22 items from /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/tmp
-Deleted: /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/ic3-out
-Deleted: /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/_apalache-out
+Deleted 167 items from ./benchmarks/MongoLoglessDynamicRaft/gen_tla
+Deleted 58 items from ./benchmarks/MongoLoglessDynamicRaft/states
+Deleted 22 items from ./benchmarks/MongoLoglessDynamicRaft/tmp
+Deleted: ./benchmarks/MongoLoglessDynamicRaft/ic3-out
+Deleted: ./benchmarks/MongoLoglessDynamicRaft/_apalache-out
 Cleanup completed. Deleted 249 items.
 IC3 frontier start level=1
 [IC3 frontier]  F[1] /\ Next => Safety?
@@ -935,5 +935,5 @@ IndAuto ==
   /\ \A s, t \in Server : \A Q \in QuorumsAt(s) : \E n \in Q : currentTerm[n] >= currentTerm[t] \/ IsNewerConfig(n, s)
   /\ \A s, t \in Server : (configTerm[s] = configTerm[t] /\ configVersion[s] = configVersion[t]) => config[s] = config[t]
   /\ \A s \in Server : state[s] = Primary => \A t \in Server : configTerm[t] # configTerm[s] \/ configVersion[t] <= configVersion[s]
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.debug.20260728_230410_038305.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.tlc.20260728_230410_038305.log
+Debug bundle updated with final status at ./benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.debug.20260728_230410_038305.json
+TLC transcript saved to ./benchmarks/MongoLoglessDynamicRaft/results/MongoLoglessDynamicRaft.tlc.20260728_230410_038305.log

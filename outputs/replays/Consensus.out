@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/Consensus/Consensus', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/Consensus.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 0 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/Consensus.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/Consensus/results/Consensus.run.20260729_102337_494979.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/Consensus/results/Consensus.tlc.20260729_102337_494979.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/Consensus/results/Consensus.debug.20260729_102337_494979.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/Consensus/Consensus --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/Consensus.recovered.jsonl --status-ui off --all_tlc --seed 188059 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/Consensus/Consensus', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/Consensus.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 0 recorded LLM completions from ./replays/Consensus.recovered.jsonl
+Run log is being written to ./benchmarks/Consensus/results/Consensus.run.20260729_102337_494979.log
+TLC transcript is being written to ./benchmarks/Consensus/results/Consensus.tlc.20260729_102337_494979.log
+Debug bundle saved to ./benchmarks/Consensus/results/Consensus.debug.20260729_102337_494979.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/Consensus/Consensus --llm-replay ./replays/Consensus.recovered.jsonl --status-ui off --all_tlc --seed 188059 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -17,5 +17,5 @@ Inductive invariant found!
 IndAuto ==
   /\ TypeOK
   /\ Safety
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/Consensus/results/Consensus.debug.20260729_102337_494979.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/Consensus/results/Consensus.tlc.20260729_102337_494979.log
+Debug bundle updated with final status at ./benchmarks/Consensus/results/Consensus.debug.20260729_102337_494979.json
+TLC transcript saved to ./benchmarks/Consensus/results/Consensus.tlc.20260729_102337_494979.log

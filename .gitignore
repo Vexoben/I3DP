@@ -1,8 +1,28 @@
 .release-check-venv/
+.artifact-tools/
 src/i3dp.egg-info/
 __pycache__/
 *.pyc
 .venv/
+
+# Local environments and secrets
+.env
+.env.*
+!.env.example
+
+# Editors
+.idea/
+.vscode/
+
+# Python build, type-check, and coverage artifacts
+build/
+dist/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 
 # Runtime artifacts
 .tlacache/
@@ -12,10 +32,15 @@ gen_tla/
 states/
 tmp/
 results/
+outputs/reproduced/
 *Apalache_*/
 *.out.bak
 syntax_error.log
 benchmarks/*/lib/
+
+# Internal diagnostics excluded from artifact releases
+analysis/
+historical_runs/
 
 # macOS
 .DS_Store

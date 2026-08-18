@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/firewall/firewall', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/firewall.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/firewall.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/firewall/results/firewall.run.20260729_102959_259668.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/firewall/results/firewall.tlc.20260729_102959_259668.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/firewall/results/firewall.debug.20260729_102959_259668.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/firewall/firewall --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/firewall.recovered.jsonl --status-ui off --all_tlc --seed 763497 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/firewall/firewall', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/firewall.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 1 recorded LLM completions from ./replays/firewall.recovered.jsonl
+Run log is being written to ./benchmarks/firewall/results/firewall.run.20260729_102959_259668.log
+TLC transcript is being written to ./benchmarks/firewall/results/firewall.tlc.20260729_102959_259668.log
+Debug bundle saved to ./benchmarks/firewall/results/firewall.debug.20260729_102959_259668.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/firewall/firewall --llm-replay ./replays/firewall.recovered.jsonl --status-ui off --all_tlc --seed 763497 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -66,5 +66,5 @@ IndAuto ==
   /\ TypeOK
   /\ Safety
   /\ allowed_in = UNION {sent[i] : i \in {n \in Node : internal[n]}}
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/firewall/results/firewall.debug.20260729_102959_259668.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/firewall/results/firewall.tlc.20260729_102959_259668.log
+Debug bundle updated with final status at ./benchmarks/firewall/results/firewall.debug.20260729_102959_259668.json
+TLC transcript saved to ./benchmarks/firewall/results/firewall.tlc.20260729_102959_259668.log

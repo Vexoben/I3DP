@@ -239,7 +239,16 @@ def parse_args(argv: Optional[Sequence[str]] = None):
         action="store_true",
         help="Disable parallel IC3 queries; use sequential execution instead.",
     )
-    parser.add_argument(
+    checker_group = parser.add_mutually_exclusive_group()
+    checker_group.add_argument(
+        "--use_apalache",
+        action="store_true",
+        help=(
+            "Use Apalache for supported checks. This compatibility flag is optional "
+            "because Apalache is enabled by default."
+        ),
+    )
+    checker_group.add_argument(
         "--tlc",
         "--all_tlc",
         dest="all_tlc",
@@ -406,6 +415,7 @@ def _collect_debug_environment() -> dict[str, str]:
     tracked_vars = (
         "GEN_TLA_DIR",
         "I3DP_LLM_PROVIDER",
+        "I3DP_OUTPUT_DIR",
         "I3DP_TLC_SUPPORTS_CHECK_ALL_INVARIANTS",
         "I3DP_TLC_SUPPORTS_NO_GENERATE_SPEC_TE",
         "JAVA_EXE",
@@ -803,9 +813,11 @@ def _create_invgen(
     return InductiveInvGen(
         specdir=spec_inputs.specdir,
         specname=spec_inputs.specname,
-        safety="Safety",
+        safety=spec_config.get("safety", "Safety"),
         constants=spec_config["constants"],
-        state_constraint=spec_config.get("constraint", ""),
+        state_constraint=spec_config.get(
+            "constraint", spec_config.get("state_constraint", "")
+        ),
         quant_inv=spec_config.get("quant_inv", ""),
         model_consts=spec_config.get("model_consts", ""),
         symmetry=spec_config.get("symmetry", False),

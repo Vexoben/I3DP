@@ -1,11 +1,11 @@
 === STDOUT ===
-Output: /Users/weiningcao/Projects/I3DP/outputs/benchmarks/toy_consensus_epr.out
+Output: ./outputs/benchmarks/toy_consensus_epr.out
 I3DP started with arguments: Namespace(spec='benchmarks/toy_consensus_epr', seed=750819, tlc_workers='auto', java_exe=None, debug=True, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model='anthropic/claude-opus-4.6', no_cleanup=True, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
 Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
-Run log is being written to /Users/weiningcao/Projects/I3DP/benchmarks/toy_consensus_epr/results/toy_consensus_epr.run.20260601_191243_461934.log
-TLC transcript is being written to /Users/weiningcao/Projects/I3DP/benchmarks/toy_consensus_epr/results/toy_consensus_epr.tlc.20260601_191243_461934.log
-Debug bundle saved to /Users/weiningcao/Projects/I3DP/benchmarks/toy_consensus_epr/results/toy_consensus_epr.debug.20260601_191243_461934.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/I3DP/benchmarks/toy_consensus_epr/toy_consensus_epr --seed 750819 --debug --status-ui off --no-cleanup --llm_model anthropic/claude-opus-4.6 --apalache-heap-gb 12 --trace-tlc
+Run log is being written to ./benchmarks/toy_consensus_epr/results/toy_consensus_epr.run.20260601_191243_461934.log
+TLC transcript is being written to ./benchmarks/toy_consensus_epr/results/toy_consensus_epr.tlc.20260601_191243_461934.log
+Debug bundle saved to ./benchmarks/toy_consensus_epr/results/toy_consensus_epr.debug.20260601_191243_461934.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/toy_consensus_epr/toy_consensus_epr --seed 750819 --debug --status-ui off --no-cleanup --llm_model anthropic/claude-opus-4.6 --apalache-heap-gb 12 --trace-tlc
 IC3 frontier start level=1
 [IC3 frontier]  F[1] /\ Next => Safety?
 Frontier level=1 produced witness pre=/\ decided = {v2} /\ vote = {<<n1,v1>>,<<n3,v1>>} /\ voted = {} post=/\ decided' = {v2} /\ vote' = {<<n1,v1>>,<<n3,v1>>} /\ voted' = {}
@@ -147,7 +147,7 @@ IndAuto ==
   /\ \A n \in Node, v \in Value : <<n,v>> \in vote => n \in voted
   /\ \A v \in decided : \E Q \in Quorum : \A n \in Q : <<n,v>> \in vote
   /\ \A n \in Node, i \in Value, j \in Value : <<n,i>> \in vote /\ <<n,j>> \in vote => i = j
-Debug bundle updated with final status at /Users/weiningcao/Projects/I3DP/benchmarks/toy_consensus_epr/results/toy_consensus_epr.debug.20260601_191243_461934.json
-TLC transcript saved to /Users/weiningcao/Projects/I3DP/benchmarks/toy_consensus_epr/results/toy_consensus_epr.tlc.20260601_191243_461934.log
+Debug bundle updated with final status at ./benchmarks/toy_consensus_epr/results/toy_consensus_epr.debug.20260601_191243_461934.json
+TLC transcript saved to ./benchmarks/toy_consensus_epr/results/toy_consensus_epr.tlc.20260601_191243_461934.log
 
 === RETURN CODE: 0 ===

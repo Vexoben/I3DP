@@ -16,11 +16,15 @@ setup(
     package_dir={"": "src"},
     python_requires=">=3.10",
     install_requires=[
-        "openai>=1.0.0",
-        "filelock",
+        "openai==2.21.0",
+        "filelock==3.23.0",
     ],
     extras_require={
-        "dev": ["pytest", "black", "mypy"],
+        "dev": [
+            "pytest==9.0.2",
+            "black==26.1.0",
+            "mypy==1.19.1",
+        ],
     },
     entry_points={
         "console_scripts": [

@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/toy_consensus_forall/toy_consensus_forall', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/toy_consensus_forall.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/toy_consensus_forall.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus_forall/results/toy_consensus_forall.run.20260729_102602_784099.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus_forall/results/toy_consensus_forall.tlc.20260729_102602_784099.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus_forall/results/toy_consensus_forall.debug.20260729_102602_784099.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus_forall/toy_consensus_forall --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/toy_consensus_forall.recovered.jsonl --status-ui off --all_tlc --seed 684598 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/toy_consensus_forall/toy_consensus_forall', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/toy_consensus_forall.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 1 recorded LLM completions from ./replays/toy_consensus_forall.recovered.jsonl
+Run log is being written to ./benchmarks/toy_consensus_forall/results/toy_consensus_forall.run.20260729_102602_784099.log
+TLC transcript is being written to ./benchmarks/toy_consensus_forall/results/toy_consensus_forall.tlc.20260729_102602_784099.log
+Debug bundle saved to ./benchmarks/toy_consensus_forall/results/toy_consensus_forall.debug.20260729_102602_784099.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/toy_consensus_forall/toy_consensus_forall --llm-replay ./replays/toy_consensus_forall.recovered.jsonl --status-ui off --all_tlc --seed 684598 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -38,7 +38,7 @@ Generated 13 candidate invariant clauses from LLM
   [SyntaxCheck] PASS: \\A vi, vj \\in decided : vi = vj
   [SyntaxCheck] FAIL: \\A vi \\in decided : \\E n \\in Node : vote[n] = vi /\\ vote[n] = vj
                -> Semantic errors:
-  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+  Failed invariants appended to: ./syntax_error.log
 Checking 18 candidate invariants in spec file 'gen_tla/toy_consensus_forall_InvCheck_684598'
 Found 14 / 18 candidate invariants satisfied in 2.89s.
   Generated invariants (18): ['\\A n \\in Node : (vote[n] = Nil) <=> (voted[n] = FALSE)', '\\A n \\in Node : (voted[n] = FALSE)', '\\A n \\in Node : vote[n] # Nil => voted[n] = TRUE', '\\A n \\in Node : vote[n] = Nil', '\\A n \\in Node : voted[n] = FALSE => vote[n] = Nil']...
@@ -115,5 +115,5 @@ IndAuto ==
   /\ Safety
   /\ \A n \in Node : vote[n] # Nil => voted[n] = TRUE
   /\ \A v \in decided : \E Q \in Quorums : \A n \in Q : vote[n] = v
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus_forall/results/toy_consensus_forall.debug.20260729_102602_784099.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/toy_consensus_forall/results/toy_consensus_forall.tlc.20260729_102602_784099.log
+Debug bundle updated with final status at ./benchmarks/toy_consensus_forall/results/toy_consensus_forall.debug.20260729_102602_784099.json
+TLC transcript saved to ./benchmarks/toy_consensus_forall/results/toy_consensus_forall.tlc.20260729_102602_784099.log

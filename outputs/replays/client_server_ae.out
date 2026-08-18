@@ -1,10 +1,10 @@
-I3DP started with arguments: Namespace(spec='benchmarks/client_server_ae/client_server_ae', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/client_server_ae.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
+I3DP started with arguments: Namespace(spec='benchmarks/client_server_ae/client_server_ae', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/client_server_ae.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
 Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/client_server_ae.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_ae/results/client_server_ae.run.20260729_103241_782709.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_ae/results/client_server_ae.tlc.20260729_103241_782709.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_ae/results/client_server_ae.debug.20260729_103241_782709.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_ae/client_server_ae --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/client_server_ae.recovered.jsonl --status-ui off --seed 963919 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
+Replaying 1 recorded LLM completions from ./replays/client_server_ae.recovered.jsonl
+Run log is being written to ./benchmarks/client_server_ae/results/client_server_ae.run.20260729_103241_782709.log
+TLC transcript is being written to ./benchmarks/client_server_ae/results/client_server_ae.tlc.20260729_103241_782709.log
+Debug bundle saved to ./benchmarks/client_server_ae/results/client_server_ae.debug.20260729_103241_782709.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/client_server_ae/client_server_ae --llm-replay ./replays/client_server_ae.recovered.jsonl --status-ui off --seed 963919 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -84,5 +84,5 @@ IndAuto ==
   /\ TypeOK
   /\ Safety
   /\ \A n \in Node, p \in Response : <<n,p>> \in response_sent => ResponseMatched(n,p)
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_ae/results/client_server_ae.debug.20260729_103241_782709.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/client_server_ae/results/client_server_ae.tlc.20260729_103241_782709.log
+Debug bundle updated with final status at ./benchmarks/client_server_ae/results/client_server_ae.debug.20260729_103241_782709.json
+TLC transcript saved to ./benchmarks/client_server_ae/results/client_server_ae.tlc.20260729_103241_782709.log

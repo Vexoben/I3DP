@@ -83,6 +83,10 @@ def test_final_clause_minimization_skips_only_mongo():
         invgen._set_output_frame = lambda level: None
         invgen._update_status_box = lambda **kwargs: None
         invgen._write_ind_inv = lambda: None
+        invgen._frame_clauses = lambda level: ("Safety", "ClauseA")
+        invgen._conjunction_expr = lambda clauses, include_typeok: "Inv"
+        invgen._holds_on_initial_states = lambda expr: True
+        invgen._find_final_inductive_counterexample = lambda base, target: None
 
         assert invgen._finalize_ic3_success(2)
         assert calls == expected_calls

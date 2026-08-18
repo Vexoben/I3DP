@@ -1,2 +1,2 @@
-openai>=1.0.0
-filelock
+openai==2.21.0
+filelock==3.23.0

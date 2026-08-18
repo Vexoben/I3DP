@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/lockserver/lockserver', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/lockserver.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/lockserver.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserver/results/lockserver.run.20260729_102339_449847.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserver/results/lockserver.tlc.20260729_102339_449847.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserver/results/lockserver.debug.20260729_102339_449847.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserver/lockserver --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/lockserver.recovered.jsonl --status-ui off --all_tlc --seed 294397 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/lockserver/lockserver', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/lockserver.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 1 recorded LLM completions from ./replays/lockserver.recovered.jsonl
+Run log is being written to ./benchmarks/lockserver/results/lockserver.run.20260729_102339_449847.log
+TLC transcript is being written to ./benchmarks/lockserver/results/lockserver.tlc.20260729_102339_449847.log
+Debug bundle saved to ./benchmarks/lockserver/results/lockserver.debug.20260729_102339_449847.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/lockserver/lockserver --llm-replay ./replays/lockserver.recovered.jsonl --status-ui off --all_tlc --seed 294397 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -42,7 +42,7 @@ Generated 13 candidate invariant clauses from LLM
   [SyntaxCheck] PASS: \\A s \\in Server : semaphore[s] = TRUE <=> \\A ci, cj \\in Client : s \\notin clientlocks[ci] \\cup clientlocks[cj]
   [SyntaxCheck] FAIL: \\A s \\in Server : ci = cj
                -> Semantic errors:
-  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+  Failed invariants appended to: ./syntax_error.log
 Checking 20 candidate invariants in spec file 'gen_tla/lockserver_InvCheck_294397'
 Found 13 / 20 candidate invariants satisfied in 4.32s.
   Generated invariants (20): ['\\A c \\in Client : (\\E s \\in clientlocks[c] : semaphore[s] = FALSE)', '\\A c \\in Client : \\A s \\in Server : s \\in clientlocks[c] => semaphore[s] = FALSE', '\\A c \\in Client : clientlocks[c] # {} => (\\E s \\in clientlocks[c] : semaphore[s] = FALSE)', '\\A c \\in Client : clientlocks[c] \\subseteq {s \\in Server : semaphore[s] = FALSE}', '\\A ci, cj \\in Client : (ci = cj)']...
@@ -69,5 +69,5 @@ IndAuto ==
   /\ TypeOK
   /\ Safety
   /\ \A c \in Client : \A s \in Server : s \in clientlocks[c] => semaphore[s] = FALSE
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserver/results/lockserver.debug.20260729_102339_449847.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserver/results/lockserver.tlc.20260729_102339_449847.log
+Debug bundle updated with final status at ./benchmarks/lockserver/results/lockserver.debug.20260729_102339_449847.json
+TLC transcript saved to ./benchmarks/lockserver/results/lockserver.tlc.20260729_102339_449847.log

@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/sharded_kv_no_lost_keys/sharded_kv_no_lost_keys', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/sharded_kv_no_lost_keys.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/sharded_kv_no_lost_keys.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.run.20260729_102509_967682.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.tlc.20260729_102509_967682.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.debug.20260729_102509_967682.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv_no_lost_keys/sharded_kv_no_lost_keys --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/sharded_kv_no_lost_keys.recovered.jsonl --status-ui off --all_tlc --seed 827208 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/sharded_kv_no_lost_keys/sharded_kv_no_lost_keys', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/sharded_kv_no_lost_keys.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 1 recorded LLM completions from ./replays/sharded_kv_no_lost_keys.recovered.jsonl
+Run log is being written to ./benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.run.20260729_102509_967682.log
+TLC transcript is being written to ./benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.tlc.20260729_102509_967682.log
+Debug bundle saved to ./benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.debug.20260729_102509_967682.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/sharded_kv_no_lost_keys/sharded_kv_no_lost_keys --llm-replay ./replays/sharded_kv_no_lost_keys.recovered.jsonl --status-ui off --all_tlc --seed 827208 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -51,7 +51,7 @@ Generated 14 candidate invariant clauses from LLM
   [SyntaxCheck] PASS: \\A n \\in Node : \\A k \\in Key : k \\notin owner[n] => table[n][k] = Nil
   [SyntaxCheck] PASS: \\A k \\in Key : (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg)
   [SyntaxCheck] PASS: \\A n \\in Node : \\A k \\in Key : k \\in owner[n] => table[n][k] # Nil
-  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+  Failed invariants appended to: ./syntax_error.log
 Checking 15 candidate invariants in spec file 'gen_tla/sharded_kv_no_lost_keys_InvCheck_827208'
 Found 11 / 15 candidate invariants satisfied in 3.0s.
   Generated invariants (15): ['\\A k \\in Key : (\\A msg \\in transfer_msg : msg[2] # k)', '\\A k \\in Key : (\\A n \\in Node : k \\notin owner[n]) => (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg)', '\\A k \\in Key : (\\E i \\in Node, v \\in Value : <<i,k,v>> \\in transfer_msg)', '\\A k \\in Key : (\\E n \\in Node : k \\in owner[n]) => (\\A msg \\in transfer_msg : msg[2] # k)', '\\A k \\in Key : (\\E n \\in Node : k \\in owner[n]) \\/ (\\E n \\in Node, v \\in Value : <<n,k,v>> \\in transfer_msg)']...
@@ -144,5 +144,5 @@ IndAuto ==
   /\ \A k \in Key : \A m1, m2 \in transfer_msg : (m1[2] = k /\ m2[2] = k) => m1 = m2
   /\ \A k \in Key : (\E n \in Node : k \in owner[n]) => (\A msg \in transfer_msg : msg[2] # k)
   /\ \A k \in Key : (\E n \in Node : k \in owner[n]) \/ (\E n \in Node, v \in Value : <<n,k,v>> \in transfer_msg)
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.debug.20260729_102509_967682.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.tlc.20260729_102509_967682.log
+Debug bundle updated with final status at ./benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.debug.20260729_102509_967682.json
+TLC transcript saved to ./benchmarks/sharded_kv_no_lost_keys/results/sharded_kv_no_lost_keys.tlc.20260729_102509_967682.log

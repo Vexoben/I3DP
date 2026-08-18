@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/majorityset_leader_election/majorityset_leader_election', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/majorityset_leader_election.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/majorityset_leader_election.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/majorityset_leader_election/results/majorityset_leader_election.run.20260729_103315_777922.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/majorityset_leader_election/results/majorityset_leader_election.tlc.20260729_103315_777922.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/majorityset_leader_election/results/majorityset_leader_election.debug.20260729_103315_777922.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/majorityset_leader_election/majorityset_leader_election --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/majorityset_leader_election.recovered.jsonl --status-ui off --all_tlc --seed 61849 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/majorityset_leader_election/majorityset_leader_election', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/majorityset_leader_election.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 1 recorded LLM completions from ./replays/majorityset_leader_election.recovered.jsonl
+Run log is being written to ./benchmarks/majorityset_leader_election/results/majorityset_leader_election.run.20260729_103315_777922.log
+TLC transcript is being written to ./benchmarks/majorityset_leader_election/results/majorityset_leader_election.tlc.20260729_103315_777922.log
+Debug bundle saved to ./benchmarks/majorityset_leader_election/results/majorityset_leader_election.debug.20260729_103315_777922.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/majorityset_leader_election/majorityset_leader_election --llm-replay ./replays/majorityset_leader_election.recovered.jsonl --status-ui off --all_tlc --seed 61849 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -39,7 +39,7 @@ Generated 13 candidate invariant clauses from LLM
   [SyntaxCheck] PASS: \\A n \\in Node : \\A x, y \\in Node : (n \\in voters[x] /\\ n \\in voters[y]) => x = y
   [SyntaxCheck] PASS: Cardinality(leader) <= 1
   [SyntaxCheck] PASS: \\A n \\in Node : \\A v \\in voters[n] : n \\in vote[v]
-  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+  Failed invariants appended to: ./syntax_error.log
 Checking 19 candidate invariants in spec file 'gen_tla/majorityset_leader_election_InvCheck_61849'
 Found 12 / 19 candidate invariants satisfied in 4.69s.
   Generated invariants (19): ['Cardinality(leader) <= 1', '\\A n \\in Node : Cardinality(vote[n]) <= 1', '\\A n \\in Node : Cardinality(vote[n]) = 1', '\\A n \\in Node : Cardinality(voters[n]) * 2 > Cardinality(Node)', '\\A n \\in Node : Cardinality(voters[n]) >= 1']...
@@ -83,5 +83,5 @@ IndAuto ==
   /\ Safety
   /\ \A n \in Node : Cardinality(vote[n]) <= 1
   /\ \A n \in Node : \A v \in voters[n] : n \in vote[v]
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/majorityset_leader_election/results/majorityset_leader_election.debug.20260729_103315_777922.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/majorityset_leader_election/results/majorityset_leader_election.tlc.20260729_103315_777922.log
+Debug bundle updated with final status at ./benchmarks/majorityset_leader_election/results/majorityset_leader_election.debug.20260729_103315_777922.json
+TLC transcript saved to ./benchmarks/majorityset_leader_election/results/majorityset_leader_election.tlc.20260729_103315_777922.log

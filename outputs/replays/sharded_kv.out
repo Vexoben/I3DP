@@ -1,10 +1,10 @@
-I3DP started with arguments: Namespace(spec='benchmarks/sharded_kv/sharded_kv', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/sharded_kv.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
+I3DP started with arguments: Namespace(spec='benchmarks/sharded_kv/sharded_kv', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/sharded_kv.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=False, apalache_heap_gb=None)
 Resolved Apalache heap: requested=auto total_ram_gb=48 resolved=12g source=auto-cap
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/sharded_kv.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv/results/sharded_kv.run.20260729_104338_383098.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv/results/sharded_kv.tlc.20260729_104338_383098.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv/results/sharded_kv.debug.20260729_104338_383098.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv/sharded_kv --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/sharded_kv.recovered.jsonl --status-ui off --seed 483268 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
+Replaying 1 recorded LLM completions from ./replays/sharded_kv.recovered.jsonl
+Run log is being written to ./benchmarks/sharded_kv/results/sharded_kv.run.20260729_104338_383098.log
+TLC transcript is being written to ./benchmarks/sharded_kv/results/sharded_kv.tlc.20260729_104338_383098.log
+Debug bundle saved to ./benchmarks/sharded_kv/results/sharded_kv.debug.20260729_104338_383098.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/sharded_kv/sharded_kv --llm-replay ./replays/sharded_kv.recovered.jsonl --status-ui off --seed 483268 --apalache-heap-gb 12 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -50,7 +50,7 @@ Generated 12 candidate invariant clauses from LLM
   [SyntaxCheck] PASS: \\A n \\in Node, k \\in Key, v \\in Value : \\A i \\in Node : k \\notin owner[i]
   [SyntaxCheck] PASS: \\A k \\in Key : \\A i, j \\in Node : (k \\in owner[i] /\\ k \\in owner[j]) => i = j
   [SyntaxCheck] PASS: \\A n \\in Node : \\A k \\in Key : (k \\notin owner[n] /\\ \\A v \\in Value : <<n,k,v>> \\notin transfer_msg) => table[n][k] = Nil
-  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+  Failed invariants appended to: ./syntax_error.log
 Checking 16 candidate invariants in spec file 'gen_tla/sharded_kv_InvCheck_483268'
 Found 11 / 16 candidate invariants satisfied in 3.2s.
   Generated invariants (16): ['\\A k \\in Key : \\A i, j \\in Node : (k \\in owner[i] /\\ k \\in owner[j]) => (i = j \\/ \\E v \\in Value, n \\in Node : <<n,k,v>> \\in transfer_msg)', '\\A k \\in Key : \\A i, j \\in Node : (k \\in owner[i] /\\ k \\in owner[j]) => i = j', '\\A k \\in Key : \\A i, j \\in Node : (table[i][k] # Nil /\\ table[j][k] # Nil) => (i = j \\/ \\E v \\in Value, m \\in Node : <<m,k,v>> \\in transfer_msg)', '\\A k \\in Key : \\A i, j \\in Node : (table[i][k] # Nil /\\ table[j][k] # Nil) => i = j', '\\A k \\in Key, i, j \\in Value, m, n \\in Node : (<<m,k,i>> \\in transfer_msg /\\ <<n,k,j>> \\in transfer_msg) => (m = n /\\ i = j)']...
@@ -164,5 +164,5 @@ IndAuto ==
   /\ \A n \in Node, k \in Key, v \in Value : <<n,k,v>> \in transfer_msg => \A i \in Node : table[i][k] = Nil
   /\ \A n \in Node : \A k \in Key : table[n][k] # Nil => k \in owner[n] \/ (\E v \in Value : <<n,k,v>> \in transfer_msg)
   /\ \A k \in Key, i, j \in Value, m, n \in Node : (<<m,k,i>> \in transfer_msg /\ <<n,k,j>> \in transfer_msg) => (m = n /\ i = j)
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv/results/sharded_kv.debug.20260729_104338_383098.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/sharded_kv/results/sharded_kv.tlc.20260729_104338_383098.log
+Debug bundle updated with final status at ./benchmarks/sharded_kv/results/sharded_kv.debug.20260729_104338_383098.json
+TLC transcript saved to ./benchmarks/sharded_kv/results/sharded_kv.tlc.20260729_104338_383098.log

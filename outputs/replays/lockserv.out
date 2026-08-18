@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/lockserv/lockserv', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/lockserv.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 2 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/lockserv.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserv/results/lockserv.run.20260729_102857_440100.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserv/results/lockserv.tlc.20260729_102857_440100.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserv/results/lockserv.debug.20260729_102857_440100.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserv/lockserv --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/lockserv.recovered.jsonl --status-ui off --all_tlc --seed 353816 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/lockserv/lockserv', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/lockserv.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 2 recorded LLM completions from ./replays/lockserv.recovered.jsonl
+Run log is being written to ./benchmarks/lockserv/results/lockserv.run.20260729_102857_440100.log
+TLC transcript is being written to ./benchmarks/lockserv/results/lockserv.tlc.20260729_102857_440100.log
+Debug bundle saved to ./benchmarks/lockserv/results/lockserv.debug.20260729_102857_440100.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/lockserv/lockserv --llm-replay ./replays/lockserv.recovered.jsonl --status-ui off --all_tlc --seed 353816 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -239,5 +239,5 @@ IndAuto ==
   /\ \A x, y \in Node : (unlock_msg[x] /\ unlock_msg[y]) => (x = y)
   /\ \A x \in Node : grant_msg[x] => (~server_holds_lock /\ \A y \in Node : ~holds_lock[y])
   /\ server_holds_lock => \A x \in Node : ~grant_msg[x] /\ ~holds_lock[x] /\ ~unlock_msg[x]
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserv/results/lockserv.debug.20260729_102857_440100.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/lockserv/results/lockserv.tlc.20260729_102857_440100.log
+Debug bundle updated with final status at ./benchmarks/lockserv/results/lockserv.debug.20260729_102857_440100.json
+TLC transcript saved to ./benchmarks/lockserv/results/lockserv.tlc.20260729_102857_440100.log

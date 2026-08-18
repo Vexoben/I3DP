@@ -1,3 +1,4 @@
+import hashlib
 import random
 import logging
 import sys
@@ -40,10 +41,12 @@ from .tlc_wrapper import (
     _run_tlc_subprocess_with_dfid_fallback,
 )
 from .tla_gen import generate_invs_with_llm
+from .llm_interface import LLMReplayExhaustedError
 from .config import get_config
 from .tlc_pool import TLCProcessPool
 
 DEFAULT_IC3_QUERY_TRACE_BUDGET = 256
+DEFAULT_PROMPT_CTI_LIMIT = 5
 _STRCONJ_NAME_RE = re.compile(r"^StrConj_(\d+)$")
 
 
@@ -700,6 +703,8 @@ class InductiveInvGen:
         self._obligation_family_pre_states: Dict[
             Tuple[int, Optional[str], Tuple[str, ...]], Set[str]
         ] = {}
+        self._prompt_cti_display_counts: Dict[Tuple[int, str, str], int] = {}
+        self._prompt_cti_known_keys: Set[Tuple[int, str, str]] = set()
         self._frontier_seen_pre_states: Dict[int, Set[str]] = defaultdict(set)
         self._conf.get_gen_tla_dir().mkdir(parents=True, exist_ok=True)
 
@@ -1209,6 +1214,8 @@ class InductiveInvGen:
 
     def _init_frames(self) -> None:
         self.frames = [IC3Frame(0, tuple()), IC3Frame(1, (self.safety,))]
+        self._prompt_cti_display_counts.clear()
+        self._prompt_cti_known_keys.clear()
         self._frontier_seen_pre_states.clear()
         self._refresh_display_conjuncts()
         self._update_status_box(stage="ready", current_round=1)
@@ -3483,10 +3490,6 @@ class InductiveInvGen:
         invcheck_tla_indcheck += "VARIABLE ctiId\n"
         invcheck_tla_indcheck += "\n"
 
-        for cinvname, cinvexp in self.strengthening_conjuncts:
-            formatted_cinvexp = self._format_definition_expr(cinvexp)
-            invcheck_tla_indcheck += "%s ==%s\n" % (cinvname, formatted_cinvexp)
-
         for invname, invexp in zip(local_names, sat_exprs_group):
             formatted_invexp = self._format_definition_expr(invexp)
             invcheck_tla_indcheck += "%s ==%s\n" % (invname, formatted_invexp)
@@ -3499,10 +3502,6 @@ class InductiveInvGen:
             invcheck_tla_indcheck += "\t   " + '/\\ ctiId = "%d"\n' % (hash(cti))
         invcheck_tla_indcheck += "\n"
 
-        strengthening_conjuncts_str = ""
-        for cinvname, cinvexp in self.strengthening_conjuncts:
-            strengthening_conjuncts_str += "    /\\ %s\n" % cinvname
-
         invcheck_tla_indcheck += "\nInvVals ==\n\t    /\\ TRUE\n"
         for invname in local_names:
             invcheck_tla_indcheck += "\t   " + "/\\ %s_val = %s\n" % (invname, invname)
@@ -3511,7 +3510,6 @@ class InductiveInvGen:
         invcheck_tla_indcheck += (
             "CTICheckInit ==\n    /\\ %s\n    /\\ InvVals\n" % kCTIprop
         )
-        invcheck_tla_indcheck += strengthening_conjuncts_str
         invcheck_tla_indcheck += "\nCTICheckNext ==\n"
         if self._spec_defines_operator("NextUnchanged"):
             invcheck_tla_indcheck += "    /\\ NextUnchanged\n"
@@ -4102,6 +4100,7 @@ class InductiveInvGen:
         out: Dict[str, set] = {inv: set() for inv in sat_invs}
         had_failures = False
         skipped_foreign_ids = 0
+        observed_cti_ids: Set[str] = set()
         for ci, cti_chunk in enumerate(cti_chunks):
             stdout, stderr = self._cti_elim_map_run_chunk(
                 sat_group, cti_chunk, call_id, ci
@@ -4118,6 +4117,7 @@ class InductiveInvGen:
                     if h not in valid_cti_ids:
                         skipped_foreign_ids += 1
                         continue
+                    observed_cti_ids.add(h)
                     for local_name, expr in zip(local_names, sat_group):
                         if not v[local_name + "_val"]:
                             out[expr].add(h)
@@ -4130,6 +4130,15 @@ class InductiveInvGen:
                 "(likely stale or unrelated JSON content).",
                 skipped_foreign_ids,
             )
+        missing_cti_ids = valid_cti_ids - observed_cti_ids
+        if missing_cti_ids:
+            logging.warning(
+                "CTI quick-check omitted %d of %d requested state(s); "
+                "coverage results are incomplete.",
+                len(missing_cti_ids),
+                len(valid_cti_ids),
+            )
+            had_failures = True
         return out, had_failures
 
     def _compute_cti_elims_with_status(self, sat_invs, orig_k_ctis):
@@ -4732,6 +4741,84 @@ class InductiveInvGen:
             )
         )
 
+    @staticmethod
+    def _prompt_cti_key(obligation: ProofObligation) -> Tuple[int, str, str]:
+        return (
+            obligation.frame_level,
+            obligation.pre_state,
+            obligation.post_state,
+        )
+
+    @staticmethod
+    def _prompt_cti_log_id(key: Tuple[int, str, str]) -> str:
+        payload = "\0".join((str(key[0]), key[1], key[2])).encode("utf-8")
+        return hashlib.sha256(payload).hexdigest()[:12]
+
+    def _select_prompt_obligations(
+        self,
+        obligations: Sequence[ProofObligation],
+        *,
+        limit: int = DEFAULT_PROMPT_CTI_LIMIT,
+    ) -> List[ProofObligation]:
+        """Select a deterministic, fair CTI working set for the next LLM prompt."""
+        obligation_pool = self._normalize_obligation_pool(obligations)
+        if not obligation_pool or limit <= 0:
+            return []
+
+        indexed_pool = list(enumerate(obligation_pool))
+        keys_by_position = {
+            position: self._prompt_cti_key(obligation)
+            for position, obligation in indexed_pool
+        }
+        new_keys = {
+            key
+            for key in keys_by_position.values()
+            if key not in self._prompt_cti_known_keys
+        }
+
+        if len(obligation_pool) <= limit:
+            selected = indexed_pool
+        else:
+            anchor = indexed_pool[0]
+            ranked_tail = sorted(
+                indexed_pool[1:],
+                key=lambda item: (
+                    0 if keys_by_position[item[0]] in new_keys else 1,
+                    self._prompt_cti_display_counts.get(keys_by_position[item[0]], 0),
+                    item[0],
+                ),
+            )
+            selected = [anchor, *ranked_tail[: limit - 1]]
+
+        self._prompt_cti_known_keys.update(keys_by_position.values())
+        selected_details = []
+        for position, _ in selected:
+            key = keys_by_position[position]
+            previous_count = self._prompt_cti_display_counts.get(key, 0)
+            self._prompt_cti_display_counts[key] = previous_count + 1
+            if position == 0:
+                reason = "current"
+            elif key in new_keys:
+                reason = "new"
+            else:
+                reason = f"shown={previous_count}"
+            selected_details.append(
+                f"{position}:{self._prompt_cti_log_id(key)}:{reason}"
+            )
+
+        logging.info(
+            "Prompt CTI selection pool=%d limit=%d selected=[%s] unseen=%d",
+            len(obligation_pool),
+            limit,
+            ", ".join(selected_details),
+            sum(
+                1
+                for key in keys_by_position.values()
+                if self._prompt_cti_display_counts.get(key, 0) == 0
+            ),
+        )
+        return [obligation for _, obligation in selected]
+
     def _require_same_frame_obligation_pool(
         self, obligations: Sequence[ProofObligation]
     ) -> Optional[int]:
@@ -4916,7 +5003,8 @@ class InductiveInvGen:
         cti_lookup = {
             str(hash(self._obligation_to_cti(item))): item for item in scoring_pool
         }
-        prompt_ctis = [self._obligation_to_cti(item) for item in scoring_pool]
+        prompt_obligations = self._select_prompt_obligations(scoring_pool)
+        prompt_ctis = [self._obligation_to_cti(item) for item in prompt_obligations]
         scoring_ctis = [self._obligation_to_cti(item) for item in cti_lookup.values()]
         retained_before = set(self._retained_llm_clauses)
         invs, sat = self._gen_and_check(prompt_ctis, 0, self.tlc_workers)
@@ -5130,7 +5218,14 @@ class InductiveInvGen:
             "Existing clause pool found no admissible local blocker for push failure level=%d; starting LLM round",
             obligation.frame_level,
         )
-        self._score_obligation_pool(obligation_pool)
+        try:
+            self._score_obligation_pool(obligation_pool)
+        except LLMReplayExhaustedError:
+            logging.info(
+                "LLM replay exhausted during optional push-failure repair level=%d; continuing without a new blocker",
+                obligation.frame_level,
+            )
+            return None, set()
         retained_scores, _, _ = self._score_retained_clause_pool(obligation_pool)
         candidate = self._pick_best_admissible_candidate(
             retained_scores,
@@ -5660,6 +5755,61 @@ class InductiveInvGen:
     def _finalize_ic3_success(self, level: int) -> bool:
         if self.specname != "MongoLoglessDynamicRaft":
             self._greedy_minimize_final_frame_clauses(level)
+
+        self._update_status_box(
+            stage="final-exact-check",
+            current_round=level,
+        )
+        final_clauses = list(self._frame_clauses(level))
+        final_base_inv = self._conjunction_expr(
+            final_clauses,
+            include_typeok=True,
+        )
+        final_target_inv = self._conjunction_expr(
+            final_clauses,
+            include_typeok=False,
+        )
+        if not self._holds_on_initial_states(final_target_inv):
+            logging.warning(
+                "Final exact inductive check failed on initial states target=%s",
+                final_target_inv,
+            )
+            self.is_inductive = False
+            return False
+
+        exact_counterexample = self._find_final_inductive_counterexample(
+            final_base_inv,
+            final_target_inv,
+        )
+        if exact_counterexample is not None:
+            logging.warning(
+                "Final exact inductive check failed pre=%s post=%s",
+                exact_counterexample.getCTIStateString(),
+                exact_counterexample.getPostStateString(),
+            )
+            if self._counterexample_starts_from_initial_state(
+                exact_counterexample
+            ) and not self._state_violates_expr(
+                self.safety,
+                exact_counterexample.getPostStateString(),
+            ):
+                violated_clauses = self._clauses_violated_by_state(
+                    final_clauses,
+                    exact_counterexample.getPostStateString(),
+                )
+                self._raise_unsound_clause_admission(
+                    reason="final exact inductive witness from initial state",
+                    frame_level=level,
+                    counterexample=exact_counterexample,
+                    violated_clauses=violated_clauses,
+                )
+            logging.error(
+                "Fixpoint exact consecution failed; stopping without recovery level=%d",
+                level,
+            )
+            self.is_inductive = False
+            return False
+
         self.is_inductive = True
         self._set_output_frame(level)
         self._update_status_box(stage="done", current_round=level, remaining_ctis=0)

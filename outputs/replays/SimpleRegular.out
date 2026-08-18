@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/SimpleRegular/SimpleRegular', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/SimpleRegular.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/SimpleRegular.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/SimpleRegular/results/SimpleRegular.run.20260729_102411_701265.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/SimpleRegular/results/SimpleRegular.tlc.20260729_102411_701265.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/SimpleRegular/results/SimpleRegular.debug.20260729_102411_701265.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/SimpleRegular/SimpleRegular --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/SimpleRegular.recovered.jsonl --status-ui off --all_tlc --seed 565631 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/SimpleRegular/SimpleRegular', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/SimpleRegular.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 1 recorded LLM completions from ./replays/SimpleRegular.recovered.jsonl
+Run log is being written to ./benchmarks/SimpleRegular/results/SimpleRegular.run.20260729_102411_701265.log
+TLC transcript is being written to ./benchmarks/SimpleRegular/results/SimpleRegular.tlc.20260729_102411_701265.log
+Debug bundle saved to ./benchmarks/SimpleRegular/results/SimpleRegular.debug.20260729_102411_701265.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/SimpleRegular/SimpleRegular --llm-replay ./replays/SimpleRegular.recovered.jsonl --status-ui off --all_tlc --seed 565631 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -97,5 +97,5 @@ IndAuto ==
   /\ Safety
   /\ \A i \in 0..(N-1) : pc[i] = "b" => x[i] = {1}
   /\ \A i \in 0..(N-1) : pc[i] = "Done" => x[i] = {1}
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/SimpleRegular/results/SimpleRegular.debug.20260729_102411_701265.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/SimpleRegular/results/SimpleRegular.tlc.20260729_102411_701265.log
+Debug bundle updated with final status at ./benchmarks/SimpleRegular/results/SimpleRegular.debug.20260729_102411_701265.json
+TLC transcript saved to ./benchmarks/SimpleRegular/results/SimpleRegular.tlc.20260729_102411_701265.log

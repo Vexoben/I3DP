@@ -8,6 +8,10 @@ from pathlib import Path
 from typing import Optional
 
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_TLA2TOOLS_JAR = PROJECT_ROOT / "lib" / "tla2tools-checkall.jar"
+
+
 def _get_env_or_default(env_var: str, default: str) -> str:
     """Get value from environment variable or return default."""
     return os.environ.get(env_var, default)
@@ -136,8 +140,12 @@ class Config:
         """Update paths from current environment variables."""
         # External tools - allow runtime environment variable changes
         self.java_exe = _find_java()
-        jar_env = _get_env_or_default("TLA2TOOLS_JAR", "lib/tla2tools-checkall.jar")
-        self.tla2tools_jar_path = _resolve_path(jar_env, self._base_dir)
+        jar_env = os.environ.get("TLA2TOOLS_JAR")
+        self.tla2tools_jar_path = (
+            _resolve_path(jar_env, self._base_dir)
+            if jar_env
+            else DEFAULT_TLA2TOOLS_JAR
+        )
 
         # Directory names
         self.gen_tla_dir_name = _get_env_or_default("GEN_TLA_DIR", "gen_tla")

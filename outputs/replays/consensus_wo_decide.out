@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/consensus_wo_decide/consensus_wo_decide', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/consensus_wo_decide.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/consensus_wo_decide.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_wo_decide/results/consensus_wo_decide.run.20260729_103549_541068.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_wo_decide/results/consensus_wo_decide.tlc.20260729_103549_541068.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_wo_decide/results/consensus_wo_decide.debug.20260729_103549_541068.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_wo_decide/consensus_wo_decide --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/consensus_wo_decide.recovered.jsonl --status-ui off --all_tlc --seed 351334 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/consensus_wo_decide/consensus_wo_decide', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/consensus_wo_decide.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 1 recorded LLM completions from ./replays/consensus_wo_decide.recovered.jsonl
+Run log is being written to ./benchmarks/consensus_wo_decide/results/consensus_wo_decide.run.20260729_103549_541068.log
+TLC transcript is being written to ./benchmarks/consensus_wo_decide/results/consensus_wo_decide.tlc.20260729_103549_541068.log
+Debug bundle saved to ./benchmarks/consensus_wo_decide/results/consensus_wo_decide.debug.20260729_103549_541068.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/consensus_wo_decide/consensus_wo_decide --llm-replay ./replays/consensus_wo_decide.recovered.jsonl --status-ui off --all_tlc --seed 351334 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -155,5 +155,5 @@ IndAuto ==
   /\ \A i, j \in Node : votes[<<i,j>>] => vote_msg[<<j,i>>]
   /\ \A i \in Node : leader[i] => (\A v \in voting_quorum : votes[<<i,v>>])
   /\ \A i, j1, j2 \in Node : (vote_msg[<<i,j1>>] /\ vote_msg[<<i,j2>>]) => (j1 = j2)
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_wo_decide/results/consensus_wo_decide.debug.20260729_103549_541068.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/consensus_wo_decide/results/consensus_wo_decide.tlc.20260729_103549_541068.log
+Debug bundle updated with final status at ./benchmarks/consensus_wo_decide/results/consensus_wo_decide.debug.20260729_103549_541068.json
+TLC transcript saved to ./benchmarks/consensus_wo_decide/results/consensus_wo_decide.tlc.20260729_103549_541068.log

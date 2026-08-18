@@ -30,6 +30,10 @@ class LLMExecutionLogError(RuntimeError):
     """Raised when an LLM execution log cannot be recorded or replayed safely."""
 
 
+class LLMReplayExhaustedError(LLMExecutionLogError):
+    """Raised when replay requests a completion beyond the recorded sequence."""
+
+
 @dataclass
 class _LLMExecutionLogState:
     mode: str
@@ -203,7 +207,7 @@ def _replay_llm_completion(prompt: str) -> Optional[str]:
     if state is None or state.mode != "replay":
         return None
     if state.next_index >= len(state.entries):
-        raise LLMExecutionLogError(
+        raise LLMReplayExhaustedError(
             f"LLM replay requested completion {state.next_index}, but {state.path} "
             f"contains only {len(state.entries)} completion(s)"
         )

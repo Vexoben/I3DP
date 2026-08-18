@@ -1,9 +1,9 @@
-I3DP started with arguments: Namespace(spec='benchmarks/naive_consensus/naive_consensus', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='/Users/weiningcao/Projects/release/I3DP/replays/naive_consensus.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
-Replaying 1 recorded LLM completions from /Users/weiningcao/Projects/release/I3DP/replays/naive_consensus.recovered.jsonl
-Run log is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/naive_consensus/results/naive_consensus.run.20260729_103014_905201.log
-TLC transcript is being written to /Users/weiningcao/Projects/release/I3DP/benchmarks/naive_consensus/results/naive_consensus.tlc.20260729_103014_905201.log
-Debug bundle saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/naive_consensus/results/naive_consensus.debug.20260729_103014_905201.json
-Reproduce with: /Users/weiningcao/miniforge3/envs/i3dp/bin/python /Users/weiningcao/Projects/release/I3DP/i3dp_cli.py --spec /Users/weiningcao/Projects/release/I3DP/benchmarks/naive_consensus/naive_consensus --llm-replay /Users/weiningcao/Projects/release/I3DP/replays/naive_consensus.recovered.jsonl --status-ui off --all_tlc --seed 764375 --debug --trace-tlc --no-cleanup
+I3DP started with arguments: Namespace(spec='benchmarks/naive_consensus/naive_consensus', seed=None, tlc_workers='auto', java_exe=None, debug=False, trace_tlc=False, status_ui='off', log_file=None, save_result=False, results_dir='results', llm_model=None, llm_record=None, llm_replay='./replays/naive_consensus.recovered.jsonl', no_cleanup=False, cleanup_only=False, tlc_pool_size=4, no_parallel_queries=False, all_tlc=True, apalache_heap_gb=None)
+Replaying 1 recorded LLM completions from ./replays/naive_consensus.recovered.jsonl
+Run log is being written to ./benchmarks/naive_consensus/results/naive_consensus.run.20260729_103014_905201.log
+TLC transcript is being written to ./benchmarks/naive_consensus/results/naive_consensus.tlc.20260729_103014_905201.log
+Debug bundle saved to ./benchmarks/naive_consensus/results/naive_consensus.debug.20260729_103014_905201.json
+Reproduce with: python ./i3dp_cli.py --spec ./benchmarks/naive_consensus/naive_consensus --llm-replay ./replays/naive_consensus.recovered.jsonl --status-ui off --all_tlc --seed 764375 --debug --trace-tlc --no-cleanup
 Cleaning artifacts from the previous run.
 Cleanup completed. Deleted 0 items.
 IC3 frontier start level=1
@@ -44,7 +44,7 @@ Generated 13 candidate invariant clauses from LLM
   [SyntaxCheck] PASS: \\A v \\in Value : v \\in decision => \\E Q \\in Quorum : <<Q,v>> \\in decide
   [SyntaxCheck] PASS: \\A v \\in Value : \\E Q \\in Quorum : <<Q,v>> \\in decide
   [SyntaxCheck] PASS: \\A i, j \\in Value : (VotedFor(i) /\\ VotedFor(j)) => i = j
-  Failed invariants appended to: /Users/weiningcao/Projects/release/I3DP/syntax_error.log
+  Failed invariants appended to: ./syntax_error.log
 Checking 14 candidate invariants in spec file 'gen_tla/naive_consensus_InvCheck_764375'
 Found 12 / 14 candidate invariants satisfied in 1.35s.
   Generated invariants (14): ['\\A Q \\in Quorum : \\A v \\in Value : <<Q,v>> \\in decide => \\A n \\in Q : <<n,v>> \\in vote', '\\A Q \\in Quorum : \\A v \\in Value : <<Q,v>> \\in decide => \\A n \\in Q : \\A i \\in Value : <<n,i>> \\in vote => i = v', '\\A Q \\in Quorum : \\A v \\in Value : <<Q,v>> \\in decide => \\E n \\in Node : <<n,v>> \\in vote', '\\A Q1, Q2 \\in Quorum : \\A i, j \\in Value : (<<Q1,i>> \\in decide /\\ <<Q2,j>> \\in decide) => i = j', '\\A i, j \\in Value : (VotedFor(i) /\\ VotedFor(j)) => i = j']...
@@ -166,5 +166,5 @@ IndAuto ==
   /\ \A v \in Value : v \in decision => \E Q \in Quorum : <<Q,v>> \in decide
   /\ \A n \in Node : \A i, j \in Value : (<<n,i>> \in vote /\ <<n,j>> \in vote) => i = j
   /\ \A Q \in Quorum : \A v \in Value : <<Q,v>> \in decide => \A n \in Q : <<n,v>> \in vote
-Debug bundle updated with final status at /Users/weiningcao/Projects/release/I3DP/benchmarks/naive_consensus/results/naive_consensus.debug.20260729_103014_905201.json
-TLC transcript saved to /Users/weiningcao/Projects/release/I3DP/benchmarks/naive_consensus/results/naive_consensus.tlc.20260729_103014_905201.log
+Debug bundle updated with final status at ./benchmarks/naive_consensus/results/naive_consensus.debug.20260729_103014_905201.json
+TLC transcript saved to ./benchmarks/naive_consensus/results/naive_consensus.tlc.20260729_103014_905201.log
