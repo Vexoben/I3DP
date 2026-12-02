@@ -57,7 +57,7 @@ No deliberate malicious or destructive operations are performed by any component
 - **Java** 11 or newer, available on `PATH`, or pointed to by `JAVA_EXE`; paper results used OpenJDK 25.0.2
 - **Python** 3.10 or newer
 - **Apalache 0.52.1** — download this exact version from [apalache-mc releases](https://github.com/apalache-mc/apalache/releases/tag/v0.52.1), ensure `apalache-mc` is on `PATH`, or set `APALACHE_EXE=/path/to/apalache-mc`
-- **LLM API key** — required only for live runs; obtain an [OpenRouter API key](https://openrouter.ai/) and set `OPENROUTER_API_KEY` to generate candidate invariants via LLM
+- **LLM access** — live runs use an [OpenRouter API key](https://openrouter.ai/) by default or a local Claude Code subscription login. Offline replay needs neither.
 - **TLAPS 1.6.0-pre (`fd3988f`)** (optional, for proof checking) — install from [TLAPS releases](https://github.com/tlaplus/tlapm/releases); required only if running `checkproofs.py`
 
 Runtime dependencies and development tools are pinned in `setup.py`; build dependencies are pinned in `pyproject.toml`. `requirements.txt` mirrors the runtime pins for tools that consume requirements files directly.
@@ -122,6 +122,26 @@ python run_benchmarks.py TwoPhase \
 If the run succeeds, the log includes an `IndAuto ==` block together with clause counts and timing statistics.
 
 To extend this example with a new protocol, copy a small benchmark directory such as `benchmarks/TwoPhase`, rename its `.tla` and `.config.json` files, and update the configuration fields (`preds`, `safety`, `constants`, `quant_inv`, `model_consts`, and `typeok`). The new benchmark can then be passed to `run_benchmarks.py` by directory or specification stem.
+
+### Use a Claude subscription for a live run
+
+Install [Claude Code](https://code.claude.com/docs/en/overview) with support for `--safe-mode` and sign in with your Claude subscription. Then select the Claude Code backend:
+
+```bash
+claude auth login --claudeai
+I3DP_LLM_PROVIDER=claude-code python run_benchmarks.py TwoPhase \
+  --output-dir outputs/reproduced/claude-code
+```
+
+The same environment variable works with `i3dp_cli.py` and the installed `i3dp` command. I3DP starts a fresh, tool-free Claude Code session for each prompt and uses the reply as candidate text. The default model is `claude-opus-4-6`. To select another model, pass a Claude Code model name with `--llm_model`. Subscription runs draw on your Claude plan's limits. `--llm-record` also works with this backend.
+
+Three environment variables tune this backend:
+
+- `I3DP_CLAUDE_EFFORT` sets the effort level (`low`, `medium`, `high`, `xhigh`, `max`). Without it, Claude Code uses its default.
+- `I3DP_CLAUDE_TIMEOUT` is the limit for one request in seconds (default 1800).
+- `I3DP_CLAUDE_USAGE_LOG` receives one JSON line per request with its cost, duration and token usage. `run_benchmarks.py` sets it to `<output file>.claude-usage.jsonl` for each benchmark unless it is already set.
+
+On a machine without an interactive login, set `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) instead of running `claude auth login`.
 
 ## Replaying Without LLM API Calls
 
@@ -253,6 +273,6 @@ Approximate resource usage per benchmark:
 
 **Total suite:** expect 2.5–3.5 hours wall-clock for a full sequential run. Disk usage per benchmark is typically under 200 MB for intermediate artifacts.
 
-Apalache uses a 4–12 GB Java heap by default, depending on available memory; use `--apalache-heap-gb` to set a lower explicit limit. Offline replay makes no LLM API calls and incurs no API charges. Live runs use the configured OpenRouter model and may incur provider charges, which vary with the model and current provider pricing.
+Apalache uses a 4–12 GB Java heap by default, depending on available memory; use `--apalache-heap-gb` to set a lower explicit limit. Offline replay makes no LLM API calls and incurs no API charges. Live runs through OpenRouter may incur provider charges, which vary with the model and current provider pricing.
 
 Timeout is 600 s per benchmark by default; `paxos_epr` and `MongoLoglessDynamicRaft` are given 2 hours each.

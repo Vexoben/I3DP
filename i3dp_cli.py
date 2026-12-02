@@ -11,7 +11,11 @@ import traceback
 from pathlib import Path
 from typing import MutableMapping, Optional, Sequence
 
-from run_benchmarks import get_output_file, update_success_output_backup
+from run_benchmarks import (
+    get_output_file,
+    needs_openrouter_key,
+    update_success_output_backup,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 SRC_DIR = PROJECT_ROOT / "src"
@@ -201,9 +205,7 @@ def _run_with_output_capture(argv: Sequence[str]) -> int:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     """Run the CLI wrapper and return an exit status."""
     resolved_argv = list(sys.argv[1:] if argv is None else argv)
-    if not os.getenv("OPENROUTER_API_KEY") and not _has_option(
-        resolved_argv, "--llm-replay"
-    ):
+    if not _has_option(resolved_argv, "--llm-replay") and needs_openrouter_key():
         print(
             "ERROR: OPENROUTER_API_KEY is not set.\n"
             "Obtain an API key from https://openrouter.ai/keys and run:\n"

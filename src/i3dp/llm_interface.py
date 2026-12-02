@@ -3,6 +3,8 @@ import re
 import json
 import hashlib
 import logging
+import subprocess
+from datetime import datetime, timezone
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,6 +34,10 @@ class LLMExecutionLogError(RuntimeError):
 
 class LLMReplayExhaustedError(LLMExecutionLogError):
     """Raised when replay requests a completion beyond the recorded sequence."""
+
+
+class ClaudeCodeError(RuntimeError):
+    """Raised when the Claude Code CLI cannot return a completion."""
 
 
 @dataclass
@@ -905,6 +911,13 @@ def _call_llm(model_name: Optional[str], prompt: str) -> Optional[str]:
     if state is not None and state.mode == "replay":
         return _replay_llm_completion(prompt)
 
+    if os.getenv("I3DP_LLM_PROVIDER", "").strip().lower() == "claude-code":
+        if model_name in (None, "anthropic/claude-opus-4.6"):
+            model_name = "claude-opus-4-6"
+        response = _request_claude_code_completion(model_name, prompt)
+        _record_llm_completion(model_name, prompt, response)
+        return response
+
     if model_name:
         resolved_model, client = _resolve_model(model_name)
         if client is None or resolved_model is None:
@@ -946,6 +959,100 @@ def _call_llm(model_name: Optional[str], prompt: str) -> Optional[str]:
 
     logging.error("All auto-selected LLM providers failed.")
     return None
+
+
+def _request_claude_code_completion(model: str, prompt: str) -> str:
+    """Run an independent Claude Code session and extract its response text.
+
+    I3DP_CLAUDE_EFFORT sets the session's effort level (low, medium, high, xhigh, max).
+    I3DP_CLAUDE_TIMEOUT is the per-request limit in seconds (default 1800).
+    I3DP_CLAUDE_USAGE_LOG, when set, receives one JSON line per request with its cost and usage.
+    """
+    effort = os.getenv("I3DP_CLAUDE_EFFORT", "").strip() or None
+    timeout = float(os.getenv("I3DP_CLAUDE_TIMEOUT", "1800"))
+    env = os.environ.copy()
+    # Let Claude Code use its subscription login instead of inherited API settings.
+    for name in (
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+        "ANTHROPIC_BASE_URL",
+        "ANTHROPIC_PROFILE",
+        "CLAUDE_CODE_USE_BEDROCK",
+        "CLAUDE_CODE_USE_FOUNDRY",
+        "CLAUDE_CODE_USE_VERTEX",
+    ):
+        env.pop(name, None)
+    try:
+        completed = subprocess.run(
+            [
+                "claude",
+                "--print",
+                "--safe-mode",
+                "--setting-sources",
+                "",
+                "--strict-mcp-config",
+                "--tools",
+                "",
+                "--no-session-persistence",
+                "--system-prompt",
+                "Follow the instructions in the user message.",
+                "--output-format",
+                "json",
+                "--model",
+                model,
+                *(["--effort", effort] if effort else []),
+            ],
+            input=prompt,
+            capture_output=True,
+            encoding="utf-8",
+            timeout=timeout,
+            env=env,
+        )
+    except FileNotFoundError as error:
+        raise ClaudeCodeError(
+            "Claude Code executable 'claude' was not found on PATH."
+        ) from error
+    except subprocess.TimeoutExpired as error:
+        raise ClaudeCodeError(
+            f"Claude Code did not respond within {timeout:g} seconds."
+        ) from error
+    except (OSError, UnicodeError) as error:
+        raise ClaudeCodeError(f"Could not run Claude Code: {error}") from error
+
+    try:
+        payload = json.loads(completed.stdout)
+    except json.JSONDecodeError:
+        payload = None
+    result = payload.get("result") if isinstance(payload, dict) else None
+    if completed.returncode != 0 or (
+        isinstance(payload, dict) and payload.get("is_error")
+    ):
+        detail = result or completed.stderr.strip() or completed.stdout.strip()
+        raise ClaudeCodeError(
+            f"Claude Code request failed: {detail or completed.returncode}"
+        )
+    _log_claude_code_usage(model, effort, payload)
+    if not isinstance(result, str) or not result.strip():
+        raise ClaudeCodeError("Claude Code returned no completion text.")
+    return result
+
+
+def _log_claude_code_usage(model: str, effort: Optional[str], payload: Any) -> None:
+    """Append one request's cost and token usage to I3DP_CLAUDE_USAGE_LOG."""
+    path = os.getenv("I3DP_CLAUDE_USAGE_LOG", "").strip()
+    if not path or not isinstance(payload, dict):
+        return
+    record = {
+        "time": datetime.now(timezone.utc).isoformat(),
+        "model": model,
+        "effort": effort,
+        "total_cost_usd": payload.get("total_cost_usd"),
+        "duration_ms": payload.get("duration_ms"),
+        "usage": payload.get("usage"),
+        "is_error": payload.get("is_error"),
+    }
+    with open(path, "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record) + "\n")
 
 
 def _request_llm_completion(

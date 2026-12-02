@@ -4,6 +4,7 @@ import re
 from collections.abc import Sequence
 
 from .llm_interface import (
+    ClaudeCodeError,
     LLMExecutionLogError,
     generate_separator_with_llm,
     build_quantifier_templates,
@@ -100,7 +101,7 @@ def generate_invs_with_llm(
         )
         logging.info(f"LLM generated {len(llm_clauses)} complete invariant clauses")
 
-    except LLMExecutionLogError:
+    except (ClaudeCodeError, LLMExecutionLogError):
         raise
     except Exception as e:
         logging.warning(f"Failed to generate clauses with LLM: {e}")

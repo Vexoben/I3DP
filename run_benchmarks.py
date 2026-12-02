@@ -466,6 +466,11 @@ def run_benchmark(
         _strip_macos_malloc_stack_logging_env(env)
         env["I3DP_OUTPUT_DIR"] = str(OUTPUT_DIR)
         env["PYTHONUNBUFFERED"] = "1"
+        if env.get("I3DP_LLM_PROVIDER", "").strip().lower() == "claude-code":
+            env.setdefault(
+                "I3DP_CLAUDE_USAGE_LOG",
+                str(output_file.with_suffix(".claude-usage.jsonl")),
+            )
 
         process = subprocess.Popen(
             cmd,
@@ -690,6 +695,14 @@ def configure_output_dir(path: str | Path) -> Path:
     return OUTPUT_DIR
 
 
+def needs_openrouter_key() -> bool:
+    """Check whether a live run is missing its OpenRouter credentials."""
+    return (
+        os.getenv("I3DP_LLM_PROVIDER", "").strip().lower() != "claude-code"
+        and not os.getenv("OPENROUTER_API_KEY")
+    )
+
+
 def main():
     """Run all benchmarks and report results."""
     import argparse
@@ -760,7 +773,7 @@ def main():
     configure_output_dir(args.output_dir)
     if args.parallel != 1:
         parser.error("TLC benchmark runs must be sequential; set --parallel to 1.")
-    if not os.getenv("OPENROUTER_API_KEY") and args.llm_replay is None:
+    if args.llm_replay is None and needs_openrouter_key():
         parser.error(
             "OPENROUTER_API_KEY is not set; set it for live runs or use --llm-replay"
         )
